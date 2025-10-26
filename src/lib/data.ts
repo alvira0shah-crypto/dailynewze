@@ -34,7 +34,7 @@ const articles: Article[] = [
       <ul>
         <li><b>Right atrium:</b> Receives deoxygenated blood returning from the body.</li>
         <li><b>Right ventricle:</b> Pumps deoxygenated blood to the lungs for oxygenation.</li>
-        <li>_Left atrium:</b> Receives oxygenated blood from the lungs.</li>
+        <li><b>Left atrium:</b> Receives oxygenated blood from the lungs.</li>
         <li><b>Left ventricle:</b> Pumps oxygenated blood throughout the body via the aorta.</li>
       </ul>
 
