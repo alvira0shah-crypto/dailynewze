@@ -2,7 +2,7 @@ import { getArticleBySlug, getArticlesByCategory, getCategoryBySlug } from '@/li
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
-import { Calendar, User, Clock } from 'lucide-react';
+import { Calendar, User, Clock, Facebook, Twitter, Linkedin } from 'lucide-react';
 import { SocialShare } from '@/components/social-share';
 import { Breadcrumb } from '@/components/layout/breadcrumb';
 import { ArticleCard } from '@/components/article-card';
@@ -80,20 +80,21 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="bg-card rounded-xl shadow-sm overflow-hidden">
-        <Breadcrumb items={breadcrumbItems} />
+      <div className="bg-white rounded-xl shadow-lg overflow-hidden">
         <article>
-          <header className="p-4 sm:p-8">
-            <Badge variant="default" className="mb-4 uppercase tracking-wider font-semibold">{category.name}</Badge>
-            <h1 className="text-3xl md:text-5xl font-extrabold mb-4 font-headline leading-tight text-slate-800">
+          <header className="p-6 sm:p-8 md:p-12 border-b">
+             {category && (
+              <span className="inline-block bg-primary text-primary-foreground py-1 px-3 rounded-md text-sm font-semibold mb-4 uppercase tracking-wide">{category.name}</span>
+            )}
+            <h1 className="text-3xl md:text-4xl font-bold mb-4 text-slate-800 leading-tight">
               {article.title}
             </h1>
-            <div className="flex items-center flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
-              <div className="flex items-center space-x-2">
+            <div className="flex items-center flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+              <div className="flex items-center gap-2">
                 <User className="h-4 w-4 text-primary" />
                 <span>{article.author}</span>
               </div>
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center gap-2">
                 <Calendar className="h-4 w-4 text-primary" />
                 <time dateTime={article.date}>
                   {new Date(article.date).toLocaleDateString('en-US', {
@@ -103,7 +104,7 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
                   })}
                 </time>
               </div>
-              <div className="flex items-center space-x-2">
+              <div className="flex items-center gap-2">
                 <Clock className="h-4 w-4 text-primary" />
                 <span>{readingTime} min read</span>
               </div>
@@ -111,7 +112,7 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
           </header>
 
           {image && (
-            <div className="relative aspect-video shadow-lg">
+            <div className="w-full h-64 md:h-96 relative">
               <Image
                 src={image.imageUrl}
                 alt={article.title}
@@ -124,31 +125,29 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
           )}
 
           <div
-            className="prose prose-lg max-w-none p-4 sm:p-8 
-                       prose-p:mb-6 prose-p:leading-relaxed prose-p:text-slate-700
-                       prose-headings:font-bold prose-headings:text-slate-800 prose-headings:mb-4 prose-headings:mt-10
-                       prose-h2:text-3xl prose-h2:border-b prose-h2:pb-2
-                       prose-h3:text-2xl 
+            className="prose prose-lg max-w-none p-6 sm:p-8 md:p-12
+                       prose-p:text-slate-700 prose-p:leading-relaxed prose-p:text-base
+                       prose-headings:text-slate-900 prose-headings:font-bold
+                       prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:pb-2 prose-h2:border-b
+                       prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
                        prose-a:text-primary hover:prose-a:underline
-                       prose-ul:list-disc prose-ul:pl-6 prose-ul:space-y-2 marker:text-primary
-                       prose-ol:list-decimal prose-ol:pl-6 prose-ol:space-y-2 marker:text-primary marker:font-bold
-                       prose-li:text-slate-700 prose-li:mb-2
-                       prose-strong:font-bold prose-strong:text-slate-800
-                       prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-slate-600 prose-blockquote:font-normal prose-blockquote:not-italic prose-blockquote:bg-slate-50/70 prose-blockquote:rounded-r-lg prose-blockquote:py-3"
+                       prose-ul:list-disc prose-ul:pl-5 marker:text-primary
+                       prose-ol:list-decimal prose-ol:pl-5 marker:text-primary
+                       prose-li:mb-2
+                       prose-strong:text-slate-900
+                       prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-slate-600 prose-blockquote:bg-slate-50 prose-blockquote:rounded-r-lg prose-blockquote:py-3"
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
           
-          <Separator className="my-0" />
-
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 p-4 sm:p-8 bg-slate-50/70">
-             <div className="flex flex-wrap gap-2">
-                <span className="text-sm font-medium self-center">Tags:</span>
-                <Badge variant="secondary">Heart</Badge>
-                <Badge variant="secondary">Health</Badge>
-                <Badge variant="secondary">Anatomy</Badge>
+          <footer className="px-6 sm:px-8 md:p-12 py-6 border-t bg-slate-50 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+             <div className="flex flex-wrap items-center gap-2">
+                <span className="text-sm font-semibold self-center mr-2">Tags:</span>
+                <Badge variant="secondary" className="rounded-full px-3 py-1">Heart</Badge>
+                <Badge variant="secondary" className="rounded-full px-3 py-1">Health</Badge>
+                <Badge variant="secondary" className="rounded-full px-3 py-1">Anatomy</Badge>
             </div>
             <SocialShare title={article.title} />
-          </div>
+          </footer>
 
         </article>
       </div>
