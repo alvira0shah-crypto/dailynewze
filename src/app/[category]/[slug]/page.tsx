@@ -27,13 +27,15 @@ export async function generateMetadata(
     }
   }
  
+  const image = PlaceHolderImages.find(p => p.id === article.image)?.imageUrl || '';
+
   return {
     title: `${article.title} | Daily Newze`,
     description: article.excerpt,
     openGraph: {
         title: article.title,
         description: article.excerpt,
-        images: [PlaceHolderImages.find(p => p.id === article.image)?.imageUrl || ''],
+        images: [image],
     },
   }
 }
