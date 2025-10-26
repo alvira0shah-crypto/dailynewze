@@ -123,16 +123,16 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
 
           <div
             className="prose prose-lg max-w-none 
-                       prose-p:leading-relaxed prose-p:mb-6 prose-p:text-slate-600
-                       prose-headings:font-bold prose-headings:font-headline prose-headings:mt-12 prose-headings:mb-4 prose-headings:text-slate-800
-                       prose-h2:text-3xl prose-h2:border-b prose-h2:pb-3
+                       prose-p:mb-6 prose-p:leading-relaxed prose-p:text-slate-700
+                       prose-headings:font-bold prose-headings:text-slate-800 prose-headings:mb-4 prose-headings:mt-10
+                       prose-h2:text-3xl prose-h2:border-b prose-h2:pb-2
                        prose-h3:text-2xl 
-                       prose-a:text-primary hover:prose-a:underline hover:prose-a:text-blue-700
+                       prose-a:text-primary hover:prose-a:underline
                        prose-ul:list-disc prose-ul:pl-6 prose-ul:space-y-2 marker:text-primary
                        prose-ol:list-decimal prose-ol:pl-6 prose-ol:space-y-2 marker:text-primary marker:font-bold
-                       prose-li:mb-2 prose-li:text-slate-600
-                       prose-strong:font-semibold prose-strong:text-slate-700
-                       prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-muted-foreground prose-blockquote:font-normal prose-blockquote:not-italic prose-blockquote:bg-slate-50 prose-blockquote:rounded-r-lg prose-blockquote:py-4"
+                       prose-li:text-slate-700 prose-li:mb-2
+                       prose-strong:font-bold prose-strong:text-slate-800
+                       prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-slate-600 prose-blockquote:font-normal prose-blockquote:not-italic prose-blockquote:bg-slate-50/70 prose-blockquote:rounded-r-lg prose-blockquote:py-3"
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
           
