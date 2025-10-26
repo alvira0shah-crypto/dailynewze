@@ -15,7 +15,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
   const image = PlaceHolderImages.find((img) => img.id === article.image);
 
   return (
-    <Card className="flex flex-col h-full overflow-hidden hover:shadow-md transition-shadow duration-300">
+    <Card className="flex flex-col h-full overflow-hidden hover:shadow-lg transition-shadow duration-300 rounded-lg">
       <CardHeader className="p-0">
         <Link href={`/${article.categorySlug}/${article.slug}`}>
           <div className="relative aspect-video">
