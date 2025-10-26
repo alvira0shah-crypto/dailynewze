@@ -38,13 +38,15 @@ export function Footer() {
                         </div>
                     </div>
                     <div>
-                        <h3 className="font-bold text-md mb-4">Categories</h3>
+                        <h3 className="font-bold text-md mb-4">Quick Links</h3>
                         <ul className="space-y-3">
-                            <li><Link href="/technology" className="text-muted-foreground hover:text-primary">Technology</Link></li>
-                            <li><Link href="/health" className="text-muted-foreground hover:text-primary">Health</Link></li>
-                            <li><Link href="/apps" className="text-muted-foreground hover:text-primary">Apps</Link></li>
-                            <li><Link href="/about" className="text-muted-foreground hover:text-primary">About</Link></li>
-                             <li><Link href="/contact" className="text-muted-foreground hover:text-primary">Contact</Link></li>
+                            <li><Link href="/" className="text-muted-foreground hover:text-primary">Home</Link></li>
+                            <li><Link href="/about" className="text-muted-foreground hover:text-primary">About Us</Link></li>
+                            <li><Link href="/contact" className="text-muted-foreground hover:text-primary">Contact Us</Link></li>
+                            <li><Link href="/privacy-policy" className="text-muted-foreground hover:text-primary">Privacy Policy</Link></li>
+                            <li><Link href="/cookies-policy" className="text-muted-foreground hover:text-primary">Cookies Policy</Link></li>
+                            <li><Link href="/disclaimer" className="text-muted-foreground hover:text-primary">Disclaimer</Link></li>
+                            <li><Link href="/dmca" className="text-muted-foreground hover:text-primary">DMCA</Link></li>
                         </ul>
                     </div>
                      <div>
@@ -60,11 +62,6 @@ export function Footer() {
              <div className="border-t">
                 <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
                     <p>&copy; {new Date().getFullYear()} Daily Newze. All rights reserved.</p>
-                    <div className="flex items-center gap-6 mt-4 md:mt-0">
-                        <Link href="/privacy-policy" className="hover:text-primary">Privacy Policy</Link>
-                         <Link href="/cookies-policy" className="hover:text-primary">Cookie Policy</Link>
-                        <Link href="/dmca" className="hover:text-primary">DMCA</Link>
-                    </div>
                 </div>
             </div>
         </footer>
