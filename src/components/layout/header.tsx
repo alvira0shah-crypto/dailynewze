@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, ChevronDown } from "lucide-react";
+import { Menu, ChevronDown, Youtube } from "lucide-react";
 import { Logo } from "../icons";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
@@ -46,15 +46,21 @@ export function Header({ categories }: { categories: Category[] }) {
             >
               <span className="flex items-center gap-1">
                 {link.label}
-                {link.dropdown && <ChevronDown className="h-4 w-4" />}
               </span>
             </Link>
           ))}
         </nav>
 
         <div className="hidden md:flex items-center justify-end gap-2">
-            <Button variant="ghost">Sign in</Button>
-            <Button>Register</Button>
+            <Button variant="outline" asChild>
+                <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
+                    <Youtube />
+                    Youtube
+                </a>
+            </Button>
+            <Button asChild>
+                <Link href="/contact">Contact us</Link>
+            </Button>
         </div>
 
         {/* Mobile Menu */}
@@ -88,8 +94,15 @@ export function Header({ categories }: { categories: Category[] }) {
                         ))}
                     </nav>
                     <div className="mt-auto flex flex-col gap-2 p-4">
-                        <Button variant="ghost">Sign in</Button>
-                        <Button>Register</Button>
+                        <Button variant="outline" asChild>
+                           <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
+                                <Youtube />
+                                Youtube
+                            </a>
+                        </Button>
+                        <Button asChild>
+                            <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>Contact us</Link>
+                        </Button>
                     </div>
                 </SheetContent>
             </Sheet>
