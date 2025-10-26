@@ -8,6 +8,83 @@ const categories: Category[] = [
 
 const articles: Article[] = [
   {
+    id: '7',
+    slug: 'the-heart-a-powerful-pump',
+    title: 'The Heart: A Powerful Pump Maintaining Life',
+    author: 'John Smith',
+    date: '2024-07-25T10:00:00Z',
+    categorySlug: 'health',
+    image: 'health-3',
+    excerpt: 'The heart, a vital organ, tirelessly pumps blood throughout our body, delivering oxygen and nutrients to every cell. This muscular marvel resides in the thoracic cavity, nestled between the lungs and enclosed within a protective sac called the pericardium.',
+    content: `
+      <p>The heart, a vital organ, tirelessly pumps blood throughout our body, delivering oxygen and nutrients to every cell. This muscular marvel resides in the thoracic cavity, nestled between the lungs and enclosed within a protective sac called the pericardium.</p>
+
+      <h2>Understanding the Heart's Location:</h2>
+      <p>Imagine the chest cavity as a protective cage for your internal organs. The heart sits within this cavity, specifically in a region called the mediastinum. This central location allows the heart to efficiently distribute blood to various parts of the body.</p>
+
+      <h2>Delving into the Heart's Internal Structure</h2>
+      <p>In understanding the intricacies of human physiology, perhaps no organ holds as much mystique and importance as the heart. Not merely a mechanical pump, the heart symbolizes life, emotion, and resilience. However, its internal structure reveals a complexity far beyond its symbolic significance.</p>
+      <p>At the core of the heart's structure lies a delicate balance of chambers, valves, and tissues, orchestrated with remarkable precision. The four chambers - two atria and two ventricles - work synchronously to ensure efficient blood circulation throughout the body. Each chamber plays a distinct role, receiving and pumping blood with exquisite timing and coordination.</p>
+      <p>Central to the heart's functionality are the valves, guardians that permit blood flow in one direction while preventing backflow. These valves, including the mitral, tricuspid, aortic, and pulmonary valves, operate seamlessly to maintain circulation integrity, underscoring the heart's engineering marvel.</p>
+      <p>Moreover, the heart's internal structure extends beyond its physical components. It embodies a network of nerves, vessels, and specialized cells that regulate its rhythm, responding dynamically to physiological demands. The intricate conduction system, comprising the sinoatrial node, atrioventricular node, and Purkinje fibers, orchestrates each heartbeat with astonishing accuracy.</p>
+      <p>Yet, within this complexity lies vulnerability. Structural abnormalities, congenital defects, or acquired conditions can disrupt the heart's harmonious function, leading to cardiovascular diseases of varying severity. Understanding the nuances of the heart's internal structure becomes imperative in diagnosing and treating such conditions effectively.</p>
+      <p>In essence, delving into the heart's internal structure unveils a marvel of biological engineering, intertwining form and function with an elegance that continues to captivate medical science. Beyond its mechanical prowess, the heart symbolizes the essence of life itself, reminding us of the profound interplay between structure, function, and the human experience.</p>
+
+      <p>The heart's interior comprises four chambers:</p>
+      <ul>
+        <li><b>Right atrium:</b> Receives deoxygenated blood returning from the body.</li>
+        <li><b>Right ventricle:</b> Pumps deoxygenated blood to the lungs for oxygenation.</li>
+        <li><b>Left atrium:</b> Receives oxygenated blood from the lungs.</li>
+        <li><b>Left ventricle:</b> Pumps oxygenated blood throughout the body via the aorta.</li>
+      </ul>
+
+      <h2>Blood Flow Through the Heart:</h2>
+      <ol>
+        <li>Deoxygenated blood enters the right atrium from the body via the superior and inferior vena cava.</li>
+        <li>It then flows into the right ventricle.</li>
+        <li>The right ventricle contracts, pumping blood to the lungs through the pulmonary trunk.</li>
+        <li>In the lungs, the blood picks up oxygen and becomes oxygenated.</li>
+        <li>Oxygenated blood returns to the heart through the pulmonary veins and enters the left atrium.</li>
+        <li>From the left atrium, blood flows into the left ventricle, the heart's strongest chamber.</li>
+        <li>The left ventricle contracts forcefully, pumping oxygenated blood into the aorta, the main artery supplying the body.</li>
+      </ol>
+
+      <h2>Key Points to Remember:</h2>
+      <ul>
+        <li>The heart's walls are thicker in the ventricles, especially the left ventricle, as they require more force to pump blood.</li>
+        <li>Blood vessels carrying deoxygenated blood are typically depicted in blue, while those carrying oxygenated blood are shown in red on anatomical models.</li>
+      </ul>
+
+      <h2>The Heart's Rhythmic Beat: A Coordinated Electrical Dance</h2>
+      <p>The human heart, a tireless pump, maintains life through its rhythmic contractions. But how does this intricate organ achieve such coordinated action? The answer lies in its specialized electrical system and the unique properties of its muscle cells.</p>
+      <h3>Functional Units: Atria and Ventricles</h3>
+      <p>Microscopically, the heart is divided into two distinct functional units called syncytia:</p>
+      <ul>
+        <li><b>Atrial syncytium:</b> Responsible for contracting the atria (upper chambers).</li>
+        <li><b>Ventricular syncytium:</b> Responsible for contracting the ventricles (lower chambers).</li>
+      </ul>
+      <p>These syncytia contract sequentially, not simultaneously, ensuring efficient blood flow.</p>
+
+      <h3>The Electrical Maestro: The Cardiac Conduction System</h3>
+      <p>Within the heart's muscle tissue lies a specialized network called the cardiac conduction system. This system acts like an electrical maestro, coordinating the heart's contractions:</p>
+      <ul>
+        <li><b>Sinoatrial (SA) Node:</b> Located in the right atrium, the SA node acts as the heart's pacemaker. It generates electrical impulses that rapidly spread across the atrial syncytium, causing the atria to contract.</li>
+        <li><b>Atrioventricular (AV) Node:</b> Situated between the atria and ventricles, the AV node acts as a control checkpoint. It briefly delays the electrical signal, allowing the atria to complete contraction before stimulating the ventricles.</li>
+        <li><b>AV Bundle and Bundle Branches:</b> These pathways transmit the delayed signal from the AV node down into the ventricles.</li>
+        <li><b>Purkinje Fibers:</b> These specialized fibers spread the signal rapidly throughout the ventricles, ensuring their coordinated contraction.</li>
+      </ul>
+
+      <h3>Understanding the Electrocardiogram (ECG)</h3>
+      <p>An ECG is a non-invasive test that measures the heart's electrical activity. By recording the electrical signals generated by the cardiac conduction system, an ECG can reveal:</p>
+      <ul>
+        <li>The heart rate and rhythm.</li>
+        <li>Abnormalities in the conduction system, such as delays or blockages.</li>
+        <li>Potential damage to the heart muscle.</li>
+      </ul>
+      <p>By understanding the intricate interplay between the heart's structure, electrical system, and function, we gain a deeper appreciation for this remarkable organ and its vital role in sustaining life.</p>
+    `
+  },
+  {
     id: '1',
     slug: 'the-future-of-ai',
     title: 'The Future of AI: Trends to Watch in 2024',
