@@ -34,11 +34,11 @@ const articles: Article[] = [
       <ul>
         <li><b>Right atrium:</b> Receives deoxygenated blood returning from the body.</li>
         <li><b>Right ventricle:</b> Pumps deoxygenated blood to the lungs for oxygenation.</li>
-        <li><b>Left atrium:</b> Receives oxygenated blood from the lungs.</li>
+        <li>_Left atrium:</b> Receives oxygenated blood from the lungs.</li>
         <li><b>Left ventricle:</b> Pumps oxygenated blood throughout the body via the aorta.</li>
       </ul>
 
-      <h2>Blood Flow Through the Heart:</h2>
+      <h3>Blood Flow Through the Heart:</h3>
       <ol>
         <li>Deoxygenated blood enters the right atrium from the body via the superior and inferior vena cava.</li>
         <li>It then flows into the right ventricle.</li>
@@ -49,7 +49,7 @@ const articles: Article[] = [
         <li>The left ventricle contracts forcefully, pumping oxygenated blood into the aorta, the main artery supplying the body.</li>
       </ol>
 
-      <h2>Key Points to Remember:</h2>
+      <h3>Key Points to Remember:</h3>
       <ul>
         <li>The heart's walls are thicker in the ventricles, especially the left ventricle, as they require more force to pump blood.</li>
         <li>Blood vessels carrying deoxygenated blood are typically depicted in blue, while those carrying oxygenated blood are shown in red on anatomical models.</li>
