@@ -1,3 +1,46 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "tech-1",
+      "description": "Abstract technology background with connecting dots and lines",
+      "imageUrl": "https://images.unsplash.com/photo-1689443111130-6e9c7dfd8f9e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx0ZWNobm9sb2d5JTIwYWJzdHJhY3R8ZW58MHx8fHwxNzYxMzc4NzI3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "technology abstract"
+    },
+    {
+      "id": "health-1",
+      "description": "A vibrant flat lay of healthy foods including fruits, vegetables, and nuts",
+      "imageUrl": "https://images.unsplash.com/photo-1498837167922-ddd27525d352?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxoZWFsdGh5JTIwZm9vZHxlbnwwfHx8fDE3NjE0NjYyMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "healthy food"
+    },
+    {
+      "id": "apps-1",
+      "description": "A smartphone screen displaying a grid of colorful app icons",
+      "imageUrl": "https://images.unsplash.com/photo-1644794472051-36d154dfe487?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxwaG9uZSUyMGFwcHN8ZW58MHx8fHwxNzYxNDgzNjMxfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "phone apps"
+    },
+    {
+      "id": "tech-2",
+      "description": "A futuristic server room with glowing blue lights",
+      "imageUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYXRhJTIwY2VudGVyfGVufDB8fHx8MTc2MTQ0NTk5NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data center"
+    },
+    {
+      "id": "health-2",
+      "description": "A person practicing yoga on a mat at sunrise",
+      "imageUrl": "https://images.unsplash.com/photo-1636619297905-54f124aa90b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx5b2dhJTIwc3VucmlzZXxlbnwwfHx8fDE3NjE0NDczMjh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "yoga sunrise"
+    },
+    {
+      "id": "apps-2",
+      "description": "A person's hand holding a smartphone and interacting with a social media app",
+      "imageUrl": "https://images.unsplash.com/photo-1755541516479-bc12a9edcca9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MXwxfHNlYXJjaHwxfHxzb2NpYWwlMjBtZWRpYXxlbnwwfHx8fDE3NjE0NTM3OTB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "social media"
+    },
+    {
+      "id": "tech-3",
+      "description": "An AI-powered robot looking at a screen with data",
+      "imageUrl": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhaSUyMHJvYm90fGVufDB8fHx8MTc2MTQ1MzA0MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "ai robot"
+    }
+  ]
 }
