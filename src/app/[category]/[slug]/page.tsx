@@ -126,16 +126,16 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
 
           <div
             className="prose prose-lg max-w-none p-6 sm:p-8 md:p-12
-                       prose-p:text-slate-700 prose-p:leading-relaxed prose-p:text-base
+                       prose-p:text-slate-700 prose-p:leading-relaxed 
                        prose-headings:text-slate-900 prose-headings:font-bold
-                       prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 prose-h2:pb-2 prose-h2:border-b
+                       prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 
                        prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
                        prose-a:text-primary hover:prose-a:underline
-                       prose-ul:list-disc prose-ul:pl-5 marker:text-primary
-                       prose-ol:list-decimal prose-ol:pl-5 marker:text-primary
+                       prose-ul:list-disc prose-ul:pl-5 prose-li:marker:text-primary
+                       prose-ol:list-decimal prose-ol:pl-5 prose-li:marker:text-primary
                        prose-li:mb-2
                        prose-strong:text-slate-900
-                       prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-slate-600 prose-blockquote:bg-slate-50 prose-blockquote:rounded-r-lg prose-blockquote:py-3"
+                       prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-slate-600"
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
           
