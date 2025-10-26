@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, ChevronDown, Youtube } from "lucide-react";
+import { Menu, Youtube } from "lucide-react";
 import { Logo } from "../icons";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
@@ -52,9 +52,9 @@ export function Header({ categories }: { categories: Category[] }) {
         </nav>
 
         <div className="hidden md:flex items-center justify-end gap-2">
-            <Button variant="outline" asChild>
+            <Button variant="outline" className="group transition-all duration-300 hover:bg-[#FF0000] hover:text-white hover:border-[#FF0000]" asChild>
                 <a href="https://youtube.com" target="_blank" rel="noopener noreferrer">
-                    <Youtube />
+                    <Youtube className="group-hover:scale-125 transition-transform duration-300" />
                     Youtube
                 </a>
             </Button>
