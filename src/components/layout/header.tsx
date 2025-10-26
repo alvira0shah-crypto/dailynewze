@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Search } from "lucide-react";
+import { Menu, ChevronDown } from "lucide-react";
 import { Logo } from "../icons";
 import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
@@ -16,26 +16,49 @@ export function Header({ categories }: { categories: Category[] }) {
 
   const navLinks = [
     { href: "/", label: "Home" },
-    ...categories.map((cat) => ({
-      href: `/${cat.slug}`,
-      label: cat.name,
-    })),
+    { href: "/blog", label: "Blog" },
+    { 
+      href: "#", 
+      label: "Service", 
+      dropdown: categories.map(cat => ({ href: `/${cat.slug}`, label: cat.name })) 
+    },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 w-full border-b bg-background">
+      <div className="container mx-auto flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2 font-semibold">
           <Logo />
         </Link>
         
+        {/* Desktop Menu */}
+        <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href + link.label}
+              href={link.href}
+              className={cn(
+                "text-foreground/80 transition-colors hover:text-primary",
+                pathname === link.href && "text-primary font-semibold"
+              )}
+            >
+              <span className="flex items-center gap-1">
+                {link.label}
+                {link.dropdown && <ChevronDown className="h-4 w-4" />}
+              </span>
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden md:flex items-center justify-end gap-2">
+            <Button variant="ghost">Sign in</Button>
+            <Button>Register</Button>
+        </div>
+
         {/* Mobile Menu */}
         <div className="md:hidden flex items-center gap-2">
-            <Button variant="ghost" size="icon">
-                <Search className="h-5 w-5" />
-            </Button>
             <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
                 <SheetTrigger asChild>
                 <Button variant="ghost" size="icon">
@@ -52,7 +75,7 @@ export function Header({ categories }: { categories: Category[] }) {
                     <nav className="flex flex-col gap-4 px-4">
                         {navLinks.map((link) => (
                         <Link
-                            key={link.href}
+                            key={link.href + link.label}
                             href={link.href}
                             onClick={() => setMobileMenuOpen(false)}
                             className={cn(
@@ -64,31 +87,12 @@ export function Header({ categories }: { categories: Category[] }) {
                         </Link>
                         ))}
                     </nav>
+                    <div className="mt-auto flex flex-col gap-2 p-4">
+                        <Button variant="ghost">Sign in</Button>
+                        <Button>Register</Button>
+                    </div>
                 </SheetContent>
             </Sheet>
-        </div>
-
-
-        {/* Desktop Menu */}
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={cn(
-                "text-muted-foreground transition-colors hover:text-primary",
-                pathname === link.href && "text-primary"
-              )}
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="hidden md:flex items-center justify-end">
-            <Button variant="ghost" size="icon">
-                <Search className="h-5 w-5" />
-            </Button>
         </div>
       </div>
     </header>
