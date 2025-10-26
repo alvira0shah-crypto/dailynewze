@@ -75,7 +75,7 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="bg-card rounded-xl p-8 shadow-sm">
+      <div className="bg-card rounded-xl p-4 sm:p-8 shadow-sm">
         <Breadcrumb items={breadcrumbItems} />
         <article>
           <header className="mb-8">
@@ -105,7 +105,7 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
             <div className="relative aspect-video rounded-lg overflow-hidden mb-8">
               <Image
                 src={image.imageUrl}
-                alt={image.description}
+                alt={article.title}
                 fill
                 className="object-cover"
                 priority
@@ -115,7 +115,17 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
           )}
 
           <div
-            className="prose prose-lg max-w-none prose-p:mb-5 prose-h2:mb-4 prose-h2:mt-8 prose-h2:font-bold prose-h2:text-2xl prose-a:text-primary hover:prose-a:underline prose-ol:ml-5 prose-ul:ml-5"
+            className="prose prose-lg max-w-none 
+                       prose-p:leading-relaxed prose-p:mb-6
+                       prose-headings:font-bold prose-headings:font-headline prose-headings:mt-10 prose-headings:mb-4
+                       prose-h2:text-3xl prose-h2:border-b prose-h2:pb-3
+                       prose-h3:text-2xl 
+                       prose-a:text-primary hover:prose-a:underline
+                       prose-ul:list-disc prose-ul:pl-6 prose-ul:space-y-2
+                       prose-ol:list-decimal prose-ol:pl-6 prose-ol:space-y-2
+                       prose-li:mb-2
+                       prose-strong:font-semibold
+                       prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-4 prose-blockquote:italic prose-blockquote:text-muted-foreground"
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
 

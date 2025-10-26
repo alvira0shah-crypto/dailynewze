@@ -29,7 +29,6 @@ const articles: Article[] = [
       <p>Moreover, the heart's internal structure extends beyond its physical components. It embodies a network of nerves, vessels, and specialized cells that regulate its rhythm, responding dynamically to physiological demands. The intricate conduction system, comprising the sinoatrial node, atrioventricular node, and Purkinje fibers, orchestrates each heartbeat with astonishing accuracy.</p>
       <p>Yet, within this complexity lies vulnerability. Structural abnormalities, congenital defects, or acquired conditions can disrupt the heart's harmonious function, leading to cardiovascular diseases of varying severity. Understanding the nuances of the heart's internal structure becomes imperative in diagnosing and treating such conditions effectively.</p>
       <p>In essence, delving into the heart's internal structure unveils a marvel of biological engineering, intertwining form and function with an elegance that continues to captivate medical science. Beyond its mechanical prowess, the heart symbolizes the essence of life itself, reminding us of the profound interplay between structure, function, and the human experience.</p>
-
       <p>The heart's interior comprises four chambers:</p>
       <ul>
         <li><b>Right atrium:</b> Receives deoxygenated blood returning from the body.</li>
@@ -95,9 +94,9 @@ const articles: Article[] = [
     excerpt: 'Artificial Intelligence is evolving at an unprecedented pace. Here are the key trends that will shape the industry this year.',
     content: `
 <p>Artificial Intelligence (AI) is no longer a futuristic concept; it's a present-day reality transforming industries, economies, and our daily lives. As we move further into 2024, several key trends are emerging that signal where AI is headed. From advancements in generative models to the increasing importance of ethical AI, here’s what you need to keep an eye on.</p>
-<h2 class="text-2xl font-bold my-4">1. Generative AI Goes Multimodal</h2>
+<h2>1. Generative AI Goes Multimodal</h2>
 <p>While 2023 was the year of the large language model (LLM), 2024 is seeing a shift towards multimodal AI. These systems can understand and generate content across various formats, including text, images, and audio. Imagine an AI that can create a video from a simple text prompt or write a piece of music based on a picture. This convergence of modalities will unlock new creative and practical applications.</p>
-<h2 class="text-2xl font-bold my-4">2. The Rise of Small Language Models (SLMs)</h2>
+<h2>2. The Rise of Small Language Models (SLMs)</h2>
 <p>While massive models like GPT-4 dominate headlines, there's a growing movement towards smaller, more efficient models. Small Language Models (SLMs) are designed to run on-device, offering lower latency, enhanced privacy, and reduced operational costs. These are perfect for specialized applications on smartphones and other edge devices, bringing powerful AI capabilities directly into the hands of users without relying on the cloud.</p>
 `
   },
@@ -112,7 +111,7 @@ const articles: Article[] = [
     excerpt: 'Discover how the practice of mindful eating can transform your relationship with food and improve your overall well-being.',
     content: `
 <p>In our fast-paced world, we often eat on autopilot, barely registering the food we consume. Mindful eating is the practice of paying full attention to the experience of eating and drinking, both inside and outside the body. It’s about using all your senses to savor your food, which can lead to better digestion, improved weight management, and a more profound sense of satisfaction from your meals.</p>
-<h2 class="text-2xl font-bold my-4">How to Practice Mindful Eating</h2>
+<h2>How to Practice Mindful Eating</h2>
 <p>Start small. For your next meal, try to eliminate distractions like your phone or the TV. Pay attention to the colors, smells, and textures of your food. Chew slowly and deliberately, noticing all the flavors. By focusing on the present moment, you can start to rebuild a healthier and more enjoyable relationship with food.</p>
 `
   },
@@ -127,7 +126,7 @@ const articles: Article[] = [
     excerpt: 'Boost your efficiency and organize your life with these must-have productivity applications for your smartphone and desktop.',
     content: `
 <p>In a world filled with distractions, staying productive can be a challenge. Thankfully, there are countless apps designed to help us focus, manage our tasks, and achieve our goals. We've sifted through the noise to bring you the top 5 productivity apps that are making waves in 2024.</p>
-<ol class="list-decimal list-inside space-y-2 my-4">
+<ol>
   <li><strong>Notion:</strong> The all-in-one workspace for your notes, tasks, wikis, and databases.</li>
   <li><strong>Todoist:</strong> A powerful yet simple to-do list and task manager.</li>
   <li><strong>Forest:</strong> Stay focused and plant virtual trees. A great way to beat phone addiction.</li>
