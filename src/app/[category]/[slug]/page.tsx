@@ -115,7 +115,7 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
           )}
 
           <div
-            className="prose-custom"
+            className="prose prose-lg max-w-none prose-p:mb-5 prose-h2:mb-4 prose-h2:mt-8 prose-h2:font-bold prose-h2:text-2xl prose-a:text-primary hover:prose-a:underline prose-ol:ml-5 prose-ul:ml-5"
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
 
@@ -133,34 +133,6 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
                 </div>
             </section>
         )}
-       <style jsx>{`
-          .prose-custom {
-            line-height: 1.75;
-            color: hsl(var(--foreground) / 0.9);
-          }
-          .prose-custom :global(h2) {
-            font-size: 1.5rem; /* 24px */
-            line-height: 2rem; /* 32px */
-            font-weight: 700;
-            margin-top: 2.5rem;
-            margin-bottom: 1.5rem;
-          }
-          .prose-custom :global(p) {
-            margin-bottom: 1.25rem;
-          }
-          .prose-custom :global(a) {
-            color: hsl(var(--primary));
-            text-decoration: underline;
-            transition: color 0.2s;
-          }
-          .prose-custom :global(a:hover) {
-            color: hsl(var(--primary));
-          }
-          .prose-custom :global(ol), .prose-custom :global(ul) {
-            margin-left: 1.5rem;
-            margin-bottom: 1.25rem;
-          }
-      `}</style>
     </>
   );
 }
