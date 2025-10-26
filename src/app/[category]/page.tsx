@@ -35,8 +35,8 @@ export default function CategoryPage({ params }: { params: { category: string } 
   }
 
   return (
-    <div className="container mx-auto px-4 py-8 sm:py-12">
-      <h1 className="text-3xl md:text-4xl font-bold mb-8 font-headline border-b pb-4">
+    <div className="space-y-8">
+      <h1 className="text-3xl md:text-4xl font-bold font-headline">
         Category: {category.name}
       </h1>
       {articles.length > 0 ? (

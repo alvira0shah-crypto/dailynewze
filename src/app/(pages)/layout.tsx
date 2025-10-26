@@ -1,10 +1,8 @@
 export default function PagesLayout({ children }: { children: React.ReactNode }) {
     return (
-      <div className="bg-background">
-        <div className="container mx-auto max-w-4xl px-4 py-8 sm:py-12">
-          <div className="prose-custom">
+      <div className="bg-card rounded-xl p-8 shadow-sm">
+        <div className="prose-custom max-w-none">
             {children}
-          </div>
         </div>
         <style jsx>{`
           .prose-custom {
@@ -30,12 +28,11 @@ export default function PagesLayout({ children }: { children: React.ReactNode })
           }
           .prose-custom :global(a) {
             color: hsl(var(--primary));
-            text-decoration: underline;
-            text-decoration-color: hsl(var(--primary) / 0.5);
+            text-decoration: none;
             transition: color 0.2s ease-in-out;
           }
           .prose-custom :global(a:hover) {
-            color: hsl(var(--primary));
+            text-decoration: underline;
           }
         `}</style>
       </div>

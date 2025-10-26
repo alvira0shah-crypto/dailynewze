@@ -7,6 +7,7 @@ import { SocialShare } from '@/components/social-share';
 import { Breadcrumb } from '@/components/layout/breadcrumb';
 import { ArticleCard } from '@/components/article-card';
 import type { Metadata, ResolvingMetadata } from 'next'
+import { Badge } from '@/components/ui/badge';
 
 type Props = {
   params: { slug: string, category: string }
@@ -74,10 +75,11 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="container mx-auto max-w-4xl px-4 py-8 sm:py-12">
+      <div className="bg-card rounded-xl p-8 shadow-sm">
         <Breadcrumb items={breadcrumbItems} />
         <article>
           <header className="mb-8">
+            <Badge variant="secondary" className="mb-4">{category.name}</Badge>
             <h1 className="text-3xl md:text-5xl font-extrabold mb-4 font-headline leading-tight">
               {article.title}
             </h1>
@@ -119,9 +121,10 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
 
           <SocialShare title={article.title} />
         </article>
+      </div>
 
         {relatedArticles.length > 0 && (
-            <section className="mt-16 border-t pt-8">
+            <section className="mt-12">
                 <h2 className="text-2xl font-bold mb-6 font-headline">Related Articles</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
                     {relatedArticles.map((relatedArticle) => (
@@ -130,7 +133,6 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
                 </div>
             </section>
         )}
-      </div>
        <style jsx>{`
           .prose-custom {
             line-height: 1.75;

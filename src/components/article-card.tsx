@@ -15,7 +15,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
   const image = PlaceHolderImages.find((img) => img.id === article.image);
 
   return (
-    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 rounded-xl border">
+    <Card className="flex flex-col h-full overflow-hidden transition-all duration-300 ease-in-out hover:shadow-xl hover:-translate-y-1 rounded-xl border-0 shadow-sm">
       <CardHeader className="p-0">
         <Link href={`/${article.categorySlug}/${article.slug}`}>
           <div className="relative aspect-video">
@@ -24,7 +24,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
                 src={image.imageUrl}
                 alt={image.description}
                 fill
-                className="object-cover"
+                className="object-cover rounded-t-xl"
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 data-ai-hint={image.imageHint}
               />
@@ -40,7 +40,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
                 </Badge>
             )}
         </div>
-        <CardTitle className="text-xl font-bold leading-snug mb-3 font-headline">
+        <CardTitle className="text-lg font-bold leading-snug mb-3 font-headline">
           <Link href={`/${article.categorySlug}/${article.slug}`} className="hover:text-primary transition-colors">
             {article.title}
           </Link>
