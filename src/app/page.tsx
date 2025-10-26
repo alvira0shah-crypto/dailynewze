@@ -1,11 +1,8 @@
 import { getArticles, getCategories } from '@/lib/data';
 import { ArticleCard } from '@/components/article-card';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Search } from 'lucide-react';
 import { FeaturedPostCard } from '@/components/featured-post-card';
 import { Badge } from '@/components/ui/badge';
-import Link from 'next/link';
+import { SearchComponent } from '@/components/search';
 
 export default function Home() {
   const articles = getArticles();
@@ -22,13 +19,7 @@ export default function Home() {
         <p className="max-w-2xl mx-auto text-muted-foreground mb-8">
           Discover the achievements that set us apart. From groundbreaking projects to industry accolades, we take pride in our accomplishments.
         </p>
-        <div className="flex max-w-lg mx-auto">
-            <div className="relative w-full">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input placeholder="Input Placeholder" className="pl-10 h-12 rounded-r-none focus-visible:ring-0" />
-            </div>
-            <Button className="h-12 rounded-l-none">Find Now</Button>
-        </div>
+        <SearchComponent />
       </section>
 
       <section>
