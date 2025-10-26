@@ -78,10 +78,10 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="bg-card rounded-xl p-4 sm:p-8 shadow-sm">
+      <div className="bg-card rounded-xl shadow-sm overflow-hidden">
         <Breadcrumb items={breadcrumbItems} />
         <article>
-          <header className="mb-8">
+          <header className="p-4 sm:p-8">
             <Badge variant="default" className="mb-4 uppercase tracking-wider font-semibold">{category.name}</Badge>
             <h1 className="text-3xl md:text-5xl font-extrabold mb-4 font-headline leading-tight text-slate-800">
               {article.title}
@@ -109,7 +109,7 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
           </header>
 
           {image && (
-            <div className="relative aspect-video rounded-lg overflow-hidden mb-8 shadow-lg">
+            <div className="relative aspect-video shadow-lg">
               <Image
                 src={image.imageUrl}
                 alt={article.title}
@@ -122,7 +122,7 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
           )}
 
           <div
-            className="prose prose-lg max-w-none 
+            className="prose prose-lg max-w-none p-4 sm:p-8 
                        prose-p:mb-6 prose-p:leading-relaxed prose-p:text-slate-700
                        prose-headings:font-bold prose-headings:text-slate-800 prose-headings:mb-4 prose-headings:mt-10
                        prose-h2:text-3xl prose-h2:border-b prose-h2:pb-2
@@ -136,9 +136,9 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
           
-          <Separator className="my-8" />
+          <Separator className="my-0" />
 
-          <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+          <div className="flex flex-col sm:flex-row justify-between items-center gap-4 p-4 sm:p-8 bg-slate-50/70">
              <div className="flex flex-wrap gap-2">
                 <span className="text-sm font-medium self-center">Tags:</span>
                 <Badge variant="secondary">Heart</Badge>
