@@ -3,8 +3,9 @@ import { Poppins } from 'next/font/google';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
-import { Sidebar } from '@/components/layout/sidebar';
 import { Header } from '@/components/layout/header';
+import { getCategories } from '@/lib/data';
+import { Footer } from '@/components/layout/footer';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -22,6 +23,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const categories = getCategories();
   return (
     <html lang="en" className="h-full">
       <body
@@ -30,12 +32,10 @@ export default function RootLayout({
           poppins.variable
         )}
       >
-        <div className="flex min-h-screen">
-          <Sidebar />
-          <div className="flex flex-1 flex-col">
-            <Header />
-            <main className="flex-grow p-8">{children}</main>
-          </div>
+        <div className="flex flex-col min-h-screen">
+          <Header categories={categories} />
+          <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">{children}</main>
+          <Footer />
         </div>
         <Toaster />
       </body>

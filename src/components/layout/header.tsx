@@ -4,51 +4,92 @@ import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Bell, Menu, Search, User } from "lucide-react";
-import { Input } from "../ui/input";
+import { Menu, Search } from "lucide-react";
+import { Logo } from "../icons";
+import { cn } from "@/lib/utils";
+import { usePathname } from "next/navigation";
+import type { Category } from "@/types";
 
-export function Header() {
+export function Header({ categories }: { categories: Category[] }) {
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  const navLinks = [
+    { href: "/", label: "Home" },
+    ...categories.map((cat) => ({
+      href: `/${cat.slug}`,
+      label: cat.name,
+    })),
+    { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" },
+  ];
 
   return (
-    <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b bg-card px-6">
-      {/* Mobile Menu */}
-      <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
-        <SheetTrigger asChild>
-          <Button
-            variant="outline"
-            size="icon"
-            className="shrink-0 md:hidden"
-          >
-            <Menu className="h-5 w-5" />
-            <span className="sr-only">Toggle navigation menu</span>
-          </Button>
-        </SheetTrigger>
-        <SheetContent side="left" className="flex flex-col">
-          {/* Mobile Sidebar Content can be placed here */}
-        </SheetContent>
-      </Sheet>
+    <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="container mx-auto flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
+        <Link href="/" className="flex items-center gap-2 font-semibold">
+          <Logo />
+        </Link>
+        
+        {/* Mobile Menu */}
+        <div className="md:hidden flex items-center gap-2">
+            <Button variant="ghost" size="icon">
+                <Search className="h-5 w-5" />
+            </Button>
+            <Sheet open={isMobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+                <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                    <Menu className="h-6 w-6" />
+                    <span className="sr-only">Toggle navigation menu</span>
+                </Button>
+                </SheetTrigger>
+                <SheetContent side="left" className="flex flex-col w-full max-w-sm">
+                    <div className="py-6">
+                        <Link href="/" className="flex items-center gap-2 font-semibold px-4">
+                            <Logo />
+                        </Link>
+                    </div>
+                    <nav className="flex flex-col gap-4 px-4">
+                        {navLinks.map((link) => (
+                        <Link
+                            key={link.href}
+                            href={link.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className={cn(
+                            "text-lg font-medium text-muted-foreground transition-colors hover:text-primary",
+                            pathname === link.href && "text-primary"
+                            )}
+                        >
+                            {link.label}
+                        </Link>
+                        ))}
+                    </nav>
+                </SheetContent>
+            </Sheet>
+        </div>
 
-      {/* Header Content */}
-      <div className="flex w-full items-center gap-4 md:ml-auto md:gap-2 lg:gap-4">
-        <form className="ml-auto flex-1 sm:flex-initial">
-          <div className="relative hidden md:block">
-            <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
-            <Input
-              type="search"
-              placeholder="Search articles..."
-              className="pl-8 sm:w-[300px] md:w-[200px] lg:w-[300px] bg-secondary"
-            />
-          </div>
-        </form>
-        <Button variant="ghost" size="icon" className="rounded-full">
-          <Bell className="h-5 w-5" />
-          <span className="sr-only">Toggle notifications</span>
-        </Button>
-        <Button variant="ghost" size="icon" className="rounded-full">
-          <User className="h-5 w-5" />
-          <span className="sr-only">User menu</span>
-        </Button>
+
+        {/* Desktop Menu */}
+        <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className={cn(
+                "text-muted-foreground transition-colors hover:text-primary",
+                pathname === link.href && "text-primary"
+              )}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden md:flex items-center justify-end">
+            <Button variant="ghost" size="icon">
+                <Search className="h-5 w-5" />
+            </Button>
+        </div>
       </div>
     </header>
   );

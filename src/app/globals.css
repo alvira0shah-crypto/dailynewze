@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 240 10% 98%; /* Lighter Gray */
+    --background: 240 10% 98%;
     --foreground: 240 10% 3.9%;
     --card: 0 0% 100%;
     --card-foreground: 240 10% 3.9%;
@@ -25,6 +25,7 @@
     --ring: 217 91% 60%;
     --radius: 0.5rem;
   }
+
   .dark {
     --background: 240 10% 3.9%;
     --foreground: 0 0% 98%;
