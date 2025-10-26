@@ -15,15 +15,15 @@ export function Header({ categories }: { categories: Category[] }) {
   const pathname = usePathname();
 
   const navLinks = [
-    { href: "/", label: "Home" },
-    { href: "/blog", label: "Blog" },
-    { 
-      href: "#", 
-      label: "Service", 
-      dropdown: categories.map(cat => ({ href: `/${cat.slug}`, label: cat.name })) 
-    },
-    { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
+    { href: "/ai", label: "AI" },
+    { href: "/news", label: "News" },
+    { href: "/loans", label: "Loans" },
+    { href: "/social", label: "Social" },
+    { href: "/health", label: "Health" },
+    { href: "/program", label: "Program" },
+    { href: "/updates", label: "Updates" },
+    { href: "/insurance", label: "Insurance" },
+    { href: "/technology", label: "Technology" },
   ];
 
   return (
