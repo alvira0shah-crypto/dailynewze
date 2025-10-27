@@ -13,12 +13,12 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
     const mainContentSpan = isHomePage ? "lg:col-span-8" : "lg:col-span-8 bg-card p-6 sm:p-8 md:p-10 rounded-xl shadow-sm";
 
     return (
-        <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
                 <div className={mainContentSpan}>
                     {children}
                 </div>
-                <aside className="lg:col-span-4 space-y-8">
+                <aside className="lg:col-span-4 space-y-8 py-8">
                     <div className="bg-card p-6 rounded-xl shadow-sm">
                         <h3 className="text-xl font-bold mb-4 pb-2 border-b-2 border-primary inline-block">Featured</h3>
                         <div className="space-y-6">
