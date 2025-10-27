@@ -28,7 +28,7 @@ export function Header({ categories }: { categories: Category[] }) {
 
   return (
     <header className="sticky top-0 z-40 w-full">
-      <div className="container mx-auto flex h-20 items-center justify-between rounded-b-lg border-b bg-background px-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto flex h-20 items-center justify-between rounded-b-lg border-b bg-white px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2 font-semibold">
           <Logo />
         </Link>
