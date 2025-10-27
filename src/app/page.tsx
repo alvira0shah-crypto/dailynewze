@@ -23,7 +23,7 @@ export default function Home() {
       </section>
 
       <MainLayout>
-        <section>
+        <section className="py-8">
           <div className="space-y-8">
             <h2 className="text-2xl font-bold">Latest articles</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
