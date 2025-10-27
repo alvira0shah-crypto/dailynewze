@@ -2,6 +2,7 @@ import { getArticles } from '@/lib/data';
 import { ArticleCard } from '@/components/article-card';
 import { FeaturedPostCard } from '@/components/featured-post-card';
 import { AdSense } from '@/components/adsense';
+import { SearchComponent } from '@/components/search';
 
 export default function Home() {
   const articles = getArticles();
@@ -10,7 +11,18 @@ export default function Home() {
 
   return (
     <>
-      {/* This container can be removed if you want the main layout to handle the container */}
+      <section className="text-center py-16 md:py-24 bg-card border-b">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+              Explore a World of Knowledge
+            </h1>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
+              Your daily source for the latest insights on Technology, Health, Apps, and more.
+            </p>
+            <SearchComponent />
+        </div>
+      </section>
+
       <div className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start py-16">
           {/* Left Section: Latest Articles */}
