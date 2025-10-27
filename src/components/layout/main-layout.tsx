@@ -19,7 +19,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                 {!isHomePage && (
                     <aside className="lg:col-span-4 space-y-8">
                         <div className="bg-card p-6 rounded-xl shadow-sm">
-                            <h3 className="text-xl font-bold mb-4 pb-2 border-b-2 border-primary inline-block">Latest Articles</h3>
+                            <h3 className="text-xl font-bold mb-4 pb-2 border-b-2 border-primary inline-block">Featured</h3>
                             <div className="space-y-6">
                                 {latestArticles.map((article) => (
                                     <FeaturedPostCard key={article.id} article={article} />
