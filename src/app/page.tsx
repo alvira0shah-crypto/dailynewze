@@ -11,8 +11,8 @@ export default function Home() {
 
   return (
     <>
-      <section className="text-center py-16 md:py-24 bg-card border-b">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="text-center bg-card border-b">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 md:pt-32 pb-16 md:pb-24">
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
               Explore a World of Knowledge
             </h1>
