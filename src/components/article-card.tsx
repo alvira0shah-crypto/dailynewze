@@ -21,7 +21,7 @@ export function ArticleCard({ article }: ArticleCardProps) {
         {image && (
             <Image
                 src={image.imageUrl}
-                alt={image.description}
+                alt={article.title}
                 fill
                 className="object-cover rounded-xl transition-transform duration-300 ease-in-out group-hover:scale-105"
                 data-ai-hint={image.imageHint}
@@ -32,9 +32,9 @@ export function ArticleCard({ article }: ArticleCardProps) {
             {category && (
                 <Badge variant="secondary" className="mb-2 bg-white/20 text-white border-0">{category.name}</Badge>
             )}
-            <h2 className="text-xl font-bold leading-tight line-clamp-3">
+            <h3 className="text-xl font-bold leading-tight line-clamp-3">
                 {article.title}
-            </h2>
+            </h3>
             <p className="text-white/80 text-sm mt-2 line-clamp-3">
               {article.excerpt}
             </p>
