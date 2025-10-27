@@ -1,6 +1,5 @@
-import { getArticles, getCategories } from '@/lib/data';
+import { getArticles } from '@/lib/data';
 import { ArticleCard } from '@/components/article-card';
-import { FeaturedPostCard } from '@/components/featured-post-card';
 import { Badge } from '@/components/ui/badge';
 import { SearchComponent } from '@/components/search';
 import { MainLayout } from '@/components/layout/main-layout';
@@ -22,18 +21,25 @@ export default function Home() {
         </div>
       </section>
 
-      <MainLayout>
-        <section>
-          <div className="space-y-8">
-            <h2 className="text-2xl font-bold">Latest articles</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
-                {mainArticles.map((article) => (
-                    <ArticleCard key={article.id} article={article} />
-                ))}
-            </div>
+      <div className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start py-16">
+          <div className="lg:col-span-8">
+            <section>
+              <div className="space-y-8">
+                <h2 className="text-2xl font-bold">Latest articles</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                    {mainArticles.map((article) => (
+                        <ArticleCard key={article.id} article={article} />
+                    ))}
+                </div>
+              </div>
+            </section>
           </div>
-        </section>
-      </MainLayout>
+          <MainLayout>
+            {/* Sidebar content is now rendered by MainLayout */}
+          </MainLayout>
+        </div>
+      </div>
     </>
   );
 }
