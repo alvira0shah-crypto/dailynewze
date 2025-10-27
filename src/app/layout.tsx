@@ -7,7 +7,6 @@ import { Header } from '@/components/layout/header';
 import { getCategories } from '@/lib/data';
 import { Footer } from '@/components/layout/footer';
 import { AdSenseScript } from '@/components/adsense';
-import { MainLayout } from '@/components/layout/main-layout';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -37,11 +36,9 @@ export default function RootLayout({
           inter.variable
         )}
       >
-        <div className="flex flex-col min-h-screen bg-background">
+        <div className="flex flex-col min-h-screen">
           <Header categories={categories} />
-            <MainLayout>
-              {children}
-            </MainLayout>
+            {children}
           <Footer />
         </div>
         <Toaster />
