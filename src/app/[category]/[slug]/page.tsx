@@ -2,13 +2,12 @@ import { getArticleBySlug, getArticlesByCategory, getCategoryBySlug } from '@/li
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
-import { Calendar, User, Clock, Facebook, Twitter, Linkedin } from 'lucide-react';
+import { Calendar, User, Clock } from 'lucide-react';
 import { SocialShare } from '@/components/social-share';
-import { Breadcrumb } from '@/components/layout/breadcrumb';
 import { ArticleCard } from '@/components/article-card';
 import type { Metadata, ResolvingMetadata } from 'next'
 import { Badge } from '@/components/ui/badge';
-import { Separator } from '@/components/ui/separator';
+import { AdSense } from '@/components/adsense';
 
 type Props = {
   params: { slug: string, category: string }
@@ -49,14 +48,8 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
   }
 
   const image = PlaceHolderImages.find((img) => img.id === article.image);
-  const relatedArticles = getArticlesByCategory(category.slug).filter(a => a.id !== article.id).slice(0, 3);
+  const relatedArticles = getArticlesByCategory(category.slug).filter(a => a.id !== article.id).slice(0, 2);
 
-  const breadcrumbItems = [
-    { label: 'Home', href: '/' },
-    { label: category.name, href: `/${category.slug}` },
-    { label: article.title, href: `/${category.slug}/${article.slug}` },
-  ];
-  
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
@@ -73,23 +66,22 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
 
   const readingTime = Math.ceil(article.content.split(/\s+/).length / 200);
 
-
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+      <div className="bg-card rounded-xl shadow-sm overflow-hidden">
         <article>
-          <header className="p-6 sm:p-8 md:p-12 border-b">
+          <header className="p-6 sm:p-8 md:p-10 border-b">
              {category && (
-              <span className="inline-block bg-primary text-primary-foreground py-1 px-3 rounded-md text-sm font-semibold mb-4 uppercase tracking-wide">{category.name}</span>
+              <span className="inline-block bg-primary text-primary-foreground py-1.5 px-4 rounded-md text-xs font-bold mb-4 uppercase tracking-wider">{category.name}</span>
             )}
-            <h1 className="text-3xl md:text-4xl font-bold mb-4 text-slate-800 leading-tight">
+            <h1 className="text-3xl md:text-4xl font-bold mb-4 text-foreground leading-tight">
               {article.title}
             </h1>
-            <div className="flex items-center flex-wrap gap-x-6 gap-y-2 text-sm text-slate-600">
+            <div className="flex items-center flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <User className="h-4 w-4 text-primary" />
                 <span>{article.author}</span>
@@ -110,9 +102,13 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
               </div>
             </div>
           </header>
+          
+          <div className="p-6 sm:p-8 md:p-10">
+            <AdSense adSlot="1234567890" />
+          </div>
 
           {image && (
-            <div className="w-full h-64 md:h-96 relative">
+            <div className="w-full aspect-video relative">
               <Image
                 src={image.imageUrl}
                 alt={article.title}
@@ -125,26 +121,30 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
           )}
 
           <div
-            className="prose prose-lg max-w-none p-6 sm:p-8 md:p-12
+            className="prose prose-lg max-w-none p-6 sm:p-8 md:p-10
                        prose-p:text-slate-700 prose-p:leading-relaxed 
-                       prose-headings:text-slate-900 prose-headings:font-bold
-                       prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4 
+                       prose-headings:text-slate-800 prose-headings:font-bold
+                       prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h2:pb-2 prose-h2:border-b
                        prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
                        prose-a:text-primary hover:prose-a:underline
-                       prose-ul:list-disc prose-ul:pl-5 prose-li:marker:text-primary
-                       prose-ol:list-decimal prose-ol:pl-5 prose-li:marker:text-primary
-                       prose-li:mb-2
-                       prose-strong:text-slate-900
+                       prose-ul:list-disc prose-ul:pl-6 prose-li:marker:text-primary
+                       prose-ol:list-decimal prose-ol:pl-6 prose-li:marker:text-primary
+                       prose-li:my-2
+                       prose-strong:text-slate-800
                        prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-slate-600"
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
+
+          <div className="p-6 sm:p-8 md:p-10">
+            <AdSense adSlot="1234567890" />
+          </div>
           
-          <footer className="px-6 sm:px-8 md:p-12 py-6 border-t bg-slate-50 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+          <footer className="px-6 sm:px-8 md:p-10 py-6 border-t bg-slate-50 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
              <div className="flex flex-wrap items-center gap-2">
                 <span className="text-sm font-semibold self-center mr-2">Tags:</span>
-                <Badge variant="secondary" className="rounded-full px-3 py-1">Heart</Badge>
-                <Badge variant="secondary" className="rounded-full px-3 py-1">Health</Badge>
-                <Badge variant="secondary" className="rounded-full px-3 py-1">Anatomy</Badge>
+                <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs">Heart</Badge>
+                <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs">Health</Badge>
+                <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs">Anatomy</Badge>
             </div>
             <SocialShare title={article.title} />
           </footer>
@@ -154,8 +154,8 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
 
         {relatedArticles.length > 0 && (
             <section className="mt-16">
-                <h2 className="text-3xl font-bold mb-8 font-headline text-center">Related Articles</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <h2 className="text-3xl font-bold mb-8 text-center">Related Articles</h2>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                     {relatedArticles.map((relatedArticle) => (
                         <ArticleCard key={relatedArticle.id} article={relatedArticle} />
                     ))}

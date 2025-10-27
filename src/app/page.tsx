@@ -6,10 +6,7 @@ import { SearchComponent } from '@/components/search';
 
 export default function Home() {
   const articles = getArticles();
-  const featuredArticles = articles.slice(0, 3);
-  const latestArticles = articles.slice(3, 5);
-  const mainArticles = articles.slice(0, 2);
-  const secondaryArticles = articles.slice(2, 4);
+  const mainArticles = articles.slice(0, 6);
 
   return (
     <div className="space-y-16">
@@ -23,39 +20,13 @@ export default function Home() {
       </section>
 
       <section>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
-          <div className="lg:col-span-2 space-y-8">
-            <h2 className="text-2xl font-bold">Latest articles</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {mainArticles.map((article) => (
-                    <ArticleCard key={article.id} article={article} />
-                ))}
-            </div>
-             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {secondaryArticles.map((article) => (
-                    <ArticleCard key={article.id} article={article} />
-                ))}
-            </div>
+        <div className="space-y-8">
+          <h2 className="text-2xl font-bold">Latest articles</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {mainArticles.map((article) => (
+                  <ArticleCard key={article.id} article={article} />
+              ))}
           </div>
-
-          <aside className="space-y-8">
-            <div>
-              <h3 className="text-xl font-bold mb-4 pb-2 border-b-2 border-primary inline-block">Featured</h3>
-              <div className="space-y-6">
-                {featuredArticles.map((article) => (
-                  <FeaturedPostCard key={article.id} article={article} />
-                ))}
-              </div>
-            </div>
-            <div>
-              <h3 className="text-xl font-bold mb-4 pb-2 border-b-2 border-primary inline-block">Latest</h3>
-              <div className="space-y-6">
-                {latestArticles.map((article) => (
-                  <FeaturedPostCard key={article.id} article={article} />
-                ))}
-              </div>
-            </div>
-          </aside>
         </div>
       </section>
     </div>
