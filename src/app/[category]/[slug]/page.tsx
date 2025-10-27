@@ -8,6 +8,7 @@ import { ArticleCard } from '@/components/article-card';
 import type { Metadata, ResolvingMetadata } from 'next'
 import { Badge } from '@/components/ui/badge';
 import { AdSense } from '@/components/adsense';
+import { DownloadButton } from '@/components/download-button';
 
 type Props = {
   params: { slug: string, category: string }
@@ -133,6 +134,10 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
                        prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-6 prose-blockquote:italic"
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
+
+          <div className="p-6 sm:p-8 md:p-10">
+             <DownloadButton redirectUrl="https://google.com" />
+          </div>
 
           <div className="p-6 sm:p-8 md:p-10">
             <AdSense adSlot="1234567890" />
