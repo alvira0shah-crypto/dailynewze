@@ -10,6 +10,7 @@ export default function Home() {
 
   return (
     <>
+      {/* This container can be removed if you want the main layout to handle the container */}
       <div className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start py-16">
           {/* Left Section: Latest Articles */}
