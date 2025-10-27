@@ -10,7 +10,7 @@ export default function Home() {
 
   return (
     <div className="space-y-16">
-      <section className="text-center py-12">
+      <section className="text-center">
         <Badge variant="outline" className="mb-4">Blog</Badge>
         <h1 className="text-4xl md:text-5xl font-bold mb-4">Discover our latest news</h1>
         <p className="max-w-2xl mx-auto text-muted-foreground mb-8">
