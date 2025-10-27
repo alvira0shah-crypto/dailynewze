@@ -76,7 +76,7 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
         <article>
           <header className="p-6 sm:p-8 md:p-10 border-b">
              {category && (
-              <span className="inline-block bg-primary text-primary-foreground py-1.5 px-4 rounded-md text-xs font-bold mb-4 uppercase tracking-wider">{category.name}</span>
+              <span className="inline-block bg-primary text-primary-foreground py-1.5 px-4 rounded-md text-sm font-bold mb-4 uppercase tracking-wider">{category.name}</span>
             )}
             <h1 className="text-3xl md:text-4xl font-bold mb-4 text-foreground leading-tight">
               {article.title}
@@ -108,7 +108,7 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
           </div>
 
           {image && (
-            <div className="w-full aspect-video relative">
+            <div className="w-full aspect-video relative mb-8">
               <Image
                 src={image.imageUrl}
                 alt={article.title}
@@ -122,16 +122,15 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
 
           <div
             className="prose prose-lg max-w-none p-6 sm:p-8 md:p-10
-                       prose-p:text-slate-700 prose-p:leading-relaxed 
-                       prose-headings:text-slate-800 prose-headings:font-bold
+                       prose-p:leading-relaxed 
+                       prose-headings:font-bold
                        prose-h2:text-2xl prose-h2:mt-12 prose-h2:mb-4 prose-h2:pb-2 prose-h2:border-b
                        prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
                        prose-a:text-primary hover:prose-a:underline
                        prose-ul:list-disc prose-ul:pl-6 prose-li:marker:text-primary
                        prose-ol:list-decimal prose-ol:pl-6 prose-li:marker:text-primary
                        prose-li:my-2
-                       prose-strong:text-slate-800
-                       prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-6 prose-blockquote:italic prose-blockquote:text-slate-600"
+                       prose-blockquote:border-l-4 prose-blockquote:border-primary prose-blockquote:pl-6 prose-blockquote:italic"
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
 
