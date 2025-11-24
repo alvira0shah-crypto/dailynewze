@@ -117,11 +117,13 @@ export function Header() {
 								<NavigationMenuTrigger>Company</NavigationMenuTrigger>
 								<NavigationMenuContent>
 									<div className="grid md:w-[550px] lg:w-[650px] grid-cols-2 gap-4 p-4">
-                                        <div className="flex flex-col gap-2">
+                                        <ul className="flex flex-col gap-2">
                                             {companyLinks.map((item, i) => (
-                                                <ListItem key={i} {...item} />
+                                                <li key={i}>
+                                                    <ListItem {...item} />
+                                                </li>
                                             ))}
-                                        </div>
+                                        </ul>
 										<ul className="space-y-1 p-2 bg-muted/50 rounded-md">
                                             <li className='px-2 pb-1'>
                                                 <p className='text-sm font-medium text-muted-foreground'>Legal</p>
@@ -161,23 +163,29 @@ export function Header() {
 			<MobileMenu open={open} className="flex flex-col justify-between gap-2 overflow-y-auto">
                 <div>
                     <span className="text-sm font-medium text-muted-foreground px-2">Categories</span>
-                    <div className="flex w-full flex-col gap-y-1 mt-1">
+                    <ul className="flex w-full flex-col gap-y-1 mt-1">
                         {mainNavLinks.map((link) => (
-                            <ListItem key={link.title} {...link} onClick={() => setOpen(false)} />
+                            <li key={link.title}>
+                                <ListItem {...link} onClick={() => setOpen(false)} />
+                            </li>
                         ))}
-                    </div>
+                    </ul>
                     <span className="text-sm font-medium text-muted-foreground px-2 mt-4 block">Company</span>
-                    <div className="flex w-full flex-col gap-y-1 mt-1">
+                    <ul className="flex w-full flex-col gap-y-1 mt-1">
                         {companyLinks.map((link) => (
-                            <ListItem key={link.title} {...link} onClick={() => setOpen(false)} />
+                            <li key={link.title}>
+                                <ListItem {...link} onClick={() => setOpen(false)} />
+                            </li>
                         ))}
-                    </div>
+                    </ul>
                      <span className="text-sm font-medium text-muted-foreground px-2 mt-4 block">Legal</span>
-                    <div className="flex w-full flex-col gap-y-1 mt-1">
+                    <ul className="flex w-full flex-col gap-y-1 mt-1">
                         {legalLinks.map((link) => (
-                            <ListItem key={link.title} {...link} onClick={() => setOpen(false)} />
+                            <li key={link.title}>
+                                <ListItem {...link} onClick={() => setOpen(false)} />
+                            </li>
                         ))}
-                    </div>
+                    </ul>
                 </div>
 				<div className="flex flex-col gap-2">
 					<Button variant="outline" className="w-full bg-transparent" asChild>
@@ -237,30 +245,28 @@ const ListItem = React.forwardRef<
   }
 >(({ className, title, children, icon: Icon, hideIcon, ...props }, ref) => {
   return (
-    <li>
-      <NavigationMenuLink asChild>
-        <a
-          ref={ref}
-          className={cn(
-            'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
-            className
+    <NavigationMenuLink asChild>
+      <a
+        ref={ref}
+        className={cn(
+          'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
+          className
+        )}
+        {...props}
+      >
+        <div className="flex items-center gap-x-2">
+          {Icon && !hideIcon && (
+              <div className="bg-accent/50 flex size-8 items-center justify-center rounded-md border shadow-sm">
+                  <Icon className="text-foreground size-4" />
+              </div>
           )}
-          {...props}
-        >
-          <div className="flex items-center gap-x-2">
-            {Icon && !hideIcon && (
-                <div className="bg-accent/50 flex size-8 items-center justify-center rounded-md border shadow-sm">
-                    <Icon className="text-foreground size-4" />
-                </div>
-            )}
-            <div className="text-sm font-medium leading-none">{title}</div>
-          </div>
-          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-            {children}
-          </p>
-        </a>
-      </NavigationMenuLink>
-    </li>
+          <div className="text-sm font-medium leading-none">{title}</div>
+        </div>
+        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+          {children}
+        </p>
+      </a>
+    </NavigationMenuLink>
   );
 });
 ListItem.displayName = "ListItem"
