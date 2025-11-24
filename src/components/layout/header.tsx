@@ -64,10 +64,10 @@ export function Header() {
     ];
 
     const legalLinks: LinkItem[] = [
-        { title: 'Privacy Policy', href: '/privacy-policy', icon: Shield },
-        { title: 'Cookies Policy', href: '/cookies-policy', icon: FileText },
-        { title: 'Disclaimer', href: '/disclaimer', icon: HelpCircle },
-        { title: 'DMCA', href: '/dmca', icon: RotateCcw },
+        { title: 'Privacy Policy', href: '/privacy-policy', icon: Shield, description: 'Our commitment to your privacy.' },
+        { title: 'Cookies Policy', href: '/cookies-policy', icon: FileText, description: 'How we use cookies.' },
+        { title: 'Disclaimer', href: '/disclaimer', icon: HelpCircle, description: 'Important disclaimers.' },
+        { title: 'DMCA', href: '/dmca', icon: RotateCcw, description: 'Copyright policy.' },
     ];
 
 
@@ -111,24 +111,16 @@ export function Header() {
                             <NavigationMenuItem>
 								<NavigationMenuTrigger className="bg-transparent">Company</NavigationMenuTrigger>
 								<NavigationMenuContent className="bg-background p-1 pr-1.5 pb-1.5">
-									<div className="grid w-lg grid-cols-2 gap-2 md:w-[500px]">
-										<ul className="bg-popover space-y-1 rounded-md border p-2 shadow">
-											{companyLinks.map((item, i) => (
-												<li key={i}>
-													<ListItem {...item} />
-												</li>
-											))}
-										</ul>
-										<ul className="space-y-1 p-2">
+									<div className="grid md:w-[550px] lg:w-[650px] grid-cols-2 gap-4 p-2">
+                                        <div className="flex flex-col gap-2">
+                                            {companyLinks.map((item, i) => (
+                                                <ListItem key={i} {...item} />
+                                            ))}
+                                        </div>
+										<ul className="space-y-1 p-2 bg-muted/50 rounded-md">
 											{legalLinks.map((item, i) => (
 												<li key={i}>
-													<NavigationMenuLink
-														href={item.href}
-														className={cn("flex p-2 hover:bg-accent flex-row rounded-md items-center gap-x-2", pathname === item.href && 'bg-accent/80 text-accent-foreground')}
-													>
-														{item.icon && <item.icon className="text-foreground size-4" />}
-														<span className="font-medium text-sm">{item.title}</span>
-													</NavigationMenuLink>
+                                                    <ListItem {...item} hideIcon={true} />
 												</li>
 											))}
 										</ul>
@@ -234,13 +226,14 @@ function ListItem({
 	icon: Icon,
 	className,
 	href = '#',
+    hideIcon = false,
     ...props
-}: Omit<React.ComponentProps<typeof NavigationMenuLink>, 'href'> & LinkItem) {
+}: Omit<React.ComponentProps<typeof NavigationMenuLink>, 'href'> & LinkItem & { hideIcon?: boolean }) {
     const pathname = usePathname();
 	return (
 		<NavigationMenuLink asChild>
-			<Link href={href} className={cn('w-full flex flex-row items-center gap-x-3 rounded-md p-2 transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground', className, pathname === href && 'bg-accent/80 text-accent-foreground')} {...props}>
-                {Icon && (
+			<Link href={href} className={cn('w-full flex flex-row items-center gap-x-3 rounded-md p-2 transition-colors hover:bg-accent/50 focus:bg-accent/50', className, pathname === href && 'bg-accent text-accent-foreground')} {...props}>
+                {Icon && !hideIcon && (
 				    <div className="bg-accent/50 flex size-10 items-center justify-center rounded-md border shadow-sm">
 					    <Icon className="text-foreground size-5" />
 				    </div>
