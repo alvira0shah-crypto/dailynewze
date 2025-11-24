@@ -1,12 +1,12 @@
 import { getArticles } from '@/lib/data';
-import { ArticleCard } from '@/components/article-card';
-import { FeaturedPostCard } from '@/components/featured-post-card';
 import { AdSense } from '@/components/adsense';
 import { SearchComponent } from '@/components/search';
+import { FeaturedPostCard } from '@/components/featured-post-card';
+import { ArticleListItem } from '@/components/article-list-item';
 
 export default function Home() {
   const articles = getArticles();
-  const mainArticles = articles.slice(0, 6);
+  const mainArticles = articles.slice(0, 4);
   const featuredArticles = articles.slice(0, 3);
 
   return (
@@ -27,14 +27,21 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start py-16">
           
           <div className="lg:col-span-8">
-            <section aria-labelledby="latest-articles-heading">
-               <h2 id="latest-articles-heading" className="text-3xl font-bold mb-8 text-left">
-                  Latest Articles
-                </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <section aria-labelledby="latest-articles-heading" className="w-full">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div className="md:col-span-1">
+                  <h2 id="latest-articles-heading" className="text-4xl font-bold mb-4">
+                    Our Recent Blog
+                  </h2>
+                  <p className="text-muted-foreground">
+                    Discover the latest news and insights on Technology, Health, and Apps. Your daily dose of what matters.
+                  </p>
+                </div>
+                <div className="md:col-span-2 flex flex-col space-y-8">
                   {mainArticles.map((article) => (
-                      <ArticleCard key={article.id} article={article} clampLines={3} />
+                    <ArticleListItem key={article.id} article={article} />
                   ))}
+                </div>
               </div>
             </section>
           </div>
