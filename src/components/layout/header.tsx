@@ -12,22 +12,14 @@ import {
 	NavigationMenuList,
 	NavigationMenuTrigger,
 } from '@/components/ui/navigation-menu';
-import { LucideIcon } from 'lucide-react';
+import { type LucideIcon } from 'lucide-react';
 import {
-	CodeIcon,
-	GlobeIcon,
-	LayersIcon,
-	UserPlusIcon,
 	Users,
-	Star,
 	FileText,
 	Shield,
 	RotateCcw,
 	Handshake,
-	Leaf,
 	HelpCircle,
-	BarChart,
-	PlugIcon,
 } from 'lucide-react';
 import { Logo } from '../icons';
 import { getCategories } from '@/lib/data';
@@ -116,18 +108,31 @@ export function Header() {
 								</NavigationMenuContent>
 							</NavigationMenuItem>
                             <NavigationMenuItem>
-								<NavigationMenuLink asChild className={cn(pathname === '/about' && 'bg-accent/80 text-accent-foreground', "bg-transparent")}>
-                                    <Link href="/about" className="hover:bg-accent rounded-md p-2 px-4">
-                                        About
-                                    </Link>
-                                </NavigationMenuLink>
-							</NavigationMenuItem>
-                            <NavigationMenuItem>
-								<NavigationMenuLink asChild className={cn(pathname === '/contact' && 'bg-accent/80 text-accent-foreground', "bg-transparent")}>
-                                    <Link href="/contact" className="hover:bg-accent rounded-md p-2 px-4">
-                                        Contact
-                                    </Link>
-                                </NavigationMenuLink>
+								<NavigationMenuTrigger className="bg-transparent">Company</NavigationMenuTrigger>
+								<NavigationMenuContent className="bg-background p-1 pr-1.5 pb-1.5">
+									<div className="grid w-lg grid-cols-2 gap-2 md:w-[500px]">
+										<ul className="bg-popover space-y-1 rounded-md border p-2 shadow">
+											{companyLinks.map((item, i) => (
+												<li key={i}>
+													<ListItem {...item} />
+												</li>
+											))}
+										</ul>
+										<ul className="space-y-1 p-2">
+											{legalLinks.map((item, i) => (
+												<li key={i}>
+													<NavigationMenuLink
+														href={item.href}
+														className={cn("flex p-2 hover:bg-accent flex-row rounded-md items-center gap-x-2", pathname === item.href && 'bg-accent/80 text-accent-foreground')}
+													>
+														{item.icon && <item.icon className="text-foreground size-4" />}
+														<span className="font-medium text-sm">{item.title}</span>
+													</NavigationMenuLink>
+												</li>
+											))}
+										</ul>
+									</div>
+								</NavigationMenuContent>
 							</NavigationMenuItem>
 						</NavigationMenuList>
 					</NavigationMenu>
@@ -201,17 +206,22 @@ function MobileMenu({ open, children, className, ...props }: MobileMenuProps) {
 				'fixed top-14 right-0 bottom-0 left-0 z-40 flex flex-col overflow-hidden border-y md:hidden',
 			)}
 		>
-			<div
-				data-slot={open ? 'open' : 'closed'}
-				className={cn(
-					'data-[slot=open]:animate-in data-[slot=open]:zoom-in-97 ease-out',
-					'size-full p-4',
-					className,
-				)}
-				{...props}
-			>
-				{children}
-			</div>
+            <div className="p-4">
+                <SheetHeader>
+                    <SheetTitle className="sr-only">Menu</SheetTitle>
+                </SheetHeader>
+                <div
+                    data-slot={open ? 'open' : 'closed'}
+                    className={cn(
+                        'data-[slot=open]:animate-in data-[slot=open]:zoom-in-97 ease-out',
+                        'size-full',
+                        className,
+                    )}
+                    {...props}
+                >
+                    {children}
+                </div>
+            </div>
 		</div>,
 		document.body,
 	);
@@ -223,11 +233,12 @@ function ListItem({
 	icon: Icon,
 	className,
 	href = '#',
-	...props
+    ...props
 }: Omit<React.ComponentProps<typeof NavigationMenuLink>, 'href'> & LinkItem) {
+    const pathname = usePathname();
 	return (
-		<NavigationMenuLink className={cn('w-full flex flex-row gap-x-2 data-[active=true]:focus:bg-accent data-[active=true]:hover:bg-accent data-[active=true]:bg-accent/50 data-[active=true]:text-accent-foreground hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground rounded-sm p-2', className)} {...props} asChild>
-			<Link href={href}>
+		<NavigationMenuLink asChild>
+			<Link href={href} className={cn('w-full flex flex-row gap-x-2 data-[active=true]:focus:bg-accent data-[active=true]:hover:bg-accent data-[active=true]:bg-accent/50 data-[active=true]:text-accent-foreground hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground rounded-sm p-2', className, pathname === href && 'bg-accent/80')} {...props}>
                 {Icon && (
 				    <div className="bg-background/40 flex aspect-square size-12 items-center justify-center rounded-md border shadow-sm">
 					    <Icon className="text-foreground size-5" />
