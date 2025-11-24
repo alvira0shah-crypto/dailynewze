@@ -26,10 +26,10 @@ export function ArticleListItem({ article }: { article: Article }) {
   return (
     <div className="bg-card p-4 rounded-xl border hover:shadow-lg transition-shadow duration-300">
         <Link href={`/${article.categorySlug}/${article.slug}`} className="group block">
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 items-center">
+            <div className="flex flex-col sm:flex-row gap-6 items-center">
                 {image && (
-                    <div className="col-span-1">
-                        <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
+                    <div className="w-full sm:w-48 flex-shrink-0">
+                        <div className="relative aspect-video sm:aspect-square rounded-lg overflow-hidden">
                             <Image 
                                 src={image.imageUrl} 
                                 alt={article.title} 
@@ -40,7 +40,7 @@ export function ArticleListItem({ article }: { article: Article }) {
                         </div>
                     </div>
                 )}
-                <div className="col-span-2">
+                <div className="flex-grow">
                     <div className="flex items-center gap-4 text-xs text-muted-foreground mb-2">
                         <div className="flex items-center gap-1.5">
                             <Calendar className="h-3.5 w-3.5" />
