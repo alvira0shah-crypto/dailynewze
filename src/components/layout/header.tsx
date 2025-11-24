@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, Youtube } from "lucide-react";
 import { Logo } from "../icons";
 import { cn } from "@/lib/utils";
@@ -74,6 +74,9 @@ export function Header({ categories }: { categories: Category[] }) {
                   </Button>
                   </SheetTrigger>
                   <SheetContent side="left" className="flex flex-col w-full max-w-sm">
+                      <SheetHeader>
+                        <SheetTitle className="sr-only">Menu</SheetTitle>
+                      </SheetHeader>
                       <div className="py-6">
                           <Link href="/" className="flex items-center gap-2 font-semibold px-4">
                               <Logo />
