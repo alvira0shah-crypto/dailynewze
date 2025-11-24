@@ -6,7 +6,6 @@ import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/header';
-import { getCategories } from '@/lib/data';
 import { Footer } from '@/components/layout/footer';
 import { AdSenseScript } from '@/components/adsense';
 import { MainLayout } from '@/components/layout/main-layout';
@@ -28,7 +27,6 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const categories = getCategories();
   const pathname = usePathname();
 
   const isHomePage = pathname === '/';
@@ -42,7 +40,7 @@ export default function RootLayout({
       </head>
       <body className={cn('font-body antialiased', inter.variable)}>
         <div className="flex flex-col min-h-screen">
-          <Header categories={categories} />
+          <Header />
           
           {isHomePage ? (
             children

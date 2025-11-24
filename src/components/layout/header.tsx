@@ -1,127 +1,263 @@
 'use client';
-
 import * as React from 'react';
+import { Button } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+import { MenuToggleIcon } from '@/components/ui/menu-toggle-icon';
+import { createPortal } from 'react-dom';
+import {
+	NavigationMenu,
+	NavigationMenuContent,
+	NavigationMenuItem,
+	NavigationMenuLink,
+	NavigationMenuList,
+	NavigationMenuTrigger,
+} from '@/components/ui/navigation-menu';
+import { LucideIcon } from 'lucide-react';
+import {
+	CodeIcon,
+	GlobeIcon,
+	LayersIcon,
+	UserPlusIcon,
+	Users,
+	Star,
+	FileText,
+	Shield,
+	RotateCcw,
+	Handshake,
+	Leaf,
+	HelpCircle,
+	BarChart,
+	PlugIcon,
+} from 'lucide-react';
+import { Logo } from '../icons';
+import { getCategories } from '@/lib/data';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutGrid, MenuIcon } from 'lucide-react';
-import {
-  Sheet,
-  SheetContent,
-  SheetFooter,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '@/components/ui/sheet';
-import { Button, buttonVariants } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
-import type { Category } from '@/types';
-import { Logo } from '../icons';
 
-export function Header({ categories }: { categories: Category[] }) {
-  const [open, setOpen] = React.useState(false);
-  const [isScrolled, setIsScrolled] = React.useState(false);
-  const pathname = usePathname();
+type LinkItem = {
+	title: string;
+	href: string;
+	icon?: LucideIcon;
+	description?: string;
+};
 
-  React.useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 10);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+export function Header() {
+	const [open, setOpen] = React.useState(false);
+	const scrolled = useScroll(10);
+    const categories = getCategories();
+    const pathname = usePathname();
 
-  const mainNavLinks = [
-    ...categories.map((c) => ({ href: `/${c.slug}`, label: c.name })),
-    { href: '/about', label: 'About' },
-    { href: '/contact', label: 'Contact' },
-  ];
+    const mainNavLinks = [
+        ...categories.map((c) => ({
+          title: c.name,
+          href: `/${c.slug}`,
+          description: `Latest articles in ${c.name}`,
+        })),
+    ];
 
-  return (
-    <header
-      className={cn(
-        'sticky top-0 z-50 transition-all duration-300',
-        isScrolled ? 'py-2' : 'py-4'
-      )}
-    >
-      <div
-        className={cn(
-          'mx-auto w-[95%] max-w-6xl rounded-xl border transition-all duration-300',
-          'bg-background/90 supports-[backdrop-filter]:bg-background/80 backdrop-blur-lg',
-          isScrolled ? 'shadow-md' : 'shadow-sm'
-        )}
-      >
-        <nav className="flex items-center justify-between p-2">
-          <Link
-            href="/"
-            className="flex items-center gap-2 rounded-md px-2 py-1 transition-colors hover:bg-accent"
-          >
-            <Logo />
-          </Link>
-          <div className="hidden items-center gap-1 lg:flex">
-            {mainNavLinks.map((link) => {
-              const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
-              return (
-                <Link
-                  key={link.href}
-                  className={cn(
-                    buttonVariants({ variant: 'ghost', size: 'sm' }),
-                    isActive && 'bg-accent/80 text-accent-foreground'
-                  )}
-                  href={link.href}
-                >
-                  {link.label}
-                </Link>
-              );
-            })}
-          </div>
-          <div className="flex items-center gap-2">
-            <Button size="sm" asChild className="hidden lg:flex">
-              <Link href="/contact">Contact Us</Link>
-            </Button>
-            <Sheet open={open} onOpenChange={setOpen}>
-              <SheetTrigger asChild>
-                <Button size="icon" variant="outline" className="lg:hidden">
-                  <MenuIcon className="size-4" />
-                  <span className="sr-only">Open Menu</span>
-                </Button>
-              </SheetTrigger>
-              <SheetContent
-                className="bg-background/95 supports-[backdrop-filter]:bg-background/80 flex flex-col gap-0 backdrop-blur-lg sm:max-w-xs"
-                side="left"
-              >
-                <SheetHeader className="p-4">
-                  <SheetTitle className="sr-only">Menu</SheetTitle>
-                  <Link href="/" onClick={() => setOpen(false)}>
-                    <Logo />
-                  </Link>
-                </SheetHeader>
-                <div className="flex-1 space-y-2 overflow-y-auto px-4 pt-4 pb-5">
-                  {mainNavLinks.map((link) => (
-                    <Link
-                      key={link.href}
-                      className={buttonVariants({
-                        variant: 'ghost',
-                        className: 'justify-start w-full text-base',
-                      })}
-                      href={link.href}
-                      onClick={() => setOpen(false)}
-                    >
-                      {link.label}
-                    </Link>
-                  ))}
+    const companyLinks: LinkItem[] = [
+        {
+            title: 'About Us',
+            href: '/about',
+            description: 'Learn more about our story and team',
+            icon: Users,
+        },
+        {
+            title: 'Contact Us',
+            href: '/contact',
+            description: 'Get in touch with us',
+            icon: Handshake,
+        },
+    ];
+
+    const legalLinks: LinkItem[] = [
+        { title: 'Privacy Policy', href: '/privacy-policy', icon: Shield },
+        { title: 'Cookies Policy', href: '/cookies-policy', icon: FileText },
+        { title: 'Disclaimer', href: '/disclaimer', icon: HelpCircle },
+        { title: 'DMCA', href: '/dmca', icon: RotateCcw },
+    ];
+
+
+	React.useEffect(() => {
+		if (open) {
+			document.body.style.overflow = 'hidden';
+		} else {
+			document.body.style.overflow = '';
+		}
+		return () => {
+			document.body.style.overflow = '';
+		};
+	}, [open]);
+
+	return (
+		<header
+			className={cn('sticky top-0 z-50 w-full border-b border-transparent', {
+				'bg-background/95 supports-[backdrop-filter]:bg-background/50 border-border backdrop-blur-lg':
+					scrolled,
+			})}
+		>
+			<nav className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4">
+				<div className="flex items-center gap-5">
+					<Link href="/" className="hover:bg-accent rounded-md p-2">
+						<Logo />
+					</Link>
+					<NavigationMenu className="hidden md:flex">
+						<NavigationMenuList>
+							<NavigationMenuItem>
+								<NavigationMenuTrigger className="bg-transparent">Categories</NavigationMenuTrigger>
+								<NavigationMenuContent className="bg-background p-1 pr-1.5">
+									<ul className="bg-popover grid w-[400px] grid-cols-1 gap-2 rounded-md border p-2 shadow md:w-[500px] lg:w-[600px] lg:grid-cols-2">
+										{mainNavLinks.map((item, i) => (
+											<li key={i}>
+												<ListItem {...item} />
+											</li>
+										))}
+									</ul>
+								</NavigationMenuContent>
+							</NavigationMenuItem>
+                            <NavigationMenuItem>
+								<NavigationMenuLink asChild className={cn(pathname === '/about' && 'bg-accent/80 text-accent-foreground', "bg-transparent")}>
+                                    <Link href="/about" className="hover:bg-accent rounded-md p-2 px-4">
+                                        About
+                                    </Link>
+                                </NavigationMenuLink>
+							</NavigationMenuItem>
+                            <NavigationMenuItem>
+								<NavigationMenuLink asChild className={cn(pathname === '/contact' && 'bg-accent/80 text-accent-foreground', "bg-transparent")}>
+                                    <Link href="/contact" className="hover:bg-accent rounded-md p-2 px-4">
+                                        Contact
+                                    </Link>
+                                </NavigationMenuLink>
+							</NavigationMenuItem>
+						</NavigationMenuList>
+					</NavigationMenu>
+				</div>
+				<div className="hidden items-center gap-2 md:flex">
+					<Button variant="outline" asChild>
+                        <Link href="/contact">Contact Us</Link>
+                    </Button>
+					<Button asChild>
+                        <Link href="/">Get Started</Link>
+                    </Button>
+				</div>
+				<Button
+					size="icon"
+					variant="outline"
+					onClick={() => setOpen(!open)}
+					className="md:hidden"
+					aria-expanded={open}
+					aria-controls="mobile-menu"
+					aria-label="Toggle menu"
+				>
+					<MenuToggleIcon open={open} className="size-5" />
+				</Button>
+			</nav>
+			<MobileMenu open={open} className="flex flex-col justify-between gap-2 overflow-y-auto">
+                <div>
+                    <span className="text-sm font-medium text-muted-foreground px-2">Categories</span>
+                    <div className="flex w-full flex-col gap-y-1 mt-1">
+                        {mainNavLinks.map((link) => (
+                            <ListItem key={link.title} {...link} onClick={() => setOpen(false)} />
+                        ))}
+                    </div>
+                    <span className="text-sm font-medium text-muted-foreground px-2 mt-4 block">Company</span>
+                    <div className="flex w-full flex-col gap-y-1 mt-1">
+                        {companyLinks.map((link) => (
+                            <ListItem key={link.title} {...link} onClick={() => setOpen(false)} />
+                        ))}
+                    </div>
+                     <span className="text-sm font-medium text-muted-foreground px-2 mt-4 block">Legal</span>
+                    <div className="flex w-full flex-col gap-y-1 mt-1">
+                        {legalLinks.map((link) => (
+                            <ListItem key={link.title} {...link} onClick={() => setOpen(false)} />
+                        ))}
+                    </div>
                 </div>
-                <SheetFooter className="p-4 border-t">
-                  <Button asChild className="w-full">
-                    <Link href="/contact" onClick={() => setOpen(false)}>
-                      Contact Us
-                    </Link>
-                  </Button>
-                </SheetFooter>
-              </SheetContent>
-            </Sheet>
-          </div>
-        </nav>
-      </div>
-    </header>
-  );
+				<div className="flex flex-col gap-2">
+					<Button variant="outline" className="w-full bg-transparent" asChild>
+                        <Link href="/contact" onClick={() => setOpen(false)}>Contact Us</Link>
+					</Button>
+					<Button className="w-full" asChild>
+                        <Link href="/" onClick={() => setOpen(false)}>Get Started</Link>
+                    </Button>
+				</div>
+			</MobileMenu>
+		</header>
+	);
+}
+
+type MobileMenuProps = React.ComponentProps<'div'> & {
+	open: boolean;
+};
+
+function MobileMenu({ open, children, className, ...props }: MobileMenuProps) {
+	if (!open || typeof window === 'undefined') return null;
+
+	return createPortal(
+		<div
+			id="mobile-menu"
+			className={cn(
+				'bg-background/95 supports-[backdrop-filter]:bg-background/50 backdrop-blur-lg',
+				'fixed top-14 right-0 bottom-0 left-0 z-40 flex flex-col overflow-hidden border-y md:hidden',
+			)}
+		>
+			<div
+				data-slot={open ? 'open' : 'closed'}
+				className={cn(
+					'data-[slot=open]:animate-in data-[slot=open]:zoom-in-97 ease-out',
+					'size-full p-4',
+					className,
+				)}
+				{...props}
+			>
+				{children}
+			</div>
+		</div>,
+		document.body,
+	);
+}
+
+function ListItem({
+	title,
+	description,
+	icon: Icon,
+	className,
+	href = '#',
+	...props
+}: Omit<React.ComponentProps<typeof NavigationMenuLink>, 'href'> & LinkItem) {
+	return (
+		<NavigationMenuLink className={cn('w-full flex flex-row gap-x-2 data-[active=true]:focus:bg-accent data-[active=true]:hover:bg-accent data-[active=true]:bg-accent/50 data-[active=true]:text-accent-foreground hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground rounded-sm p-2', className)} {...props} asChild>
+			<Link href={href}>
+                {Icon && (
+				    <div className="bg-background/40 flex aspect-square size-12 items-center justify-center rounded-md border shadow-sm">
+					    <Icon className="text-foreground size-5" />
+				    </div>
+                )}
+				<div className="flex flex-col items-start justify-center">
+					<span className="font-medium">{title}</span>
+					{description && <span className="text-muted-foreground text-xs">{description}</span>}
+				</div>
+			</Link>
+		</NavigationMenuLink>
+	);
+}
+
+
+function useScroll(threshold: number) {
+	const [scrolled, setScrolled] = React.useState(false);
+
+	const onScroll = React.useCallback(() => {
+		setScrolled(window.scrollY > threshold);
+	}, [threshold]);
+
+	React.useEffect(() => {
+		window.addEventListener('scroll', onScroll);
+		return () => window.removeEventListener('scroll', onScroll);
+	}, [onScroll]);
+
+	React.useEffect(() => {
+		onScroll();
+	}, [onScroll]);
+
+	return scrolled;
 }
