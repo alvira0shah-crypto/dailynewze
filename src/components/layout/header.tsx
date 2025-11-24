@@ -25,6 +25,7 @@ import { Logo } from '../icons';
 import { getCategories } from '@/lib/data';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { SheetHeader, SheetTitle } from '../ui/sheet';
 
 type LinkItem = {
 	title: string;
@@ -238,9 +239,9 @@ function ListItem({
     const pathname = usePathname();
 	return (
 		<NavigationMenuLink asChild>
-			<Link href={href} className={cn('w-full flex flex-row gap-x-2 data-[active=true]:focus:bg-accent data-[active=true]:hover:bg-accent data-[active=true]:bg-accent/50 data-[active=true]:text-accent-foreground hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground rounded-sm p-2', className, pathname === href && 'bg-accent/80')} {...props}>
+			<Link href={href} className={cn('w-full flex flex-row items-center gap-x-3 rounded-md p-2 transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground', className, pathname === href && 'bg-accent/80 text-accent-foreground')} {...props}>
                 {Icon && (
-				    <div className="bg-background/40 flex aspect-square size-12 items-center justify-center rounded-md border shadow-sm">
+				    <div className="bg-accent/50 flex size-10 items-center justify-center rounded-md border shadow-sm">
 					    <Icon className="text-foreground size-5" />
 				    </div>
                 )}
@@ -272,3 +273,4 @@ function useScroll(threshold: number) {
 
 	return scrolled;
 }
+    
