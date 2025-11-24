@@ -41,8 +41,8 @@ export const ArticleCard: React.FC<{ article: Article, clampLines?: number }> = 
     const hasFooter = article.author || article.date;
 
   return (
-    <Link href={`/${article.categorySlug}/${article.slug}`} className="block">
-        <Card className="flex h-full w-full flex-col gap-2 overflow-hidden rounded-3xl border p-2 shadow-lg transition-transform hover:scale-[1.02] max-w-none">
+    <Link href={`/${article.categorySlug}/${article.slug}`} className="block group">
+        <Card className="flex h-full w-full max-w-sm flex-col gap-3 overflow-hidden rounded-3xl border p-3 shadow-lg transition-transform duration-300 ease-in-out group-hover:scale-105 group-hover:shadow-2xl">
         {image && (
             <CardHeader className="p-0">
             <div className="relative h-40 w-full">
@@ -57,21 +57,21 @@ export const ArticleCard: React.FC<{ article: Article, clampLines?: number }> = 
             </CardHeader>
         )}
 
-        <CardContent className="flex-grow p-2">
+        <CardContent className="flex-grow p-3">
             {hasMeta && (
-            <div className="mb-2 flex items-center text-xs text-muted-foreground">
+            <div className="mb-3 flex items-center text-xs text-muted-foreground">
                 {category && (
-                <Badge className="rounded-full bg-muted px-2 py-0.5 text-xs text-muted-foreground hover:bg-primary/10 hover:text-black">
-                {category.name}
+                <Badge className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground hover:bg-primary/10 hover:text-foreground transition-colors">
+                    {category.name}
                 </Badge>
                 )}
-                {category && readingTime && <span className="mx-1.5">•</span>}
+                {category && readingTime && <span className="mx-2">•</span>}
                 {readingTime && <span>{formatReadTime(readingTime)}</span>}
             </div>
             )}
 
-            <h2 className="mb-1 text-lg font-bold leading-tight text-card-foreground">
-            {article.title}
+            <h2 className="mb-2 text-xl font-bold leading-tight text-card-foreground group-hover:text-primary transition-colors">
+                {article.title}
             </h2>
 
             <p
@@ -88,7 +88,7 @@ export const ArticleCard: React.FC<{ article: Article, clampLines?: number }> = 
         </CardContent>
 
         {hasFooter && (
-            <CardFooter className="flex items-center justify-between p-2 mt-auto">
+            <CardFooter className="flex items-center justify-between p-3 mt-auto">
             {article.author && (
                 <div>
                 <p className="text-xs text-muted-foreground">By</p>
