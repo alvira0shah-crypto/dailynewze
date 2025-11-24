@@ -53,8 +53,8 @@ export default function Home() {
 
               return (
                 <section key={category.id} aria-labelledby={`${category.slug}-articles-heading`}>
-                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 items-stretch">
-                        <div className={cn("lg:col-span-1 text-white p-6 md:p-8 rounded-2xl flex flex-col justify-between", bgColor)}>
+                    <div className="flex flex-col md:flex-row md:items-stretch md:gap-8">
+                        <div className={cn("md:w-1/3 text-white p-6 md:p-8 rounded-2xl flex flex-col justify-between mb-6 md:mb-0", bgColor)}>
                             <div>
                                 <h2 id={`${category.slug}-articles-heading`} className="text-sm font-semibold uppercase tracking-wide mb-3 md:mb-4">
                                     {category.name}
@@ -70,7 +70,7 @@ export default function Home() {
                                 </Link>
                             </Button>
                         </div>
-                        <div className="lg:col-span-2 flex flex-col gap-4 md:gap-6">
+                        <div className="md:w-2/3 flex flex-col gap-4 md:gap-6">
                             {articles.map((article) => (
                                 <ArticleListItem key={article.id} article={article} />
                             ))}
