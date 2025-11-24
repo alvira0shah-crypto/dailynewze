@@ -5,7 +5,7 @@ import { SearchComponent } from '@/components/search';
 import { FeaturedPostCard } from '@/components/featured-post-card';
 import { ArticleListItem } from '@/components/article-list-item';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Rss } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
@@ -41,9 +41,9 @@ export default function Home() {
       </section>
 
       <main className="flex-grow container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start py-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start py-12 md:py-16">
           
-          <div className="lg:col-span-8 space-y-16">
+          <div className="lg:col-span-8 space-y-12 md:space-y-16">
             {allCategories.map((category, index) => {
               const articles = getArticlesByCategory(category.slug).slice(0, 2);
               const bgColor = categoryColors[category.slug as keyof typeof categoryColors] || 'bg-gray-800';
@@ -53,30 +53,30 @@ export default function Home() {
 
               return (
                 <section key={category.id} aria-labelledby={`${category.slug}-articles-heading`}>
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-                        <div className={cn("md:col-span-1 text-white p-8 rounded-2xl flex flex-col justify-between", bgColor)}>
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 items-stretch">
+                        <div className={cn("lg:col-span-1 text-white p-6 md:p-8 rounded-2xl flex flex-col justify-between", bgColor)}>
                             <div>
-                                <h2 id={`${category.slug}-articles-heading`} className="text-sm font-semibold uppercase tracking-wide mb-4">
+                                <h2 id={`${category.slug}-articles-heading`} className="text-sm font-semibold uppercase tracking-wide mb-3 md:mb-4">
                                     {category.name}
                                 </h2>
                                 <p className="text-2xl font-bold leading-tight">
                                     {headline}
                                 </p>
                             </div>
-                            <Button variant="secondary" asChild className="mt-8 w-fit group">
+                            <Button variant="secondary" asChild className="mt-6 md:mt-8 w-fit group">
                                 <Link href={`/${category.slug}`}>
                                     See All {category.name}
                                     <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
                                 </Link>
                             </Button>
                         </div>
-                        <div className="md:col-span-2 flex flex-col space-y-6">
+                        <div className="lg:col-span-2 flex flex-col gap-4 md:gap-6">
                             {articles.map((article) => (
                                 <ArticleListItem key={article.id} article={article} />
                             ))}
                         </div>
                     </div>
-                    {index < allCategories.length - 1 && <Separator className="my-16" />}
+                    {index < allCategories.length - 1 && <Separator className="my-12 md:my-16" />}
                 </section>
               );
             })}
