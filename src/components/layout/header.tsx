@@ -11,6 +11,7 @@ import {
 	NavigationMenuLink,
 	NavigationMenuList,
 	NavigationMenuTrigger,
+	navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
 import { type LucideIcon } from 'lucide-react';
 import {
@@ -89,35 +90,42 @@ export function Header() {
 					scrolled,
 			})}
 		>
-			<nav className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4">
+			<div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
 				<div className="flex items-center gap-5">
-					<Link href="/" className="hover:bg-accent rounded-md p-2">
+					<Link href="/" className="flex items-center">
 						<Logo />
 					</Link>
 					<NavigationMenu className="hidden md:flex">
 						<NavigationMenuList>
 							<NavigationMenuItem>
-								<NavigationMenuTrigger className="bg-transparent">Categories</NavigationMenuTrigger>
-								<NavigationMenuContent className="bg-background p-1 pr-1.5">
-									<ul className="bg-popover grid w-[400px] grid-cols-1 gap-2 rounded-md border p-2 shadow md:w-[500px] lg:w-[600px] lg:grid-cols-2">
-										{mainNavLinks.map((item, i) => (
-											<li key={i}>
-												<ListItem {...item} />
-											</li>
+								<NavigationMenuTrigger>Categories</NavigationMenuTrigger>
+								<NavigationMenuContent>
+									<ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
+										{mainNavLinks.map((item) => (
+											<ListItem
+												key={item.title}
+												title={item.title}
+												href={item.href}
+											>
+												{item.description}
+											</ListItem>
 										))}
 									</ul>
 								</NavigationMenuContent>
 							</NavigationMenuItem>
                             <NavigationMenuItem>
-								<NavigationMenuTrigger className="bg-transparent">Company</NavigationMenuTrigger>
-								<NavigationMenuContent className="bg-background p-1 pr-1.5 pb-1.5">
-									<div className="grid md:w-[550px] lg:w-[650px] grid-cols-2 gap-4 p-2">
+								<NavigationMenuTrigger>Company</NavigationMenuTrigger>
+								<NavigationMenuContent>
+									<div className="grid md:w-[550px] lg:w-[650px] grid-cols-2 gap-4 p-4">
                                         <div className="flex flex-col gap-2">
                                             {companyLinks.map((item, i) => (
                                                 <ListItem key={i} {...item} />
                                             ))}
                                         </div>
 										<ul className="space-y-1 p-2 bg-muted/50 rounded-md">
+                                            <li className='px-2 pb-1'>
+                                                <p className='text-sm font-medium text-muted-foreground'>Legal</p>
+                                            </li>
 											{legalLinks.map((item, i) => (
 												<li key={i}>
                                                     <ListItem {...item} hideIcon={true} />
@@ -131,7 +139,7 @@ export function Header() {
 					</NavigationMenu>
 				</div>
 				<div className="hidden items-center gap-2 md:flex">
-					<Button variant="outline" asChild>
+					<Button variant="ghost" asChild>
                         <Link href="/contact">Contact Us</Link>
                     </Button>
 					<Button asChild>
@@ -149,7 +157,7 @@ export function Header() {
 				>
 					<MenuToggleIcon open={open} className="size-5" />
 				</Button>
-			</nav>
+			</div>
 			<MobileMenu open={open} className="flex flex-col justify-between gap-2 overflow-y-auto">
                 <div>
                     <span className="text-sm font-medium text-muted-foreground px-2">Categories</span>
@@ -196,7 +204,7 @@ function MobileMenu({ open, children, className, ...props }: MobileMenuProps) {
 			id="mobile-menu"
 			className={cn(
 				'bg-background/95 supports-[backdrop-filter]:bg-background/50 backdrop-blur-lg',
-				'fixed top-14 right-0 bottom-0 left-0 z-40 flex flex-col overflow-hidden border-y md:hidden',
+				'fixed top-16 right-0 bottom-0 left-0 z-40 flex flex-col overflow-hidden border-y md:hidden',
 			)}
 		>
             <div className="p-4">
@@ -220,32 +228,42 @@ function MobileMenu({ open, children, className, ...props }: MobileMenuProps) {
 	);
 }
 
-function ListItem({
-	title,
-	description,
-	icon: Icon,
-	className,
-	href = '#',
-    hideIcon = false,
-    ...props
-}: Omit<React.ComponentProps<typeof NavigationMenuLink>, 'href'> & LinkItem & { hideIcon?: boolean }) {
-    const pathname = usePathname();
-	return (
-		<NavigationMenuLink asChild>
-			<Link href={href} className={cn('w-full flex flex-row items-center gap-x-3 rounded-md p-2 transition-colors hover:bg-accent/50 focus:bg-accent/50', className, pathname === href && 'bg-accent text-accent-foreground')} {...props}>
-                {Icon && !hideIcon && (
-				    <div className="bg-accent/50 flex size-10 items-center justify-center rounded-md border shadow-sm">
-					    <Icon className="text-foreground size-5" />
-				    </div>
-                )}
-				<div className="flex flex-col items-start justify-center">
-					<span className="font-medium">{title}</span>
-					{description && <span className="text-muted-foreground text-xs">{description}</span>}
-				</div>
-			</Link>
-		</NavigationMenuLink>
-	);
-}
+const ListItem = React.forwardRef<
+  React.ElementRef<'a'>,
+  React.ComponentPropsWithoutRef<'a'> & {
+    title: string;
+    icon?: LucideIcon;
+    hideIcon?: boolean;
+  }
+>(({ className, title, children, icon: Icon, hideIcon, ...props }, ref) => {
+  return (
+    <li>
+      <NavigationMenuLink asChild>
+        <a
+          ref={ref}
+          className={cn(
+            'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
+            className
+          )}
+          {...props}
+        >
+          <div className="flex items-center gap-x-2">
+            {Icon && !hideIcon && (
+                <div className="bg-accent/50 flex size-8 items-center justify-center rounded-md border shadow-sm">
+                    <Icon className="text-foreground size-4" />
+                </div>
+            )}
+            <div className="text-sm font-medium leading-none">{title}</div>
+          </div>
+          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+            {children}
+          </p>
+        </a>
+      </NavigationMenuLink>
+    </li>
+  );
+});
+ListItem.displayName = "ListItem"
 
 
 function useScroll(threshold: number) {
