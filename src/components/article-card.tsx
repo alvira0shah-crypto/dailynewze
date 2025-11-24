@@ -41,8 +41,8 @@ export const ArticleCard: React.FC<{ article: Article, clampLines?: number }> = 
     const hasFooter = article.author || article.date;
 
   return (
-    <Link href={`/${article.categorySlug}/${article.slug}`}>
-        <Card className="flex h-full w-full flex-col gap-2 overflow-hidden rounded-3xl border p-2 shadow-lg transition-transform hover:scale-[1.02]">
+    <Link href={`/${article.categorySlug}/${article.slug}`} className="block">
+        <Card className="flex h-full w-full flex-col gap-2 overflow-hidden rounded-3xl border p-2 shadow-lg transition-transform hover:scale-[1.02] max-w-none">
         {image && (
             <CardHeader className="p-0">
             <div className="relative h-40 w-full">
@@ -70,7 +70,7 @@ export const ArticleCard: React.FC<{ article: Article, clampLines?: number }> = 
             </div>
             )}
 
-            <h2 className="mb-1 text-xl font-bold leading-tight text-card-foreground">
+            <h2 className="mb-1 text-lg font-bold leading-tight text-card-foreground">
             {article.title}
             </h2>
 
