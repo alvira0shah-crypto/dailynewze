@@ -33,7 +33,7 @@ export default function Home() {
                 </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
                   {mainArticles.map((article) => (
-                      <ArticleCard key={article.id} article={article} />
+                      <ArticleCard key={article.id} article={article} clampLines={3} />
                   ))}
               </div>
             </section>
