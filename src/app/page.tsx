@@ -1,16 +1,30 @@
-import { getArticlesByCategory } from '@/lib/data';
+'use client';
+import { getArticlesByCategory, getCategories } from '@/lib/data';
 import { AdSense } from '@/components/adsense';
 import { SearchComponent } from '@/components/search';
 import { FeaturedPostCard } from '@/components/featured-post-card';
 import { ArticleListItem } from '@/components/article-list-item';
 import { Button } from '@/components/ui/button';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Rss } from 'lucide-react';
 import Link from 'next/link';
+import { Separator } from '@/components/ui/separator';
+import { cn } from '@/lib/utils';
 
 export default function Home() {
-  const technologyArticles = getArticlesByCategory('technology').slice(0, 2);
-  const healthArticles = getArticlesByCategory('health').slice(0, 2);
-  const featuredArticles = [...technologyArticles, ...healthArticles].slice(0, 3);
+  const allCategories = getCategories();
+  const featuredArticles = getArticlesByCategory('technology').slice(0, 2).concat(getArticlesByCategory('health').slice(0, 1));
+
+  const categoryColors = {
+    technology: 'bg-gray-800',
+    health: 'bg-blue-900',
+    apps: 'bg-green-900',
+  };
+
+  const categoryHeadlines = {
+    technology: 'The Latest in Tech and Innovation',
+    health: 'Your Guide to a Healthier Lifestyle',
+    apps: 'Discover Must-Have Mobile Apps',
+  }
 
   return (
     <>
@@ -30,58 +44,42 @@ export default function Home() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start py-16">
           
           <div className="lg:col-span-8 space-y-16">
-            <section aria-labelledby="technology-articles-heading" className="w-full">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-                <div className="md:col-span-1 bg-gray-800 text-white p-8 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <h2 id="technology-articles-heading" className="text-sm font-semibold uppercase tracking-wide mb-4">
-                            Technology
-                        </h2>
-                        <p className="text-2xl font-bold leading-tight">
-                            The Latest in Tech and Innovation
-                        </p>
-                    </div>
-                    <Button variant="secondary" asChild className="mt-8 w-fit group">
-                        <Link href="/technology">
-                            See All Tech
-                            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                        </Link>
-                    </Button>
-                </div>
-                <div className="md:col-span-2 flex flex-col space-y-6">
-                  {technologyArticles.map((article) => (
-                    <ArticleListItem key={article.id} article={article} />
-                  ))}
-                </div>
-              </div>
-            </section>
-            
-            <section aria-labelledby="health-articles-heading" className="w-full">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-                <div className="md:col-span-1 bg-blue-900 text-white p-8 rounded-2xl flex flex-col justify-between">
-                    <div>
-                        <h2 id="health-articles-heading" className="text-sm font-semibold uppercase tracking-wide mb-4">
-                            Health
-                        </h2>
-                        <p className="text-2xl font-bold leading-tight">
-                            Your Guide to a Healthier Lifestyle
-                        </p>
-                    </div>
-                    <Button variant="secondary" asChild className="mt-8 w-fit group">
-                        <Link href="/health">
-                            See All Health
-                            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                        </Link>
-                    </Button>
-                </div>
-                <div className="md:col-span-2 flex flex-col space-y-6">
-                  {healthArticles.map((article) => (
-                    <ArticleListItem key={article.id} article={article} />
-                  ))}
-                </div>
-              </div>
-            </section>
+            {allCategories.map((category, index) => {
+              const articles = getArticlesByCategory(category.slug).slice(0, 2);
+              const bgColor = categoryColors[category.slug as keyof typeof categoryColors] || 'bg-gray-800';
+              const headline = categoryHeadlines[category.slug as keyof typeof categoryHeadlines] || `Latest in ${category.name}`;
 
+              if(articles.length === 0) return null;
+
+              return (
+                <section key={category.id} aria-labelledby={`${category.slug}-articles-heading`}>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                        <div className={cn("md:col-span-1 text-white p-8 rounded-2xl flex flex-col justify-between", bgColor)}>
+                            <div>
+                                <h2 id={`${category.slug}-articles-heading`} className="text-sm font-semibold uppercase tracking-wide mb-4">
+                                    {category.name}
+                                </h2>
+                                <p className="text-2xl font-bold leading-tight">
+                                    {headline}
+                                </p>
+                            </div>
+                            <Button variant="secondary" asChild className="mt-8 w-fit group">
+                                <Link href={`/${category.slug}`}>
+                                    See All {category.name}
+                                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                                </Link>
+                            </Button>
+                        </div>
+                        <div className="md:col-span-2 flex flex-col space-y-6">
+                            {articles.map((article) => (
+                                <ArticleListItem key={article.id} article={article} />
+                            ))}
+                        </div>
+                    </div>
+                    {index < allCategories.length - 1 && <Separator className="my-16" />}
+                </section>
+              );
+            })}
           </div>
           
           <aside className="lg:col-span-4 space-y-8 sticky top-24">
