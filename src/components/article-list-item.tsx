@@ -1,38 +1,60 @@
+'use client';
 import type { Article } from '@/types';
 import Link from 'next/link';
+import Image from 'next/image';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { Calendar, Clock } from 'lucide-react';
 
 function formatReadTime(content: string) {
   const minutes = Math.ceil(content.split(/\s+/).length / 200);
-  return `${minutes} Mins Read`;
+  return `${minutes} min`;
 }
 
 function formatDate(dateString: string) {
-  return new Date(dateString).toLocaleDateString('en-GB', {
-    day: '2-digit',
-    month: 'short',
+  return new Date(dateString).toLocaleDateString('en-US', {
     year: 'numeric',
-  }).replace(/ /g, ' ');
+    month: 'long',
+    day: 'numeric',
+  });
 }
 
 export function ArticleListItem({ article }: { article: Article }) {
   const readingTime = formatReadTime(article.content);
   const formattedDate = formatDate(article.date);
+  const image = PlaceHolderImages.find((p) => p.id === article.image);
 
   return (
-    <div className="border-b border-border/50 pb-8 last:border-b-0 last:pb-0">
+    <div className="bg-card p-4 rounded-xl border hover:shadow-lg transition-shadow duration-300">
         <Link href={`/${article.categorySlug}/${article.slug}`} className="group block">
-            <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 items-center">
-                <div className="col-span-1 text-xs text-muted-foreground">
-                    <p>{readingTime}</p>
-                    <p>{formattedDate}</p>
-                </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 items-center">
+                {image && (
+                    <div className="col-span-1">
+                        <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
+                            <Image 
+                                src={image.imageUrl} 
+                                alt={article.title} 
+                                fill 
+                                className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-105"
+                                data-ai-hint={image.imageHint}
+                            />
+                        </div>
+                    </div>
+                )}
                 <div className="col-span-2">
-                    <h3 className="text-xl font-semibold text-primary mb-2 group-hover:underline">{article.title}</h3>
-                    <p className="text-muted-foreground text-sm line-clamp-2">{article.excerpt}</p>
-                </div>
-                <div className="col-span-1 text-right">
-                    <span className="text-primary font-semibold group-hover:underline">
-                        Learn More
+                    <div className="flex items-center gap-4 text-xs text-muted-foreground mb-2">
+                        <div className="flex items-center gap-1.5">
+                            <Calendar className="h-3.5 w-3.5" />
+                            <time dateTime={article.date}>{formattedDate}</time>
+                        </div>
+                         <div className="flex items-center gap-1.5">
+                            <Clock className="h-3.5 w-3.5" />
+                            <span>{readingTime}</span>
+                        </div>
+                    </div>
+                    <h3 className="text-lg font-bold text-foreground mb-2 leading-tight group-hover:text-primary transition-colors">{article.title}</h3>
+                    <p className="text-muted-foreground text-sm line-clamp-2 mb-3">{article.excerpt}</p>
+                    <span className="text-primary font-semibold text-sm group-hover:underline">
+                        Read More
                     </span>
                 </div>
             </div>

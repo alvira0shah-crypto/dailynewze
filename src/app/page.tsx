@@ -3,6 +3,9 @@ import { AdSense } from '@/components/adsense';
 import { SearchComponent } from '@/components/search';
 import { FeaturedPostCard } from '@/components/featured-post-card';
 import { ArticleListItem } from '@/components/article-list-item';
+import { Button } from '@/components/ui/button';
+import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
 
 export default function Home() {
   const articles = getArticles();
@@ -28,17 +31,25 @@ export default function Home() {
           
           <div className="lg:col-span-8">
             <section aria-labelledby="latest-articles-heading" className="w-full">
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-                <div className="md:col-span-1">
-                  <h2 id="latest-articles-heading" className="text-4xl font-bold mb-4">
-                    Our Recent Blog
-                  </h2>
-                  <p className="text-muted-foreground">
-                    Discover the latest news and insights on Technology, Health, and Apps. Your daily dose of what matters.
-                  </p>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+                <div className="md:col-span-1 bg-gray-800 text-white p-8 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <h2 id="latest-articles-heading" className="text-sm font-semibold uppercase tracking-wide mb-4">
+                            Our Blog
+                        </h2>
+                        <p className="text-2xl font-bold leading-tight">
+                            Accelerating Your Business Growth and Success
+                        </p>
+                    </div>
+                    <Button variant="secondary" asChild className="mt-8 w-fit group">
+                        <Link href="/technology">
+                            See All Blogs
+                            <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                        </Link>
+                    </Button>
                 </div>
-                <div className="md:col-span-2 flex flex-col space-y-8">
-                  {mainArticles.map((article) => (
+                <div className="md:col-span-2 flex flex-col space-y-6">
+                  {mainArticles.slice(0,2).map((article) => (
                     <ArticleListItem key={article.id} article={article} />
                   ))}
                 </div>
