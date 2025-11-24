@@ -16,6 +16,7 @@ import Link from 'next/link';
 // Human-friendly read time: seconds -> "X min read"
 export function formatReadTime(minutes: number): string {
   if (!minutes || minutes < 1) return 'Less than 1 min read';
+  if (minutes === 1) return '1 min read';
   return `${minutes} min read`;
 }
 
@@ -42,7 +43,7 @@ export const ArticleCard: React.FC<{ article: Article, clampLines?: number }> = 
 
   return (
     <Link href={`/${article.categorySlug}/${article.slug}`} className="block group">
-        <Card className="flex h-full w-full max-w-sm flex-col gap-3 overflow-hidden rounded-3xl border p-3 shadow-lg transition-transform duration-300 ease-in-out group-hover:scale-105 group-hover:shadow-2xl">
+        <Card className="flex h-full w-full max-w-sm flex-col overflow-hidden rounded-3xl border bg-card p-0 shadow-lg transition-transform duration-300 ease-in-out hover:-translate-y-1 hover:shadow-2xl">
         {image && (
             <CardHeader className="p-0">
             <div className="relative h-40 w-full">
@@ -50,22 +51,22 @@ export const ArticleCard: React.FC<{ article: Article, clampLines?: number }> = 
                 src={image.imageUrl}
                 alt={article.title}
                 fill
-                className="rounded-2xl object-cover"
+                className="rounded-t-3xl object-cover"
                 data-ai-hint={image.imageHint}
                 />
             </div>
             </CardHeader>
         )}
 
-        <CardContent className="flex-grow p-3">
+        <CardContent className="flex-grow p-4 md:p-5">
             {hasMeta && (
             <div className="mb-3 flex items-center text-xs text-muted-foreground">
                 {category && (
-                <Badge className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground hover:bg-primary/10 hover:text-foreground transition-colors">
+                <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs font-medium transition-colors">
                     {category.name}
                 </Badge>
                 )}
-                {category && readingTime && <span className="mx-2">•</span>}
+                {category && readingTime ? <span className="mx-2">•</span> : <span className="mx-1"></span>}
                 {readingTime && <span>{formatReadTime(readingTime)}</span>}
             </div>
             )}
@@ -88,7 +89,7 @@ export const ArticleCard: React.FC<{ article: Article, clampLines?: number }> = 
         </CardContent>
 
         {hasFooter && (
-            <CardFooter className="flex items-center justify-between p-3 mt-auto">
+            <CardFooter className="flex items-center justify-between p-4 md:p-5 pt-0 mt-auto">
             {article.author && (
                 <div>
                 <p className="text-xs text-muted-foreground">By</p>
