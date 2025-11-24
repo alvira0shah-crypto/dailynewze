@@ -158,7 +158,7 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
       {relatedArticles.length > 0 && (
           <section className="mt-16" aria-labelledby="related-articles-heading">
               <h2 id="related-articles-heading" className="text-3xl font-bold mb-8 text-center">Related Articles</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2">
                   {relatedArticles.map((relatedArticle) => (
                       <ArticleCard key={relatedArticle.id} article={relatedArticle} />
                   ))}
