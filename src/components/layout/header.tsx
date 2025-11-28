@@ -33,7 +33,7 @@ import Image from 'next/image';
 type LinkItem = {
 	title: string;
 	href: string;
-	icon?: LucideIcon;
+	icon?: React.ReactNode;
 	description?: string;
 };
 
@@ -84,21 +84,21 @@ export function Header() {
             title: 'About Us',
             href: '/about',
             description: 'Learn more about our story and team',
-            icon: Users,
+            icon: <Users />,
         },
         {
             title: 'Contact Us',
             href: '/contact',
             description: 'Get in touch with us',
-            icon: Handshake,
+            icon: <Handshake />,
         },
     ];
 
     const legalLinks: LinkItem[] = [
-        { title: 'Privacy Policy', href: '/privacy-policy', icon: Shield, description: 'Our commitment to your privacy.' },
-        { title: 'Cookies Policy', href: '/cookies-policy', icon: FileText, description: 'How we use cookies.' },
-        { title: 'Disclaimer', href: '/disclaimer', icon: FileText, description: 'Important disclaimers.' },
-        { title: 'DMCA', href: '/dmca', icon: FileText, description: 'Copyright policy.' },
+        { title: 'Privacy Policy', href: '/privacy-policy', icon: <Shield />, description: 'Our commitment to your privacy.' },
+        { title: 'Cookies Policy', href: '/cookies-policy', icon: <FileText />, description: 'How we use cookies.' },
+        { title: 'Disclaimer', href: '/disclaimer', icon: <FileText />, description: 'Important disclaimers.' },
+        { title: 'DMCA', href: '/dmca', icon: <FileText />, description: 'Copyright policy.' },
     ];
 
 
@@ -132,14 +132,13 @@ export function Header() {
 								<NavigationMenuContent>
 									<ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
 										{mainNavLinks.map((item) => (
-											<li key={item.title}>
-                                                <ListItem
-                                                    title={item.title}
-                                                    href={item.href}
-                                                >
-                                                    {item.description}
-                                                </ListItem>
-                                            </li>
+											<ListItem
+                                                key={item.title}
+                                                title={item.title}
+                                                href={item.href}
+                                            >
+                                                {item.description}
+                                            </ListItem>
 										))}
 									</ul>
 								</NavigationMenuContent>
@@ -261,7 +260,7 @@ export function Header() {
                      <span className="text-sm font-medium text-muted-foreground px-2 mt-4 block">Legal</span>
                     <ul className="flex w-full flex-col gap-y-1 mt-1">
                         {legalLinks.map((link) => (
-                            <li key={link.title}>
+                            <li key-={link.title}>
                                 <ListItem {...link} onClick={() => setOpen(false)} />
                             </li>
                         ))}
@@ -325,30 +324,28 @@ const ListItem = React.forwardRef<
   }
 >(({ className, title, children, icon, hideIcon, ...props }, ref) => {
   return (
-    <li>
-      <NavigationMenuLink asChild>
-        <a
-          ref={ref}
-          className={cn(
-            'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
-            className
+    <NavigationMenuLink asChild>
+      <a
+        ref={ref}
+        className={cn(
+          'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
+          className
+        )}
+        {...props}
+      >
+        <div className="flex items-center gap-x-2">
+          {icon && !hideIcon && (
+              <div className="flex size-8 items-center justify-center rounded-md border bg-muted shadow-sm">
+                  {icon}
+              </div>
           )}
-          {...props}
-        >
-          <div className="flex items-center gap-x-2">
-            {icon && !hideIcon && (
-                <div className="flex size-8 items-center justify-center rounded-md border bg-muted shadow-sm">
-                    {icon}
-                </div>
-            )}
-            <div className="text-sm font-medium leading-none">{title}</div>
-          </div>
-          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-            {children}
-          </p>
-        </a>
-      </NavigationMenuLink>
-    </li>
+          <div className="text-sm font-medium leading-none">{title}</div>
+        </div>
+        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+          {children}
+        </p>
+      </a>
+    </NavigationMenuLink>
   );
 });
 ListItem.displayName = "ListItem"
