@@ -1,372 +1,353 @@
-'use client';
-import * as React from 'react';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
-import { MenuToggleIcon } from '@/components/ui/menu-toggle-icon';
-import { createPortal } from 'react-dom';
-import {
-	NavigationMenu,
-	NavigationMenuContent,
-	NavigationMenuItem,
-	NavigationMenuLink,
-	NavigationMenuList,
-	NavigationMenuTrigger,
-	navigationMenuTriggerStyle,
-} from '@/components/ui/navigation-menu';
-import type { LucideIcon } from 'lucide-react';
-import {
-	Users,
-	FileText,
-	Shield,
-	Handshake,
-	Monitor,
-    Smartphone,
-    Bot,
-} from 'lucide-react';
-import { Logo } from '../icons';
-import { getCategories } from '@/lib/data';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
-import { SheetHeader, SheetTitle } from '../ui/sheet';
-import Image from 'next/image';
+"use client"
+import React from "react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Logo } from "../icons";
+import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle } from "@/components/ui/navigation-menu";
+import { cn } from "@/lib/utils";
+import { Monitor, Smartphone, Bot, Menu, X, ShoppingCart, Users, Handshake, Shield, FileText } from 'lucide-react';
+import Image from "next/image";
+import { Skeleton } from "../ui/skeleton";
+import { useCart } from "@/hooks/use-cart";
+import { getCategories } from "@/lib/data";
 
-type LinkItem = {
-	title: string;
-	href: string;
-	icon?: React.ReactNode;
-	description?: string;
-};
+const companyLinks = [
+    {
+        title: 'About Us',
+        href: '/about',
+        description: 'Learn more about our story and team',
+        icon: <Users />,
+    },
+    {
+        title: 'Contact Us',
+        href: '/contact',
+        description: 'Get in touch with us',
+        icon: <Handshake />,
+    },
+];
+
+const legalLinks = [
+    { title: 'Privacy Policy', href: '/privacy-policy', icon: <Shield />, description: 'Our commitment to your privacy.' },
+    { title: 'Cookies Policy', href: '/cookies-policy', icon: <FileText />, description: 'How we use cookies.' },
+    { title: 'Disclaimer', href: '/disclaimer', icon: <FileText />, description: 'Important disclaimers.' },
+    { title: 'DMCA', href: '/dmca', icon: <FileText />, description: 'Copyright policy.' },
+];
 
 const productLinks = [
     {
         title: "PC Products",
         href: "/products/pc",
         description: "Unlock premium features for PC gaming.",
-        icon: <Monitor className="size-4" />,
+        icon: <Monitor />,
     },
     {
         title: "iOS Products",
         href: "/products/ios",
         description: "Enhance your gameplay on iOS devices.",
-        icon: <Smartphone className="size-4" />,
+        icon: <Smartphone />,
     },
     {
         title: "Android Products",
         href: "/products/android",
         description: "Get the edge on Android with our tools.",
-        icon: <Smartphone className="size-4" />,
+        icon: <Smartphone />,
     },
     {
         title: "More Coming Soon...",
         href: "#",
         description: "Exciting new products are on the way. Stay tuned!",
-        icon: <Bot className="size-4" />,
+        icon: <Bot />,
         disabled: true,
     }
 ]
 
 export function Header() {
-	const [open, setOpen] = React.useState(false);
-	const scrolled = useScroll(10);
-    const categories = getCategories();
-    const pathname = usePathname();
-
-    const mainNavLinks = [
-        ...categories.map((c) => ({
-          title: c.name,
-          href: `/${c.slug}`,
-          description: `Latest articles in ${c.name}`,
-        })),
-    ];
-
-    const companyLinks: LinkItem[] = [
-        {
-            title: 'About Us',
-            href: '/about',
-            description: 'Learn more about our story and team',
-            icon: <Users />,
-        },
-        {
-            title: 'Contact Us',
-            href: '/contact',
-            description: 'Get in touch with us',
-            icon: <Handshake />,
-        },
-    ];
-
-    const legalLinks: LinkItem[] = [
-        { title: 'Privacy Policy', href: '/privacy-policy', icon: <Shield />, description: 'Our commitment to your privacy.' },
-        { title: 'Cookies Policy', href: '/cookies-policy', icon: <FileText />, description: 'How we use cookies.' },
-        { title: 'Disclaimer', href: '/disclaimer', icon: <FileText />, description: 'Important disclaimers.' },
-        { title: 'DMCA', href: '/dmca', icon: <FileText />, description: 'Copyright policy.' },
-    ];
+  const [expanded, setExpanded] = React.useState(false);
+  const { cartItems } = useCart();
+  const user = null; // Placeholder
+  const loading = false; // Placeholder
+  const categories = getCategories();
+  const mainNavLinks = [
+      ...categories.map((c) => ({
+        title: c.name,
+        href: `/${c.slug}`,
+        description: `Latest articles in ${c.name}`,
+      })),
+  ];
 
 
-	React.useEffect(() => {
-		if (open) {
-			document.body.style.overflow = 'hidden';
-		} else {
-			document.body.style.overflow = '';
-		}
-		return () => {
-			document.body.style.overflow = '';
-		};
-	}, [open]);
+  return (
+    <header className="fixed top-0 left-0 right-0 z-50 w-full">
+      <div className="relative top-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-6xl">
+        <div className="relative flex items-center justify-between h-16 bg-white/80 backdrop-blur-sm rounded-2xl px-4 sm:px-6 border">
+          
+          <div className="flex items-center">
+              <Logo />
+          </div>
 
-	return (
-		<header
-			className={cn('sticky top-0 z-50 w-full border-b border-transparent', {
-				'bg-background/95 supports-[backdrop-filter]:bg-background/50 border-border backdrop-blur-lg':
-					scrolled,
-			})}
-		>
-			<div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-				<div className="flex items-center gap-5">
-					<Link href="/" className="flex items-center">
-						<Logo />
-					</Link>
-					<NavigationMenu className="hidden md:flex">
-						<NavigationMenuList>
-							<NavigationMenuItem>
-								<NavigationMenuTrigger>Categories</NavigationMenuTrigger>
-								<NavigationMenuContent>
-									<ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
-										{mainNavLinks.map((item) => (
-											<ListItem
-                                                key={item.title}
-                                                title={item.title}
-                                                href={item.href}
-                                            >
-                                                {item.description}
-                                            </ListItem>
-										))}
-									</ul>
-								</NavigationMenuContent>
-							</NavigationMenuItem>
-                             <NavigationMenuItem>
-                                <NavigationMenuTrigger>Products</NavigationMenuTrigger>
-                                <NavigationMenuContent>
-                                <div className="grid grid-cols-[1fr_2fr] w-[600px] lg:w-[700px] p-4">
-                                    <div className="relative h-full">
-                                        <NavigationMenuLink asChild>
-                                            <Link
-                                                href="/products"
-                                                className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted no-underline outline-none focus:shadow-md"
-                                            >
-                                                <Image
-                                                    src="https://picsum.photos/seed/products/600/800"
-                                                    alt="Products promotion"
-                                                    fill
-                                                    className="object-cover rounded-md"
-                                                    data-ai-hint="gaming abstract"
-                                                />
-                                                <div className="absolute inset-0 bg-black/40 rounded-md" />
-                                                <div className="relative p-4 text-white">
-                                                    <h3 className="text-lg font-bold font-headline">All Products</h3>
-                                                    <p className="text-sm mt-1">Explore our full range of digital keys and services.</p>
-                                                </div>
-                                            </Link>
-                                        </NavigationMenuLink>
-                                    </div>
-                                    <ul className="grid grid-cols-2 gap-3 p-2">
-                                        {productLinks.map((product) => (
-                                        <ListItem
-                                            key={product.title}
-                                            title={product.title}
-                                            href={product.href}
-                                            icon={product.icon}
-                                            className={cn(product.disabled && "opacity-50 cursor-not-allowed")}
-                                        >
-                                            {product.description}
-                                        </ListItem>
-                                        ))}
-                                    </ul>
-                                </div>
-                                </NavigationMenuContent>
-                            </NavigationMenuItem>
-                            <NavigationMenuItem>
-								<NavigationMenuTrigger>Company</NavigationMenuTrigger>
-								<NavigationMenuContent>
-									<div className="grid md:w-[550px] lg:w-[650px] grid-cols-2 gap-4 p-4">
-                                        <ul className="flex flex-col gap-2">
-                                            {companyLinks.map((item, i) => (
-                                                <li key={i}>
-                                                    <ListItem {...item} />
-                                                </li>
-                                            ))}
-                                        </ul>
-										<ul className="space-y-1 p-2 bg-muted/50 rounded-md">
-                                            <li className='px-2 pb-1'>
-                                                <p className='text-sm font-medium text-muted-foreground'>Legal</p>
-                                            </li>
-											{legalLinks.map((item, i) => (
-												<li key={i}>
-                                                    <ListItem {...item} hideIcon={true} />
-												</li>
-											))}
-										</ul>
-									</div>
-								</NavigationMenuContent>
-							</NavigationMenuItem>
-						</NavigationMenuList>
-					</NavigationMenu>
-				</div>
-				<div className="hidden items-center gap-2 md:flex">
-					<Button variant="ghost" asChild>
-                        <Link href="/contact">Contact Us</Link>
-                    </Button>
-					<Button asChild>
-                        <Link href="/">Get Started</Link>
-                    </Button>
-				</div>
-				<Button
-					size="icon"
-					variant="outline"
-					onClick={() => setOpen(!open)}
-					className="md:hidden"
-					aria-expanded={open}
-					aria-controls="mobile-menu"
-					aria-label="Toggle menu"
-				>
-					<MenuToggleIcon open={open} className="size-5" />
-				</Button>
-			</div>
-			<MobileMenu open={open} className="flex flex-col justify-between gap-2 overflow-y-auto">
-                <div>
-                    <span className="text-sm font-medium text-muted-foreground px-2">Categories</span>
-                    <ul className="flex w-full flex-col gap-y-1 mt-1">
-                        {mainNavLinks.map((link) => (
-                            <li key={link.title}>
-                                <ListItem {...link} onClick={() => setOpen(false)} />
-                            </li>
-                        ))}
-                    </ul>
-                     <span className="text-sm font-medium text-muted-foreground px-2 mt-4 block">Products</span>
-                    <ul className="flex w-full flex-col gap-y-1 mt-1">
-                        {productLinks.map((link) => (
-                            <li key={link.title}>
-                                <ListItem {...link} onClick={() => setOpen(false)} />
-                            </li>
-                        ))}
-                    </ul>
-                    <span className="text-sm font-medium text-muted-foreground px-2 mt-4 block">Company</span>
-                    <ul className="flex w-full flex-col gap-y-1 mt-1">
-                        {companyLinks.map((link) => (
-                            <li key={link.title}>
-                                <ListItem {...link} onClick={() => setOpen(false)} />
-                            </li>
-                        ))}
-                    </ul>
-                     <span className="text-sm font-medium text-muted-foreground px-2 mt-4 block">Legal</span>
-                    <ul className="flex w-full flex-col gap-y-1 mt-1">
-                        {legalLinks.map((link) => (
-                            <li key-={link.title}>
-                                <ListItem {...link} onClick={() => setOpen(false)} />
-                            </li>
-                        ))}
-                    </ul>
+          <div className="hidden md:flex items-center justify-center">
+            <NavigationMenu>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                    <NavigationMenuTrigger className="bg-transparent text-gray-700 hover:bg-gray-100 hover:text-black data-[state=open]:bg-gray-100 data-[state=open]:text-black focus:bg-gray-100 focus:text-black data-[active]:text-black">Categories</NavigationMenuTrigger>
+                    <NavigationMenuContent>
+                        <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
+                            {mainNavLinks.map((item) => (
+                                <ListItem
+                                    key={item.title}
+                                    title={item.title}
+                                    href={item.href}
+                                >
+                                    {item.description}
+                                </ListItem>
+                            ))}
+                        </ul>
+                    </NavigationMenuContent>
+                </NavigationMenuItem>
+                  <NavigationMenuItem>
+                    <NavigationMenuTrigger className="bg-transparent text-gray-700 hover:bg-gray-100 hover:text-black data-[state=open]:bg-gray-100 data-[state=open]:text-black focus:bg-gray-100 focus:text-black data-[active]:text-black">Products</NavigationMenuTrigger>
+                    <NavigationMenuContent>
+                      <div className="grid grid-cols-[1fr_2fr] w-[600px] lg:w-[700px] p-4">
+                          <div className="relative h-full">
+                              <NavigationMenuLink asChild>
+                                  <Link
+                                      href="/products"
+                                      className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted no-underline outline-none focus:shadow-md"
+                                  >
+                                      <Image
+                                          src="https://i.postimg.cc/dVWzSn8J/steptodown-com648422.jpg"
+                                          alt="Products promotion"
+                                          fill
+                                          className="object-cover rounded-md"
+                                          data-ai-hint="gaming abstract"
+                                      />
+                                      <div className="absolute inset-0 bg-black/40 rounded-md" />
+                                      <div className="relative p-4 text-white">
+                                          <h3 className="text-lg font-bold font-headline">All Products</h3>
+                                          <p className="text-sm mt-1">Explore our full range of digital keys and services.</p>
+                                      </div>
+                                  </Link>
+                              </NavigationMenuLink>
+                          </div>
+                          <ul className="grid grid-cols-2 gap-3 p-2">
+                            {productLinks.map((product) => (
+                              <ListItem
+                                key={product.title}
+                                title={product.title}
+                                href={product.href}
+                                icon={product.icon}
+                                className={cn("text-gray-700", product.disabled && "opacity-50 cursor-not-allowed")}
+                              >
+                                {product.description}
+                              </ListItem>
+                            ))}
+                          </ul>
+                      </div>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                <NavigationMenuItem>
+                    <NavigationMenuTrigger className="bg-transparent text-gray-700 hover:bg-gray-100 hover:text-black data-[state=open]:bg-gray-100 data-[state=open]:text-black focus:bg-gray-100 focus:text-black data-[active]:text-black">Company</NavigationMenuTrigger>
+                    <NavigationMenuContent>
+                      <div className="grid w-[600px] grid-cols-[1fr_2fr] gap-4 p-4 bg-white">
+                        <div className="relative">
+                          <NavigationMenuLink asChild>
+                              <Link
+                                  className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted no-underline outline-none focus:shadow-md"
+                                  href="#"
+                              >
+                                <Image 
+                                  src="https://i.postimg.cc/2ymc5B4H/White-and-Black-Modern-New-Graduate-Professional-Resume-2.jpg" 
+                                  alt="Header promotion" 
+                                  fill
+                                  className="object-cover w-full h-full rounded-md"
+                                  data-ai-hint="company abstract" 
+                                />
+                              </Link>
+                          </NavigationMenuLink>
+                        </div>
+                        <div className="flex flex-col">
+                          <ul className="flex flex-col gap-3">
+                              {companyLinks.map((component) => (
+                                  <ListItem
+                                  key={component.title}
+                                  title={component.title}
+                                  href={component.href}
+                                  className="text-gray-700"
+                                  >
+                                  {component.description}
+                                  </ListItem>
+                              ))}
+
+                          </ul>
+                          <div className="mt-4">
+                              <h3 className="font-medium text-sm text-gray-900 px-3">Policies</h3>
+                              <ul className="grid grid-cols-2 gap-2 mt-2">
+                                {legalLinks.slice(0, 4).map((component) => (
+                                      <ListItem key={component.title} title={component.title} href={component.href} className="text-xs text-gray-700" />
+                                  ))}
+                              </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <div className="hidden md:flex items-center justify-end gap-2">
+                {loading ? (
+                <div className="flex items-center gap-2">
+                    <Skeleton className="h-8 w-20" />
+                    <Skeleton className="h-8 w-20" />
                 </div>
-				<div className="flex flex-col gap-2">
-					<Button variant="outline" className="w-full bg-transparent" asChild>
-                        <Link href="/contact" onClick={() => setOpen(false)}>Contact Us</Link>
-					</Button>
-					<Button className="w-full" asChild>
-                        <Link href="/" onClick={() => setOpen(false)}>Get Started</Link>
+                ) : user ? (
+                <>
+                    <Link href="/cart">
+                    <Button variant="ghost" size="icon" className="relative text-gray-700 hover:bg-gray-100 hover:text-black">
+                        <ShoppingCart className="h-5 w-5" />
+                         {cartItems.length > 0 && (
+                            <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                                {cartItems.length}
+                            </span>
+                        )}
+                        <span className="sr-only">Cart</span>
                     </Button>
-				</div>
-			</MobileMenu>
-		</header>
-	);
-}
-
-type MobileMenuProps = React.ComponentProps<'div'> & {
-	open: boolean;
-};
-
-function MobileMenu({ open, children, className, ...props }: MobileMenuProps) {
-	if (!open || typeof window === 'undefined') return null;
-
-	return createPortal(
-		<div
-			id="mobile-menu"
-			className={cn(
-				'bg-background/95 supports-[backdrop-filter]:bg-background/50 backdrop-blur-lg',
-				'fixed top-16 right-0 bottom-0 left-0 z-40 flex flex-col overflow-hidden border-y md:hidden',
-			)}
-		>
-            <div className="p-4">
-                <SheetHeader>
-                    <SheetTitle className="sr-only">Menu</SheetTitle>
-                </SheetHeader>
-                <div
-                    data-slot={open ? 'open' : 'closed'}
-                    className={cn(
-                        'data-[slot=open]:animate-in data-[slot=open]:zoom-in-97 ease-out',
-                        'size-full',
-                        className,
-                    )}
-                    {...props}
-                >
-                    {children}
-                </div>
+                    </Link>
+                    <Button asChild>
+                    <Link href="/my-account">My Account</Link>
+                    </Button>
+                </>
+                ) : (
+                <>
+                    <Button asChild variant="ghost">
+                    <Link href="/login">Log In</Link>
+                    </Button>
+                    <Button asChild>
+                    <Link href="/signup">Sign Up</Link>
+                    </Button>
+                </>
+                )}
             </div>
-		</div>,
-		document.body,
-	);
+
+            <div className="flex md:hidden">
+                <button type="button" className="text-gray-700" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
+                {!expanded ? (
+                    <Menu className="w-7 h-7" />
+                ) : (
+                    <X className="w-7 h-7" />
+                )}
+                </button>
+            </div>
+          </div>
+
+        </div>
+        {expanded && (
+          <nav className="bg-white/80 backdrop-blur-sm rounded-2xl mt-2 p-4 border">
+            <div className="grid gap-y-2">
+              <Link
+                  href="/products"
+                  onClick={() => setExpanded(false)}
+                  title="Products"
+                  className="flex items-center p-3 text-base font-medium transition-all duration-200 rounded-md hover:bg-gray-100 text-gray-700"
+                >
+                  Products
+              </Link>
+              {mainNavLinks.map(link => (
+                <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setExpanded(false)}
+                    title={link.title}
+                    className="flex items-center p-3 text-base font-medium transition-all duration-200 rounded-md hover:bg-gray-100 text-gray-700"
+                  >
+                    {link.title}
+                </Link>
+              ))}
+              {companyLinks.map(link => (
+                <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setExpanded(false)}
+                    title={link.title}
+                    className="flex items-center p-3 text-base font-medium transition-all duration-200 rounded-md hover:bg-gray-100 text-gray-700"
+                  >
+                    {link.title}
+                </Link>
+              ))}
+            </div>
+             <div className="mt-4 pt-4 border-t">
+              {loading ? (
+                 <div className="flex items-center gap-2">
+                    <Skeleton className="h-10 w-full" />
+                    <Skeleton className="h-10 w-full" />
+                </div>
+              ) : user ? (
+                 <div className="flex items-center gap-2">
+                    <Button asChild className="w-full">
+                        <Link href="/my-account">My Account</Link>
+                    </Button>
+                    <Link href="/cart">
+                        <Button variant="outline" size="icon" className="relative w-10">
+                            <ShoppingCart className="h-5 w-5" />
+                             {cartItems.length > 0 && (
+                                <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
+                                    {cartItems.length}
+                                </span>
+                            )}
+                            <span className="sr-only">Cart</span>
+                        </Button>
+                    </Link>
+                 </div>
+              ) : (
+                <div className="flex items-center gap-2">
+                    <Button asChild variant="ghost" className="w-full">
+                    <Link href="/login">Log In</Link>
+                    </Button>
+                    <Button asChild className="w-full">
+                    <Link href="/signup">Sign Up</Link>
+                    </Button>
+                </div>
+              )}
+            </div>
+          </nav>
+        )}
+      </div>
+    </header>
+  );
 }
+
 
 const ListItem = React.forwardRef<
-  React.ElementRef<'a'>,
-  React.ComponentPropsWithoutRef<'a'> & {
-    title: string;
-    icon?: React.ReactNode;
-    hideIcon?: boolean;
-  }
->(({ className, title, children, icon, hideIcon, ...props }, ref) => {
+  React.ElementRef<"a">,
+  React.ComponentPropsWithoutRef<"a"> & { icon?: React.ReactNode }
+>(({ className, title, children, icon, ...props }, ref) => {
   return (
-    <NavigationMenuLink asChild>
-      <a
-        ref={ref}
-        className={cn(
-          'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
-          className
-        )}
-        {...props}
-      >
-        <div className="flex items-center gap-x-2">
-          {icon && !hideIcon && (
-              <div className="flex size-8 items-center justify-center rounded-md border bg-muted shadow-sm">
-                  {icon}
-              </div>
+    <li>
+      <NavigationMenuLink asChild>
+        <a
+          ref={ref}
+          className={cn(
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-gray-100 focus:bg-gray-100",
+            className
           )}
-          <div className="text-sm font-medium leading-none">{title}</div>
-        </div>
-        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-          {children}
-        </p>
-      </a>
-    </NavigationMenuLink>
+          {...props}
+        >
+          <div className="flex items-center gap-2">
+            {icon && (
+                <div className="p-2 bg-gray-100 rounded-lg shadow-inner text-gray-900">
+                    {icon}
+                </div>
+            )}
+            <div className="text-sm font-medium leading-none text-gray-900">{title}</div>
+          </div>
+          <p className="line-clamp-2 text-sm leading-snug text-gray-500">
+            {children}
+          </p>
+        </a>
+      </NavigationMenuLink>
+    </li>
   );
 });
 ListItem.displayName = "ListItem"
-
-
-function useScroll(threshold: number) {
-	const [scrolled, setScrolled] = React.useState(false);
-
-	const onScroll = React.useCallback(() => {
-		setScrolled(window.scrollY > threshold);
-	}, [threshold]);
-
-	React.useEffect(() => {
-		window.addEventListener('scroll', onScroll);
-		return () => window.removeEventListener('scroll', onScroll);
-	}, [onScroll]);
-
-	React.useEffect(() => {
-		onScroll();
-	}, [onScroll]);
-
-	return scrolled;
-}
-    
