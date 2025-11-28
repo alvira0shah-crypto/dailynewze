@@ -13,7 +13,7 @@ import {
 	NavigationMenuTrigger,
 	navigationMenuTriggerStyle,
 } from '@/components/ui/navigation-menu';
-import { type LucideIcon } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import {
 	Users,
 	FileText,
@@ -102,13 +102,14 @@ export function Header() {
 								<NavigationMenuContent>
 									<ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
 										{mainNavLinks.map((item) => (
-											<ListItem
-												key={item.title}
-												title={item.title}
-												href={item.href}
-											>
-												{item.description}
-											</ListItem>
+											<li key={item.title}>
+                                                <ListItem
+                                                    title={item.title}
+                                                    href={item.href}
+                                                >
+                                                    {item.description}
+                                                </ListItem>
+                                            </li>
 										))}
 									</ul>
 								</NavigationMenuContent>
