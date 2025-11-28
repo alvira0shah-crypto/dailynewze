@@ -156,7 +156,7 @@ export function Header() {
                                   href="#"
                               >
                                 <Image 
-                                  src="https://i.postimg.cc/2ymc5B4H/White-and-Black-Modern-New-Graduate-Professional-Resume-2.jpg" 
+                                  src="https://iili.io/K4T6Aol.webp" 
                                   alt="Header promotion" 
                                   fill
                                   className="object-cover w-full h-full rounded-md"
@@ -168,14 +168,15 @@ export function Header() {
                         <div className="flex flex-col">
                           <ul className="flex flex-col gap-3">
                               {companyLinks.map((component) => (
+                                <li key={component.title}>
                                   <ListItem
-                                  key={component.title}
                                   title={component.title}
                                   href={component.href}
                                   className="text-gray-700"
                                   >
                                   {component.description}
                                   </ListItem>
+                                </li>
                               ))}
 
                           </ul>
@@ -183,7 +184,7 @@ export function Header() {
                               <h3 className="font-medium text-sm text-gray-900 px-3">Policies</h3>
                               <ul className="grid grid-cols-2 gap-2 mt-2">
                                 {legalLinks.slice(0, 4).map((component) => (
-                                      <ListItem key={component.title} title={component.title} href={component.href} className="text-xs text-gray-700" />
+                                      <li key={component.title}><ListItem title={component.title} href={component.href} className="text-xs text-gray-700" /></li>
                                   ))}
                               </ul>
                           </div>
@@ -324,7 +325,6 @@ const ListItem = React.forwardRef<
   React.ComponentPropsWithoutRef<"a"> & { icon?: React.ReactNode }
 >(({ className, title, children, icon, ...props }, ref) => {
   return (
-    <li>
       <NavigationMenuLink asChild>
         <a
           ref={ref}
@@ -347,7 +347,6 @@ const ListItem = React.forwardRef<
           </p>
         </a>
       </NavigationMenuLink>
-    </li>
   );
 });
 ListItem.displayName = "ListItem"
