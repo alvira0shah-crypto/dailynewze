@@ -18,15 +18,17 @@ import {
 	Users,
 	FileText,
 	Shield,
-	RotateCcw,
 	Handshake,
-	HelpCircle,
+	Monitor,
+    Smartphone,
+    Bot,
 } from 'lucide-react';
 import { Logo } from '../icons';
 import { getCategories } from '@/lib/data';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { SheetHeader, SheetTitle } from '../ui/sheet';
+import Image from 'next/image';
 
 type LinkItem = {
 	title: string;
@@ -34,6 +36,34 @@ type LinkItem = {
 	icon?: LucideIcon;
 	description?: string;
 };
+
+const productLinks = [
+    {
+        title: "PC Products",
+        href: "/products/pc",
+        description: "Unlock premium features for PC gaming.",
+        icon: <Monitor className="size-4" />,
+    },
+    {
+        title: "iOS Products",
+        href: "/products/ios",
+        description: "Enhance your gameplay on iOS devices.",
+        icon: <Smartphone className="size-4" />,
+    },
+    {
+        title: "Android Products",
+        href: "/products/android",
+        description: "Get the edge on Android with our tools.",
+        icon: <Smartphone className="size-4" />,
+    },
+    {
+        title: "More Coming Soon...",
+        href: "#",
+        description: "Exciting new products are on the way. Stay tuned!",
+        icon: <Bot className="size-4" />,
+        disabled: true,
+    }
+]
 
 export function Header() {
 	const [open, setOpen] = React.useState(false);
@@ -67,8 +97,8 @@ export function Header() {
     const legalLinks: LinkItem[] = [
         { title: 'Privacy Policy', href: '/privacy-policy', icon: Shield, description: 'Our commitment to your privacy.' },
         { title: 'Cookies Policy', href: '/cookies-policy', icon: FileText, description: 'How we use cookies.' },
-        { title: 'Disclaimer', href: '/disclaimer', icon: HelpCircle, description: 'Important disclaimers.' },
-        { title: 'DMCA', href: '/dmca', icon: RotateCcw, description: 'Copyright policy.' },
+        { title: 'Disclaimer', href: '/disclaimer', icon: FileText, description: 'Important disclaimers.' },
+        { title: 'DMCA', href: '/dmca', icon: FileText, description: 'Copyright policy.' },
     ];
 
 
@@ -114,6 +144,47 @@ export function Header() {
 									</ul>
 								</NavigationMenuContent>
 							</NavigationMenuItem>
+                             <NavigationMenuItem>
+                                <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+                                <NavigationMenuContent>
+                                <div className="grid grid-cols-[1fr_2fr] w-[600px] lg:w-[700px] p-4">
+                                    <div className="relative h-full">
+                                        <NavigationMenuLink asChild>
+                                            <Link
+                                                href="/products"
+                                                className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted no-underline outline-none focus:shadow-md"
+                                            >
+                                                <Image
+                                                    src="https://picsum.photos/seed/products/600/800"
+                                                    alt="Products promotion"
+                                                    fill
+                                                    className="object-cover rounded-md"
+                                                    data-ai-hint="gaming abstract"
+                                                />
+                                                <div className="absolute inset-0 bg-black/40 rounded-md" />
+                                                <div className="relative p-4 text-white">
+                                                    <h3 className="text-lg font-bold font-headline">All Products</h3>
+                                                    <p className="text-sm mt-1">Explore our full range of digital keys and services.</p>
+                                                </div>
+                                            </Link>
+                                        </NavigationMenuLink>
+                                    </div>
+                                    <ul className="grid grid-cols-2 gap-3 p-2">
+                                        {productLinks.map((product) => (
+                                        <ListItem
+                                            key={product.title}
+                                            title={product.title}
+                                            href={product.href}
+                                            icon={product.icon}
+                                            className={cn(product.disabled && "opacity-50 cursor-not-allowed")}
+                                        >
+                                            {product.description}
+                                        </ListItem>
+                                        ))}
+                                    </ul>
+                                </div>
+                                </NavigationMenuContent>
+                            </NavigationMenuItem>
                             <NavigationMenuItem>
 								<NavigationMenuTrigger>Company</NavigationMenuTrigger>
 								<NavigationMenuContent>
@@ -166,6 +237,14 @@ export function Header() {
                     <span className="text-sm font-medium text-muted-foreground px-2">Categories</span>
                     <ul className="flex w-full flex-col gap-y-1 mt-1">
                         {mainNavLinks.map((link) => (
+                            <li key={link.title}>
+                                <ListItem {...link} onClick={() => setOpen(false)} />
+                            </li>
+                        ))}
+                    </ul>
+                     <span className="text-sm font-medium text-muted-foreground px-2 mt-4 block">Products</span>
+                    <ul className="flex w-full flex-col gap-y-1 mt-1">
+                        {productLinks.map((link) => (
                             <li key={link.title}>
                                 <ListItem {...link} onClick={() => setOpen(false)} />
                             </li>
@@ -241,33 +320,35 @@ const ListItem = React.forwardRef<
   React.ElementRef<'a'>,
   React.ComponentPropsWithoutRef<'a'> & {
     title: string;
-    icon?: LucideIcon;
+    icon?: React.ReactNode;
     hideIcon?: boolean;
   }
->(({ className, title, children, icon: Icon, hideIcon, ...props }, ref) => {
+>(({ className, title, children, icon, hideIcon, ...props }, ref) => {
   return (
-    <NavigationMenuLink asChild>
-      <a
-        ref={ref}
-        className={cn(
-          'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
-          className
-        )}
-        {...props}
-      >
-        <div className="flex items-center gap-x-2">
-          {Icon && !hideIcon && (
-              <div className="bg-accent/50 flex size-8 items-center justify-center rounded-md border shadow-sm">
-                  <Icon className="text-foreground size-4" />
-              </div>
+    <li>
+      <NavigationMenuLink asChild>
+        <a
+          ref={ref}
+          className={cn(
+            'block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground',
+            className
           )}
-          <div className="text-sm font-medium leading-none">{title}</div>
-        </div>
-        <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
-          {children}
-        </p>
-      </a>
-    </NavigationMenuLink>
+          {...props}
+        >
+          <div className="flex items-center gap-x-2">
+            {icon && !hideIcon && (
+                <div className="flex size-8 items-center justify-center rounded-md border bg-muted shadow-sm">
+                    {icon}
+                </div>
+            )}
+            <div className="text-sm font-medium leading-none">{title}</div>
+          </div>
+          <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+            {children}
+          </p>
+        </a>
+      </NavigationMenuLink>
+    </li>
   );
 });
 ListItem.displayName = "ListItem"
