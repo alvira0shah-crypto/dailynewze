@@ -46,6 +46,9 @@ const nextConfig: NextConfig = {
     serverActions: {
       bodySizeLimit: '20mb',
     },
+    allowedDevOrigins: [
+      'https://6000-firebase-studio-1761482917152.cluster-w5vd22whf5gmav2vgkomwtc4go.cloudworkstations.dev',
+    ],
   },
 };
 
