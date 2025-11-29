@@ -11,27 +11,6 @@ import { Skeleton } from "../ui/skeleton";
 import { useCart } from "@/hooks/use-cart";
 import { getCategories } from "@/lib/data";
 
-const companyLinks = [
-    {
-        title: 'About Us',
-        href: '/about',
-        description: 'Learn more about our story and team',
-        icon: <Users className="w-4 h-4" />,
-    },
-    {
-        title: 'Contact Us',
-        href: '/contact',
-        description: 'Get in touch with us for any questions',
-        icon: <Handshake className="w-4 h-4" />,
-    },
-];
-
-const legalLinks = [
-    { title: 'Disclaimer', href: '/disclaimer', icon: <AlertTriangle className="w-4 h-4" /> },
-    { title: 'Privacy Policy', href: '/privacy-policy', icon: <Shield className="w-4 h-4" /> },
-    { title: 'Terms & Conditions', href: '/terms-of-service', icon: <FileText className="w-4 h-4" /> },
-];
-
 const allLegalLinks = [
   {
       title: 'About Us',
@@ -89,6 +68,7 @@ export function Header() {
         title: c.name,
         href: `/${c.slug}`,
         description: `Latest articles in ${c.name}`,
+        icon: c.slug === 'technology' ? <Monitor className="w-4 h-4" /> : c.slug === 'health' ? <Users className="w-4 h-4" /> : <Smartphone className="w-4 h-4" />
       })),
   ];
 
@@ -108,20 +88,18 @@ export function Header() {
                 <NavigationMenuItem>
                     <NavigationMenuTrigger>Categories</NavigationMenuTrigger>
                     <NavigationMenuContent>
-                        <div className="p-4 w-[500px] md:w-[600px]">
-                           <div className="grid grid-cols-2 gap-4">
-                                {mainNavLinks.map((item) => (
-                                    <ListItem
-                                        key={item.title}
-                                        title={item.title}
-                                        href={item.href}
-                                        className="h-full"
-                                    >
-                                        {item.description}
-                                    </ListItem>
-                                ))}
-                            </div>
-                        </div>
+                        <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
+                            {mainNavLinks.map((item) => (
+                                <ListItem
+                                    key={item.title}
+                                    title={item.title}
+                                    href={item.href}
+                                    icon={item.icon}
+                                >
+                                    {item.description}
+                                </ListItem>
+                            ))}
+                        </ul>
                     </NavigationMenuContent>
                 </NavigationMenuItem>
                   <NavigationMenuItem>
@@ -166,21 +144,38 @@ export function Header() {
                       </div>
                     </NavigationMenuContent>
                   </NavigationMenuItem>
-                  <NavigationMenuItem>
+                <NavigationMenuItem>
                     <NavigationMenuTrigger>Legal</NavigationMenuTrigger>
                     <NavigationMenuContent>
-                        <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-1 lg:w-[350px]">
-                            {allLegalLinks.map((item) => (
-                                <ListItem
-                                    key={item.title}
-                                    title={item.title}
-                                    href={item.href}
-                                    icon={item.icon}
-                                >
-                                    {item.description}
-                                </ListItem>
-                            ))}
+                      <div className="grid w-[400px] grid-cols-[_0.75fr_1fr] p-4 md:w-[500px] lg:w-[550px]">
+                        <div className="relative flex flex-col justify-center rounded-l-lg bg-accent/20 p-4">
+                          <p className="text-sm text-accent-foreground/80 mb-1 font-medium">Our Policies</p>
+                          <p className="text-xs text-accent-foreground/60">
+                            Read about our terms, privacy, and user agreements.
+                          </p>
+                          <div className="mt-6">
+                            <Button size="sm" variant="outline" className="bg-background/80" asChild>
+                              <Link href="/privacy-policy">
+                                Privacy Hub
+                              </Link>
+                            </Button>
+                          </div>
+                        </div>
+                        <ul className="grid grid-cols-1 gap-2 p-2">
+                          {allLegalLinks.map((item) => (
+                            <li key={item.title}>
+                              <ListItem
+                                title={item.title}
+                                href={item.href}
+                                icon={item.icon}
+                                className="hover:bg-accent/50 focus:bg-accent/50"
+                              >
+                                {item.description}
+                              </ListItem>
+                            </li>
+                          ))}
                         </ul>
+                      </div>
                     </NavigationMenuContent>
                 </NavigationMenuItem>
               </NavigationMenuList>
@@ -322,12 +317,11 @@ const ListItem = React.forwardRef<
   React.ComponentPropsWithoutRef<"a"> & { icon?: React.ReactNode }
 >(({ className, title, children, icon, ...props }, ref) => {
   return (
-    <li>
       <NavigationMenuLink asChild>
         <a
           ref={ref}
           className={cn(
-            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent focus:bg-accent",
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
             className
           )}
           {...props}
@@ -347,7 +341,6 @@ const ListItem = React.forwardRef<
           </div>
         </a>
       </NavigationMenuLink>
-    </li>
   );
 });
 ListItem.displayName = "ListItem"
