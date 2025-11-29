@@ -147,13 +147,13 @@ export function Header() {
                     <NavigationMenuTrigger>Legal</NavigationMenuTrigger>
                     <NavigationMenuContent>
                       <div className="grid w-[400px] grid-cols-[_0.75fr_1fr] p-4 md:w-[500px] lg:w-[550px]">
-                        <div className="relative flex flex-col justify-center rounded-l-lg bg-muted/50 p-4">
+                        <div className="relative flex flex-col justify-center rounded-l-lg bg-primary/10 p-4">
                           <p className="text-sm text-foreground/80 mb-1 font-medium">Our Policies</p>
                           <p className="text-xs text-muted-foreground/80">
                             Read about our terms, privacy, and user agreements.
                           </p>
                           <div className="mt-6">
-                            <Button size="sm" variant="outline" className="bg-background/80" asChild>
+                            <Button size="sm" variant="secondary" className="bg-background/80" asChild>
                               <Link href="/privacy-policy">
                                 Privacy Hub
                               </Link>
@@ -167,7 +167,7 @@ export function Header() {
                                 title={item.title}
                                 href={item.href}
                                 icon={item.icon}
-                                className="hover:bg-muted/50 focus:bg-muted/50 transform transition-transform duration-200 hover:-translate-y-0.5"
+                                className="hover:bg-primary/5 focus:bg-primary/5 transform transition-transform duration-200 hover:-translate-y-0.5"
                               >
                                 {item.description}
                               </ListItem>
@@ -320,7 +320,7 @@ const ListItem = React.forwardRef<
         <a
           ref={ref}
           className={cn(
-            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground",
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors focus:bg-accent focus:text-accent-foreground",
             className
           )}
           {...props}
