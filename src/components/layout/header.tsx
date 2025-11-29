@@ -112,7 +112,7 @@ export function Header() {
                                       className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted no-underline outline-none focus:shadow-md"
                                   >
                                       <Image
-                                          src="https://i.postimg.cc/dVWzSn8J/steptodown-com648422.jpg"
+                                          src="https://iili.io/K4TDWCX.webp"
                                           alt="Products promotion"
                                           fill
                                           className="object-cover rounded-md"
@@ -147,11 +147,13 @@ export function Header() {
                     <NavigationMenuTrigger>Legal</NavigationMenuTrigger>
                     <NavigationMenuContent>
                       <div className="grid w-[400px] grid-cols-[_0.75fr_1fr] p-4 md:w-[500px] lg:w-[550px]">
-                        <div className="relative flex flex-col justify-center rounded-l-lg bg-blue-900 p-4 text-primary-foreground">
-                          <p className="text-sm font-medium mb-1">Our Policies</p>
-                          <p className="text-xs text-white/80">
-                            Read about our terms, privacy, and user agreements.
-                          </p>
+                        <div className="relative flex flex-col justify-end rounded-l-lg bg-blue-900 p-4 text-primary-foreground">
+                          <div>
+                            <p className="text-sm font-medium mb-1">Our Policies</p>
+                            <p className="text-xs text-white/80">
+                              Read about our terms, privacy, and user agreements.
+                            </p>
+                          </div>
                           <div className="mt-6">
                             <Button size="sm" className="bg-white/90 text-blue-900 hover:bg-white" asChild>
                               <Link href="/privacy-policy">
@@ -167,7 +169,7 @@ export function Header() {
                                 title={item.title}
                                 href={item.href}
                                 icon={item.icon}
-                                className="hover:bg-accent/10 focus:bg-accent/10"
+                                className="hover:bg-accent/10 focus:bg-accent/10 transition-all duration-200 ease-in-out hover:-translate-y-0.5"
                               >
                                 {item.description}
                               </ListItem>
