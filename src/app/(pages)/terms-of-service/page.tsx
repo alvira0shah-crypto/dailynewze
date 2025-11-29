@@ -1,9 +1,6 @@
 'use client'
 import { motion } from 'framer-motion'
 import { FileText, Mail, Phone, MapPin, Globe, Shield, AlertTriangle } from 'lucide-react'
-import type { Metadata } from 'next';
-import { NewsletterSection } from '@/components/layout/newsletter-section';
-import { FooterSection } from '@/components/layout/footer-section';
 
 export default function TermsOfService() {
   const currentDate = "Saturday, 18 October 2025"
@@ -363,8 +360,6 @@ export default function TermsOfService() {
               </section>
             </motion.div>
           </div>
-          <NewsletterSection />
-          <FooterSection />
         </main>
     </>
   )
