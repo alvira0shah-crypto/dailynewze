@@ -27,10 +27,11 @@ const companyLinks = [
 ];
 
 const legalLinks = [
-    { title: 'Privacy Policy', href: '/privacy-policy', icon: <Shield />, description: 'Our commitment to your privacy.' },
-    { title: 'Cookies Policy', href: '/cookies-policy', icon: <FileText />, description: 'How we use cookies.' },
-    { title: 'Disclaimer', href: '/disclaimer', icon: <FileText />, description: 'Important disclaimers.' },
-    { title: 'DMCA', href: '/dmca', icon: <FileText />, description: 'Copyright policy.' },
+    { title: 'Terms of Service', href: '/terms-of-service', description: 'Read our terms of service.' },
+    { title: 'Privacy Policy', href: '/privacy-policy', description: 'Our commitment to your privacy.' },
+    { title: 'Cookies Policy', href: '/cookies-policy', description: 'How we use cookies.' },
+    { title: 'Disclaimer', href: '/disclaimer', description: 'Important disclaimers.' },
+    { title: 'DMCA', href: '/dmca', description: 'Copyright policy.' },
 ];
 
 const productLinks = [
@@ -145,53 +146,29 @@ export function Header() {
                       </div>
                     </NavigationMenuContent>
                   </NavigationMenuItem>
-                <NavigationMenuItem>
-                    <NavigationMenuTrigger className="bg-transparent text-gray-700 hover:bg-gray-100 hover:text-black data-[state=open]:bg-gray-100 data-[state=open]:text-black focus:bg-gray-100 focus:text-black data-[active]:text-black">Company</NavigationMenuTrigger>
+                  <NavigationMenuItem>
+                    <NavigationMenuTrigger className="bg-transparent text-gray-700 hover:bg-gray-100 hover:text-black data-[state=open]:bg-gray-100 data-[state=open]:text-black focus:bg-gray-100 focus:text-black data-[active]:text-black">Legal</NavigationMenuTrigger>
                     <NavigationMenuContent>
-                      <div className="grid w-[600px] grid-cols-[1fr_2fr] gap-4 p-4 bg-white">
-                        <div className="relative">
-                          <NavigationMenuLink asChild>
-                              <Link
-                                  className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted no-underline outline-none focus:shadow-md"
-                                  href="#"
-                              >
-                                <Image 
-                                  src="https://iili.io/K4T6Aol.webp" 
-                                  alt="Header promotion" 
-                                  fill
-                                  className="object-cover w-full h-full rounded-md"
-                                  data-ai-hint="company abstract" 
-                                />
-                              </Link>
-                          </NavigationMenuLink>
-                        </div>
-                        <div className="flex flex-col">
-                          <ul className="flex flex-col gap-3">
-                              {companyLinks.map((component) => (
-                                <li key={component.title}>
-                                  <ListItem
-                                  title={component.title}
-                                  href={component.href}
-                                  className="text-gray-700"
-                                  >
-                                  {component.description}
-                                  </ListItem>
-                                </li>
-                              ))}
-
-                          </ul>
-                          <div className="mt-4">
-                              <h3 className="font-medium text-sm text-gray-900 px-3">Policies</h3>
-                              <ul className="grid grid-cols-2 gap-2 mt-2">
-                                {legalLinks.slice(0, 4).map((component) => (
-                                      <li key={component.title}><ListItem title={component.title} href={component.href} className="text-xs text-gray-700" /></li>
-                                  ))}
-                              </ul>
-                          </div>
-                        </div>
-                      </div>
+                        <ul className="grid w-[400px] gap-3 p-4 md:w-[500px]">
+                            {legalLinks.map((item) => (
+                                <ListItem
+                                    key={item.title}
+                                    title={item.title}
+                                    href={item.href}
+                                >
+                                    {item.description}
+                                </ListItem>
+                            ))}
+                        </ul>
                     </NavigationMenuContent>
                   </NavigationMenuItem>
+                  {companyLinks.map(link => (
+                    <NavigationMenuItem key={link.href}>
+                        <NavigationMenuLink href={link.href} className={cn(navigationMenuTriggerStyle(), "bg-transparent text-gray-700 hover:bg-gray-100 hover:text-black focus:bg-gray-100 focus:text-black data-[active]:text-black")}>
+                            {link.title}
+                        </NavigationMenuLink>
+                    </NavigationMenuItem>
+                  ))}
               </NavigationMenuList>
             </NavigationMenu>
           </div>
@@ -247,14 +224,7 @@ export function Header() {
         {expanded && (
           <nav className="bg-white/80 backdrop-blur-sm rounded-2xl mt-2 p-4 border">
             <div className="grid gap-y-2">
-              <Link
-                  href="/products"
-                  onClick={() => setExpanded(false)}
-                  title="Products"
-                  className="flex items-center p-3 text-base font-medium transition-all duration-200 rounded-md hover:bg-gray-100 text-gray-700"
-                >
-                  Products
-              </Link>
+              <p className="px-3 py-2 text-xs font-semibold text-gray-400 uppercase">Categories</p>
               {mainNavLinks.map(link => (
                 <Link
                     key={link.href}
@@ -266,7 +236,29 @@ export function Header() {
                     {link.title}
                 </Link>
               ))}
+              <p className="px-3 py-2 text-xs font-semibold text-gray-400 uppercase mt-4">Products</p>
+              <Link
+                  href="/products"
+                  onClick={() => setExpanded(false)}
+                  title="Products"
+                  className="flex items-center p-3 text-base font-medium transition-all duration-200 rounded-md hover:bg-gray-100 text-gray-700"
+                >
+                  All Products
+              </Link>
+              <p className="px-3 py-2 text-xs font-semibold text-gray-400 uppercase mt-4">Company</p>
               {companyLinks.map(link => (
+                <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setExpanded(false)}
+                    title={link.title}
+                    className="flex items-center p-3 text-base font-medium transition-all duration-200 rounded-md hover:bg-gray-100 text-gray-700"
+                  >
+                    {link.title}
+                </Link>
+              ))}
+              <p className="px-3 py-2 text-xs font-semibold text-gray-400 uppercase mt-4">Legal</p>
+               {legalLinks.map(link => (
                 <Link
                     key={link.href}
                     href={link.href}
@@ -325,6 +317,7 @@ const ListItem = React.forwardRef<
   React.ComponentPropsWithoutRef<"a"> & { icon?: React.ReactNode }
 >(({ className, title, children, icon, ...props }, ref) => {
   return (
+    <li>
       <NavigationMenuLink asChild>
         <a
           ref={ref}
@@ -347,6 +340,7 @@ const ListItem = React.forwardRef<
           </p>
         </a>
       </NavigationMenuLink>
+    </li>
   );
 });
 ListItem.displayName = "ListItem"
