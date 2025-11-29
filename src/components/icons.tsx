@@ -10,7 +10,7 @@ export const Logo = (props: React.SVGProps<SVGSVGElement>) => (
             </linearGradient>
         </defs>
         <text x="0" y="24" fontFamily="Poppins, sans-serif" fontSize="22" fontWeight="bold" fill="url(#shine-gradient)">
-            SteptoDown
+            Daily Newze
         </text>
     </svg>
 )
