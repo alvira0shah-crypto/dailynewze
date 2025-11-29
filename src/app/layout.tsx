@@ -17,6 +17,8 @@ export default function RootLayout({
   const pathname = usePathname();
 
   const isHomePage = pathname === '/';
+  const isTermsPage = pathname === '/terms-of-service';
+
 
   return (
     <html lang="en" className="h-full">
@@ -30,14 +32,14 @@ export default function RootLayout({
           <Header />
           
           <div className="pt-24">
-            {isHomePage ? (
+            {isHomePage || isTermsPage ? (
               children
             ) : (
               <MainLayout>{children}</MainLayout>
             )}
           </div>
 
-          <Footer />
+          {!isTermsPage && <Footer />}
         </div>
         <Toaster />
       </body>
