@@ -32,6 +32,24 @@ const legalLinks = [
     { title: 'Terms & Conditions', href: '/terms-of-service', icon: <FileText className="w-4 h-4" /> },
 ];
 
+const allLegalLinks = [
+  {
+      title: 'About Us',
+      href: '/about',
+      description: 'Learn more about our story and team',
+      icon: <Users className="w-4 h-4" />,
+  },
+  {
+      title: 'Contact Us',
+      href: '/contact',
+      description: 'Get in touch with us for any questions',
+      icon: <Handshake className="w-4 h-4" />,
+  },
+  { title: 'Disclaimer', href: '/disclaimer', description: 'Read our disclaimer', icon: <AlertTriangle className="w-4 h-4" /> },
+  { title: 'Privacy Policy', href: '/privacy-policy', description: 'Our commitment to your privacy', icon: <Shield className="w-4 h-4" /> },
+  { title: 'Terms & Conditions', href: '/terms-of-service', description: 'The rules of using our site', icon: <FileText className="w-4 h-4" /> },
+]
+
 const productLinks = [
     {
         title: "PC Products",
@@ -90,17 +108,20 @@ export function Header() {
                 <NavigationMenuItem>
                     <NavigationMenuTrigger>Categories</NavigationMenuTrigger>
                     <NavigationMenuContent>
-                        <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
-                            {mainNavLinks.map((item) => (
-                                <ListItem
-                                    key={item.title}
-                                    title={item.title}
-                                    href={item.href}
-                                >
-                                    {item.description}
-                                </ListItem>
-                            ))}
-                        </ul>
+                        <div className="p-4 w-[500px] md:w-[600px]">
+                           <div className="grid grid-cols-2 gap-4">
+                                {mainNavLinks.map((item) => (
+                                    <ListItem
+                                        key={item.title}
+                                        title={item.title}
+                                        href={item.href}
+                                        className="h-full"
+                                    >
+                                        {item.description}
+                                    </ListItem>
+                                ))}
+                            </div>
+                        </div>
                     </NavigationMenuContent>
                 </NavigationMenuItem>
                   <NavigationMenuItem>
@@ -146,43 +167,22 @@ export function Header() {
                     </NavigationMenuContent>
                   </NavigationMenuItem>
                   <NavigationMenuItem>
-                      <NavigationMenuTrigger>Legal</NavigationMenuTrigger>
-                      <NavigationMenuContent>
-                          <div className="grid w-[550px] grid-cols-[2fr_1fr] gap-4 p-4">
-                              <div className="flex flex-col gap-2">
-                                  {companyLinks.map((item) => (
-                                      <ListItem
-                                          key={item.title}
-                                          title={item.title}
-                                          href={item.href}
-                                          icon={item.icon}
-                                          className="h-full"
-                                      >
-                                          {item.description}
-                                      </ListItem>
-                                  ))}
-                              </div>
-                              <div className="flex flex-col">
-                                  <p className="px-3 py-2 text-sm font-semibold">Legal</p>
-                                  <ul className="flex flex-col gap-1">
-                                      {legalLinks.map((item) => (
-                                          <li key={item.href}>
-                                              <NavigationMenuLink asChild>
-                                                  <Link
-                                                      href={item.href}
-                                                      className="flex items-center gap-3 select-none rounded-md p-3 text-sm font-medium leading-none no-underline outline-none transition-colors hover:bg-accent focus:bg-accent"
-                                                  >
-                                                      {item.icon}
-                                                      {item.title}
-                                                  </Link>
-                                              </NavigationMenuLink>
-                                          </li>
-                                      ))}
-                                  </ul>
-                              </div>
-                          </div>
-                      </NavigationMenuContent>
-                  </NavigationMenuItem>
+                    <NavigationMenuTrigger>Legal</NavigationMenuTrigger>
+                    <NavigationMenuContent>
+                        <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-1 lg:w-[350px]">
+                            {allLegalLinks.map((item) => (
+                                <ListItem
+                                    key={item.title}
+                                    title={item.title}
+                                    href={item.href}
+                                    icon={item.icon}
+                                >
+                                    {item.description}
+                                </ListItem>
+                            ))}
+                        </ul>
+                    </NavigationMenuContent>
+                </NavigationMenuItem>
               </NavigationMenuList>
             </NavigationMenu>
           </div>
@@ -262,20 +262,8 @@ export function Header() {
                     {link.title}
                 </Link>
               ))}
-              <p className="px-3 py-2 text-xs font-semibold text-muted-foreground uppercase mt-4">Company</p>
-              {companyLinks.map(link => (
-                <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setExpanded(false)}
-                    title={link.title}
-                    className="flex items-center p-3 text-base font-medium transition-all duration-200 rounded-md hover:bg-accent"
-                  >
-                    {link.title}
-                </Link>
-              ))}
               <p className="px-3 py-2 text-xs font-semibold text-muted-foreground uppercase mt-4">Legal</p>
-               {legalLinks.map(link => (
+              {allLegalLinks.map(link => (
                 <Link
                     key={link.href}
                     href={link.href}
@@ -334,30 +322,32 @@ const ListItem = React.forwardRef<
   React.ComponentPropsWithoutRef<"a"> & { icon?: React.ReactNode }
 >(({ className, title, children, icon, ...props }, ref) => {
   return (
-    <NavigationMenuLink asChild>
-      <a
-        ref={ref}
-        className={cn(
-          "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent focus:bg-accent",
-          className
-        )}
-        {...props}
-      >
-        <div className="flex items-center gap-3">
-          {icon && (
-              <div className="p-2 bg-accent/50 border rounded-md">
-                  {icon}
-              </div>
+    <li>
+      <NavigationMenuLink asChild>
+        <a
+          ref={ref}
+          className={cn(
+            "block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent focus:bg-accent",
+            className
           )}
-          <div className="flex flex-col">
-            <div className="text-sm font-medium leading-none">{title}</div>
-             <p className="line-clamp-2 text-sm leading-snug text-muted-foreground mt-1">
-              {children}
-            </p>
+          {...props}
+        >
+          <div className="flex items-center gap-3">
+            {icon && (
+                <div className="p-2 bg-accent/50 border rounded-md">
+                    {icon}
+                </div>
+            )}
+            <div className="flex flex-col">
+              <div className="text-sm font-medium leading-none">{title}</div>
+               <p className="line-clamp-2 text-sm leading-snug text-muted-foreground mt-1">
+                {children}
+              </p>
+            </div>
           </div>
-        </div>
-      </a>
-    </NavigationMenuLink>
+        </a>
+      </NavigationMenuLink>
+    </li>
   );
 });
 ListItem.displayName = "ListItem"
