@@ -271,13 +271,13 @@ export default function TermsOfService() {
 
                 <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
                   {/* Contact Methods */}
-                  <div className="space-y-4">
-                    <h3 className="text-lg sm:text-xl font-semibold text-black dark:text-white mb-4">
+                  <div className="flex flex-col space-y-4">
+                    <h3 className="text-lg sm:text-xl font-semibold text-black dark:text-white mb-0">
                       Contact Methods
                     </h3>
                     
                     {/* WhatsApp / Phone */}
-                    <div className="flex items-start space-x-3 p-3 bg-green-50 dark:bg-green-500/10 rounded-lg border border-green-200 dark:border-green-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                    <div className="flex h-full items-start space-x-3 p-3 bg-green-50 dark:bg-green-500/10 rounded-lg border border-green-200 dark:border-green-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                       <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
                       <div>
                         <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
@@ -290,7 +290,7 @@ export default function TermsOfService() {
                     </div>
 
                     {/* Emails */}
-                    <div className="flex items-start space-x-3 p-3 bg-primary/10 rounded-lg border border-primary/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                    <div className="flex h-full items-start space-x-3 p-3 bg-primary/10 rounded-lg border border-primary/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                       <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-primary mt-0.5 flex-shrink-0" />
                       <div>
                         <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
@@ -304,13 +304,13 @@ export default function TermsOfService() {
                   </div>
 
                   {/* Website Info */}
-                  <div className="space-y-4">
-                    <h3 className="text-lg sm:text-xl font-semibold text-black dark:text-white mb-4">
+                  <div className="flex flex-col space-y-4">
+                    <h3 className="text-lg sm:text-xl font-semibold text-black dark:text-white mb-0">
                       Website Information
                     </h3>
                     
                     {/* Website URL */}
-                    <div className="flex items-start space-x-3 p-3 bg-purple-50 dark:bg-purple-500/10 rounded-lg border border-purple-200 dark:border-purple-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                    <div className="flex h-full items-start space-x-3 p-3 bg-purple-50 dark:bg-purple-500/10 rounded-lg border border-purple-200 dark:border-purple-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                       <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600 dark:text-purple-400 mt-0.5 flex-shrink-0" />
                       <div>
                         <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
@@ -323,7 +323,7 @@ export default function TermsOfService() {
                     </div>
 
                     {/* Operator */}
-                    <div className="flex items-start space-x-3 p-3 bg-amber-50 dark:bg-amber-500/10 rounded-lg border border-amber-200 dark:border-amber-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                    <div className="flex h-full items-start space-x-3 p-3 bg-amber-50 dark:bg-amber-500/10 rounded-lg border border-amber-200 dark:border-amber-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                       <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
                       <div>
                         <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
