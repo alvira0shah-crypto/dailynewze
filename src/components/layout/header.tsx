@@ -147,19 +147,29 @@ export function Header() {
                     <NavigationMenuTrigger>Legal</NavigationMenuTrigger>
                     <NavigationMenuContent>
                       <div className="grid w-[400px] grid-cols-[_0.75fr_1fr] p-4 md:w-[500px] lg:w-[550px]">
-                        <div className="relative flex flex-col justify-end rounded-l-lg bg-blue-900 p-4 text-primary-foreground">
-                          <div>
-                            <p className="text-sm font-medium mb-1">Our Policies</p>
-                            <p className="text-xs text-white/80">
-                              Read about our terms, privacy, and user agreements.
-                            </p>
-                          </div>
-                          <div className="mt-6">
-                            <Button size="sm" className="bg-white/90 text-blue-900 hover:bg-white" asChild>
-                              <Link href="/privacy-policy">
-                                Privacy Hub
-                              </Link>
-                            </Button>
+                        <div className="relative flex h-full w-full select-none flex-col justify-end rounded-l-lg no-underline outline-none focus:shadow-md">
+                          <Image
+                              src="https://i.postimg.cc/pL1DP3b4/dall-e-2024-07-27-04-18-05-a-professional-and-abstract-background-image-for-a-legal-section-of.webp"
+                              alt="Legal section background"
+                              fill
+                              className="object-cover rounded-l-lg"
+                              data-ai-hint="legal abstract"
+                          />
+                          <div className="absolute inset-0 bg-black/60 rounded-l-lg" />
+                          <div className="relative p-4 text-primary-foreground">
+                            <div>
+                              <p className="text-sm font-medium mb-1">Our Policies</p>
+                              <p className="text-xs text-white/80">
+                                Read about our terms, privacy, and user agreements.
+                              </p>
+                            </div>
+                            <div className="mt-6">
+                              <Button size="sm" className="bg-white/90 text-blue-900 hover:bg-white" asChild>
+                                <Link href="/privacy-policy">
+                                  Privacy Hub
+                                </Link>
+                              </Button>
+                            </div>
                           </div>
                         </div>
                         <ul className="grid grid-cols-1 gap-2 p-2">
