@@ -9,25 +9,6 @@ import { Monitor, Smartphone, Bot, Menu, X, ShoppingCart, Users, Handshake, Shie
 import Image from "next/image";
 import { Skeleton } from "../ui/skeleton";
 import { useCart } from "@/hooks/use-cart";
-import { getCategories } from "@/lib/data";
-
-const allLegalLinks = [
-  {
-      title: 'About Us',
-      href: '/about',
-      description: 'Learn more about our story and team',
-      icon: <Users className="w-4 h-4" />,
-  },
-  {
-      title: 'Contact Us',
-      href: '/contact',
-      description: 'Get in touch with us for any questions',
-      icon: <Handshake className="w-4 h-4" />,
-  },
-  { title: 'Disclaimer', href: '/disclaimer', description: 'Read our disclaimer', icon: <AlertTriangle className="w-4 h-4" /> },
-  { title: 'Privacy Policy', href: '/privacy-policy', description: 'Our commitment to your privacy', icon: <Shield className="w-4 h-4" /> },
-  { title: 'Terms & Conditions', href: '/terms-of-service', description: 'The rules of using our site', icon: <FileText className="w-4 h-4" /> },
-]
 
 const productLinks = [
     {
@@ -55,6 +36,24 @@ const productLinks = [
         icon: <Bot />,
         disabled: true,
     }
+]
+
+const allLegalLinks = [
+  {
+      title: 'About Us',
+      href: '/about',
+      description: 'Learn more about our story and team',
+      icon: <Users className="w-4 h-4" />,
+  },
+  {
+      title: 'Contact Us',
+      href: '/contact',
+      description: 'Get in touch with us for any questions',
+      icon: <Handshake className="w-4 h-4" />,
+  },
+  { title: 'Disclaimer', href: '/disclaimer', description: 'Read our disclaimer', icon: <AlertTriangle className="w-4 h-4" /> },
+  { title: 'Privacy Policy', href: '/privacy-policy', description: 'Our commitment to your privacy', icon: <Shield className="w-4 h-4" /> },
+  { title: 'Terms & Conditions', href: '/terms-of-service', description: 'The rules of using our site', icon: <FileText className="w-4 h-4" /> },
 ]
 
 export function Header() {
@@ -148,9 +147,9 @@ export function Header() {
                     <NavigationMenuTrigger>Legal</NavigationMenuTrigger>
                     <NavigationMenuContent>
                       <div className="grid w-[400px] grid-cols-[_0.75fr_1fr] p-4 md:w-[500px] lg:w-[550px]">
-                        <div className="relative flex flex-col justify-center rounded-l-lg bg-accent/20 p-4">
-                          <p className="text-sm text-accent-foreground/80 mb-1 font-medium">Our Policies</p>
-                          <p className="text-xs text-accent-foreground/60">
+                        <div className="relative flex flex-col justify-center rounded-l-lg bg-muted/50 p-4">
+                          <p className="text-sm text-foreground/80 mb-1 font-medium">Our Policies</p>
+                          <p className="text-xs text-muted-foreground/80">
                             Read about our terms, privacy, and user agreements.
                           </p>
                           <div className="mt-6">
@@ -168,7 +167,7 @@ export function Header() {
                                 title={item.title}
                                 href={item.href}
                                 icon={item.icon}
-                                className="hover:bg-accent/50 focus:bg-accent/50"
+                                className="hover:bg-muted/50 focus:bg-muted/50 transform transition-transform duration-200 hover:-translate-y-0.5"
                               >
                                 {item.description}
                               </ListItem>
@@ -344,3 +343,9 @@ const ListItem = React.forwardRef<
   );
 });
 ListItem.displayName = "ListItem"
+
+const getCategories = () => [
+  { name: 'Technology', slug: 'technology' },
+  { name: 'Health', slug: 'health' },
+  { name: 'Apps', slug: 'apps' },
+];
