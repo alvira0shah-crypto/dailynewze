@@ -147,13 +147,13 @@ export function Header() {
                     <NavigationMenuTrigger>Legal</NavigationMenuTrigger>
                     <NavigationMenuContent>
                       <div className="grid w-[400px] grid-cols-[_0.75fr_1fr] p-4 md:w-[500px] lg:w-[550px]">
-                        <div className="relative flex flex-col justify-center rounded-l-lg bg-primary/10 p-4">
-                          <p className="text-sm text-foreground/80 mb-1 font-medium">Our Policies</p>
-                          <p className="text-xs text-muted-foreground/80">
+                        <div className="relative flex flex-col justify-center rounded-l-lg bg-blue-900 p-4 text-primary-foreground">
+                          <p className="text-sm font-medium mb-1">Our Policies</p>
+                          <p className="text-xs text-white/80">
                             Read about our terms, privacy, and user agreements.
                           </p>
                           <div className="mt-6">
-                            <Button size="sm" variant="secondary" className="bg-background/80" asChild>
+                            <Button size="sm" className="bg-white/90 text-blue-900 hover:bg-white" asChild>
                               <Link href="/privacy-policy">
                                 Privacy Hub
                               </Link>
@@ -167,7 +167,7 @@ export function Header() {
                                 title={item.title}
                                 href={item.href}
                                 icon={item.icon}
-                                className="hover:bg-primary/5 focus:bg-primary/5 transform transition-transform duration-200 hover:-translate-y-0.5"
+                                className="hover:bg-accent/10 focus:bg-accent/10"
                               >
                                 {item.description}
                               </ListItem>
@@ -349,3 +349,5 @@ const getCategories = () => [
   { name: 'Health', slug: 'health' },
   { name: 'Apps', slug: 'apps' },
 ];
+
+    
