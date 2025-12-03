@@ -118,38 +118,6 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <div className="hidden md:flex items-center justify-end gap-2">
-                {loading ? (
-                <div className="flex items-center gap-2">
-                    <Skeleton className="h-8 w-20" />
-                    <Skeleton className="h-8 w-20" />
-                </div>
-                ) : user ? (
-                <>
-                    <Link href="/cart">
-                    <Button variant="ghost" size="icon" className="relative">
-                        <ShoppingCart className="h-5 w-5" />
-                         {cartItems.length > 0 && (
-                            <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-                                {cartItems.length}
-                            </span>
-                        )}
-                        <span className="sr-only">Cart</span>
-                    </Button>
-                    </Link>
-                    <Button asChild>
-                    <Link href="/my-account">My Account</Link>
-                    </Button>
-                </>
-                ) : (
-                <>
-                    <Button asChild variant="ghost">
-                    <Link href="/login">Log In</Link>
-                    </Button>
-                    <Button asChild>
-                    <Link href="/signup">Sign Up</Link>
-                    </Button>
-                </>
-                )}
             </div>
 
             <div className="flex md:hidden">
@@ -217,12 +185,6 @@ export function Header() {
                  </div>
               ) : (
                 <div className="flex items-center gap-2">
-                    <Button asChild variant="ghost" className="w-full">
-                    <Link href="/login">Log In</Link>
-                    </Button>
-                    <Button asChild className="w-full">
-                    <Link href="/signup">Sign Up</Link>
-                    </Button>
                 </div>
               )}
             </div>
