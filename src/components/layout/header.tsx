@@ -86,7 +86,7 @@ export function Header() {
               <NavigationMenuList>
                 {mainNavLinks.map((item) => (
                     <NavigationMenuItem key={item.title}>
-                        <Link href={item.href} passHref legacyBehavior>
+                        <Link href={item.href} legacyBehavior passHref>
                             <NavigationMenuLink className={navigationMenuTriggerStyle()}>
                                 {item.title}
                             </NavigationMenuLink>
@@ -353,6 +353,3 @@ const getCategories = () => [
   { name: 'Health', slug: 'health' },
   { name: 'Apps', slug: 'apps' },
 ];
-
-    
-    
