@@ -6,7 +6,7 @@ import { DribbbleIcon, PinterestIcon } from "../icons";
 import { NewsletterSection } from "./newsletter-section";
 
 const ComingSoonBadge = () => (
-    <span className="ml-2 text-xs bg-muted text-muted-foreground font-semibold px-2 py-0.5 rounded-full">
+    <span className="ml-2 text-xs bg-destructive text-destructive-foreground font-semibold px-2 py-0.5 rounded-full">
       Soon
     </span>
   );
