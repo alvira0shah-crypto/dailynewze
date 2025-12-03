@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ThumbsUp, ThumbsDown, Frown, Meh, Smile, Laugh } from 'lucide-react';
-import { Separator } from './ui/separator';
 
 export function ArticleFeedback() {
   const [likes, setLikes] = useState(0);
@@ -29,43 +28,47 @@ export function ArticleFeedback() {
 
   return (
     <div className="my-10">
-        <div className="bg-card border rounded-xl p-6 shadow-md">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-                <div className="flex-1 text-center md:text-left">
+        <div className="bg-card border rounded-xl p-6 shadow-md overflow-hidden">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+                
+                <div className="flex-1">
                     <h3 className="text-xl font-bold text-foreground mb-2">Was this article helpful?</h3>
                     <p className="text-muted-foreground text-sm">Let us know how we did. Your feedback helps us improve.</p>
                 </div>
-                <div className="flex items-center gap-3">
+
+                <div className="flex items-center gap-3 bg-muted/50 p-2 rounded-full">
                     {reactions.map((reaction) => (
                         <motion.button
                             key={reaction.name}
                             onClick={() => handleReaction(reaction.name)}
-                            className={`p-3 rounded-full transition-colors duration-200 ${
+                            className={`p-2.5 rounded-full transition-colors duration-200 ${
                             selectedReaction === reaction.name
                                 ? 'bg-primary/20 text-primary'
-                                : 'bg-muted/50 hover:bg-muted text-muted-foreground hover:text-foreground'
+                                : 'hover:bg-background/60 text-muted-foreground hover:text-foreground'
                             }`}
                             whileHover={{ scale: 1.1 }}
                             whileTap={{ scale: 0.9 }}
+                            aria-label={reaction.name}
                         >
                             {reaction.icon}
                         </motion.button>
                     ))}
                 </div>
             </div>
-            <Separator className="my-6" />
-            <div className="flex items-center justify-center gap-8">
+
+            <div className="mt-6 pt-6 border-t flex items-center justify-center gap-8 text-sm">
                 <div className="flex items-center gap-3 text-green-600">
-                    <ThumbsUp className="w-6 h-6" />
+                    <ThumbsUp className="w-5 h-5" />
                     <div className="text-left">
-                        <p className="font-bold text-lg">{likes.toLocaleString()}</p>
+                        <p className="font-bold text-base tabular-nums">{likes.toLocaleString()}</p>
                         <p className="text-xs text-muted-foreground">Happy Users</p>
                     </div>
                 </div>
+                <div className="w-px h-8 bg-border"></div>
                 <div className="flex items-center gap-3 text-red-600">
-                    <ThumbsDown className="w-6 h-6" />
+                    <ThumbsDown className="w-5 h-5" />
                     <div className="text-left">
-                        <p className="font-bold text-lg">{dislikes.toLocaleString()}</p>
+                        <p className="font-bold text-base tabular-nums">{dislikes.toLocaleString()}</p>
                         <p className="text-xs text-muted-foreground">Unhappy Users</p>
                     </div>
                 </div>
