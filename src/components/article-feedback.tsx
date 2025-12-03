@@ -20,10 +20,10 @@ export function ArticleFeedback() {
   };
 
   const reactions = [
-    { name: 'sad', icon: <Frown className="w-7 h-7" /> },
-    { name: 'neutral', icon: <Meh className="w-7 h-7" /> },
-    { name: 'happy', icon: <Smile className="w-7 h-7" /> },
-    { name: 'very-happy', icon: <Laugh className="w-7 h-7" /> },
+    { name: 'sad', icon: <Frown className="w-7 h-7" />, colorClass: 'hover:text-red-500' },
+    { name: 'neutral', icon: <Meh className="w-7 h-7" />, colorClass: 'hover:text-amber-500' },
+    { name: 'happy', icon: <Smile className="w-7 h-7" />, colorClass: 'hover:text-green-500' },
+    { name: 'very-happy', icon: <Laugh className="w-7 h-7" />, colorClass: 'hover:text-blue-500' },
   ];
 
   return (
@@ -44,7 +44,7 @@ export function ArticleFeedback() {
                             className={`p-2.5 rounded-full transition-colors duration-200 ${
                             selectedReaction === reaction.name
                                 ? 'bg-primary/20 text-primary'
-                                : 'hover:bg-background/60 text-muted-foreground hover:text-foreground'
+                                : `text-muted-foreground hover:bg-background/60 ${reaction.colorClass}`
                             }`}
                             whileHover={{ scale: 1.1 }}
                             whileTap={{ scale: 0.9 }}
