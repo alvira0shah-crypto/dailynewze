@@ -2,7 +2,7 @@ import { getArticleBySlug, getArticlesByCategory, getCategoryBySlug } from '@/li
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
-import { Calendar, User, Clock } from 'lucide-react';
+import { Calendar, User, Clock, Tag, Share2 } from 'lucide-react';
 import { SocialShare } from '@/components/social-share';
 import { ArticleCard } from '@/components/article-card';
 import type { Metadata, ResolvingMetadata } from 'next'
@@ -147,14 +147,27 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
         
         <ArticleFeedback />
 
-        <footer className="mt-8 pt-6 border-t flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-sm font-semibold self-center mr-2">Tags:</span>
-              <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs">Heart</Badge>
-              <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs">Health</Badge>
-              <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs">Anatomy</Badge>
+        <footer className="mt-12 pt-8 border-t bg-card p-6 rounded-xl shadow-sm">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
+                <Tag className="h-5 w-5 text-primary" />
+                <span>Tags:</span>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs">Heart</Badge>
+                <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs">Health</Badge>
+                <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs">Anatomy</Badge>
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
+                  <Share2 className="h-5 w-5 text-primary" />
+                  <span>Share:</span>
+              </div>
+              <SocialShare title={article.title} />
+            </div>
           </div>
-          <SocialShare title={article.title} />
         </footer>
       </article>
 

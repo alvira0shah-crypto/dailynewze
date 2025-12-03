@@ -25,7 +25,6 @@ export function SocialShare({ title }: { title: string }) {
 
   return (
     <div className="flex items-center gap-2">
-      <span className="text-sm font-semibold">Share:</span>
       <a href={shareLinks.twitter} target="_blank" rel="noopener noreferrer" aria-label="Share on Twitter" className="w-9 h-9 flex items-center justify-center rounded-full bg-[#1DA1F2] text-white transition-transform hover:scale-110">
         <Twitter className="h-4 w-4" />
       </a>
