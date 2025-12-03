@@ -21,14 +21,14 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
           {items.map((item, index) => {
             const isLast = index === items.length - 1;
             return (
-              <li key={item.href} className="flex items-center min-w-0">
+              <li key={item.href} className={cn("flex items-center", isLast ? "min-w-0 flex-shrink" : "flex-shrink-0")}>
                 <Link
                   href={item.href}
                   className={cn(
                     "text-sm font-medium transition-colors truncate",
                     isLast 
                       ? "text-foreground cursor-default" 
-                      : "text-muted-foreground hover:text-primary flex-shrink-0"
+                      : "text-muted-foreground hover:text-primary"
                   )}
                   aria-current={isLast ? 'page' : undefined}
                   onClick={(e) => {
