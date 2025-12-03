@@ -154,15 +154,15 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
         <footer className="mt-12">
             <Card>
                 <CardContent className="p-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                        <div className="space-y-4">
+                    <div className="flex flex-col md:flex-row gap-8 items-center">
+                        <div className="w-full md:w-1/2 space-y-4">
                             <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
                                 <Tag className="h-4 w-4" />
                                 Tags
                             </h4>
                             <TagsCarousel tags={tags} />
                         </div>
-                        <div className="space-y-4 flex flex-col items-center md:items-start">
+                        <div className="w-full md:w-1/2 space-y-4 flex flex-col items-center">
                             <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
                                 <Share2 className="h-4 w-4" />
                                 Share This Article
