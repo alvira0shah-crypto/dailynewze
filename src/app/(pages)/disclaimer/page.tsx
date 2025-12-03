@@ -59,7 +59,7 @@ export default function Disclaimer() {
                 <h2 className="text-2xl sm:text-3xl font-semibold text-black dark:text-white mb-6 border-b border-gray-200 dark:border-gray-700 pb-3">
                   General Information
                 </h2>
-                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg border dark:border-gray-700">
                     <p className="text-muted-foreground leading-relaxed">
                       The information provided on <strong>Daily Newze</strong> 
                       (https://dailynewze.com) is published in good faith and for 
@@ -76,7 +76,7 @@ export default function Disclaimer() {
                 <h2 className="text-2xl sm:text-3xl font-semibold text-black dark:text-white mb-6 border-b border-gray-200 dark:border-gray-700 pb-3">
                   No Guarantees or Promises
                 </h2>
-                 <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                 <div className="bg-amber-50 dark:bg-amber-500/10 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg border dark:border-amber-500/20">
                     <p className="text-muted-foreground leading-relaxed">
                       Daily Newze publishes daily trending articles, blogs, news-style 
                       content, and social media growing tips, including Instagram 
@@ -92,7 +92,7 @@ export default function Disclaimer() {
                 <h2 className="text-2xl sm:text-3xl font-semibold text-black dark:text-white mb-6 border-b border-gray-200 dark:border-gray-700 pb-3">
                   Social Media & Platform Disclaimer
                 </h2>
-                 <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                 <div className="bg-blue-50 dark:bg-blue-500/10 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg border dark:border-blue-500/20">
                     <p className="text-muted-foreground leading-relaxed">
                       Social media platforms frequently update their policies, 
                       algorithms, and terms of service. Any tips or strategies shared 
@@ -108,7 +108,7 @@ export default function Disclaimer() {
                 <h2 className="text-2xl sm:text-3xl font-semibold text-black dark:text-white mb-6 border-b border-gray-200 dark:border-gray-700 pb-3">
                   External Links Disclaimer
                 </h2>
-                 <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                 <div className="bg-purple-50 dark:bg-purple-500/10 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg border dark:border-purple-500/20">
                     <p className="text-muted-foreground leading-relaxed">
                       Daily Newze may contain links to third-party websites for 
                       reference or additional information. We do not control or take 
@@ -123,7 +123,7 @@ export default function Disclaimer() {
                 <h2 className="text-2xl sm:text-3xl font-semibold text-black dark:text-white mb-6 border-b border-gray-200 dark:border-gray-700 pb-3">
                   Advertising Disclaimer
                 </h2>
-                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                <div className="bg-green-50 dark:bg-green-500/10 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg border dark:border-green-500/20">
                     <p className="text-muted-foreground leading-relaxed">
                       Daily Newze displays advertisements through <strong>Google AdSense</strong>. 
                       Ads shown on this website are controlled and served by Google and 
@@ -138,7 +138,7 @@ export default function Disclaimer() {
                 <h2 className="text-2xl sm:text-3xl font-semibold text-black dark:text-white mb-6 border-b border-gray-200 dark:border-gray-700 pb-3">
                   Limitation of Liability
                 </h2>
-                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                <div className="bg-red-50 dark:bg-red-500/10 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg border dark:border-red-500/20">
                     <p className="text-muted-foreground leading-relaxed">
                       Any action you take based on the information found on Daily Newze 
                       is strictly at your own risk. Daily Newze and its owner (YT Teacher) 
@@ -155,7 +155,7 @@ export default function Disclaimer() {
                 </h2>
 
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg flex items-start gap-4">
+                  <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg flex items-start gap-4 border dark:border-gray-700">
                     <Mail className="w-6 h-6 text-primary mt-1 flex-shrink-0" />
                     <div>
                       <div className="font-semibold text-foreground">Email</div>
@@ -163,7 +163,7 @@ export default function Disclaimer() {
                     </div>
                   </div>
 
-                  <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg flex items-start gap-4">
+                  <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg flex items-start gap-4 border dark:border-gray-700">
                     <Phone className="w-6 h-6 text-primary mt-1 flex-shrink-0" />
                     <div>
                       <div className="font-semibold text-foreground">WhatsApp</div>
@@ -171,7 +171,7 @@ export default function Disclaimer() {
                     </div>
                   </div>
 
-                  <div className="md:col-span-2 bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg flex items-start gap-4">
+                  <div className="md:col-span-2 bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg flex items-start gap-4 border dark:border-gray-700">
                     <Globe className="w-6 h-6 text-primary mt-1 flex-shrink-0" />
                     <div>
                       <div className="font-semibold text-foreground">Website</div>
@@ -182,7 +182,7 @@ export default function Disclaimer() {
               </section>
 
               {/* Footer Note */}
-              <div className="mt-10 text-center text-sm text-muted-foreground bg-gray-50 dark:bg-white/5 rounded-xl p-4 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+              <div className="mt-10 text-center text-sm text-muted-foreground bg-gray-50 dark:bg-white/5 rounded-xl p-4 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg border dark:border-gray-700">
                 By using Daily Newze, you hereby consent to our disclaimer and 
                 agree to its terms.
               </div>
@@ -192,3 +192,5 @@ export default function Disclaimer() {
     </>
   )
 }
+
+    
