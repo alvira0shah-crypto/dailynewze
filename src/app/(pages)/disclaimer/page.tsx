@@ -1,13 +1,6 @@
 'use client'
 import { motion } from 'framer-motion'
 import { AlertTriangle, Mail, Phone, Globe } from 'lucide-react'
-import type { Metadata } from 'next';
-
-export const metadata: Metadata = {
-  title: 'Disclaimer | Daily Newze',
-  description: 'Disclaimer page of Daily Newze. Read important information about content accuracy, social media tips, external links, and use of information on our website.',
-  keywords: 'Daily Newze disclaimer, website disclaimer, social media tips disclaimer, blog disclaimer',
-};
 
 export default function Disclaimer() {
   const currentDate = 'Saturday, 18 October 2025'
