@@ -1,6 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
-import { Shield } from 'lucide-react';
+import { Shield, Mail, Phone, Globe, FileText } from 'lucide-react';
 import type { Metadata } from 'next';
 
 export default function PrivacyPolicyPage() {
@@ -51,7 +51,7 @@ export default function PrivacyPolicyPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="bg-primary/10 rounded-2xl p-4 sm:p-6 max-w-4xl mx-auto border border-primary/20"
+              className="bg-primary/10 rounded-2xl p-4 sm:p-6 max-w-4xl mx-auto border border-primary/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg"
             >
               <p className="text-muted-foreground text-sm sm:text-base mb-3">
                 <strong>Last updated:</strong> {currentDate}
@@ -76,7 +76,7 @@ export default function PrivacyPolicyPage() {
                   Introduction
                 </h2>
 
-                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6">
+                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-3">
                     Welcome to <strong className="text-primary">Daily Newze</strong>{' '}
                     (<a href="https://dailynewze.com" className="underline">
@@ -101,7 +101,7 @@ export default function PrivacyPolicyPage() {
                   What Information We Collect Directly
                 </h2>
 
-                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700">
+                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-3">
                     Daily Newze is designed as a simple content website. From our
                     side:
@@ -147,7 +147,7 @@ export default function PrivacyPolicyPage() {
                   Cookies and Tracking by Google Services
                 </h2>
 
-                <div className="bg-amber-50 dark:bg-amber-500/10 rounded-xl p-4 sm:p-6 border border-amber-200 dark:border-amber-500/20">
+                <div className="bg-amber-50 dark:bg-amber-500/10 rounded-xl p-4 sm:p-6 border border-amber-200 dark:border-amber-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-3">
                     Daily Newze itself does <strong>not</strong> set any extra tracking
                     cookies for our own custom analytics or advertising. However, we
@@ -221,7 +221,7 @@ export default function PrivacyPolicyPage() {
                   How Information Is Used
                 </h2>
 
-                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700">
+                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-3">
                     The limited information that may be processed through Google
                     services and your direct messages is used for the following
@@ -279,7 +279,7 @@ export default function PrivacyPolicyPage() {
                   No Extra Tracking by Daily Newze
                 </h2>
 
-                <div className="bg-green-50 dark:bg-green-500/10 rounded-xl p-4 sm:p-6 border border-green-200 dark:border-green-500/20">
+                <div className="bg-green-50 dark:bg-green-500/10 rounded-xl p-4 sm:p-6 border border-green-200 dark:border-green-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
                     Apart from the Google services mentioned above, Daily Newze
                     does <strong>not</strong> run additional tracking pixels, ad
@@ -309,7 +309,7 @@ export default function PrivacyPolicyPage() {
                   Children&apos;s Privacy
                 </h2>
 
-                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700">
+                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
                     Daily Newze is mainly aimed at a general audience interested
                     in online articles and social media growth. We do not knowingly
@@ -328,7 +328,7 @@ export default function PrivacyPolicyPage() {
                   Your Choices and Controls
                 </h2>
 
-                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700">
+                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-3">
                     Because tracking on Daily Newze is handled mainly by Google
                     services, many of your privacy options are controlled from
@@ -368,13 +368,106 @@ export default function PrivacyPolicyPage() {
                   Changes to This Privacy Policy
                 </h2>
 
-                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700">
+                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
                     If we change the tools we use, the way we show ads, or if laws
                     and platform policies are updated, we may revise this Privacy
                     Policy. When that happens, we will update the &quot;Last
                     updated&quot; date at the top. By continuing to use Daily Newze
                     after changes are posted, you agree to the updated version.
+                  </p>
+                </div>
+              </section>
+                
+              {/* Contact Information */}
+              <section>
+                <h2 className="text-2xl sm:text-3xl font-semibold text-black dark:text-white mb-6 border-b border-gray-200 dark:border-gray-700 pb-3">
+                  Contact Daily Newze About Privacy
+                </h2>
+                
+                <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-6">
+                  For any questions or requests related to this Privacy Policy,
+                  data handling, or Google services on Daily Newze, you can
+                  contact the website owner:
+                </p>
+
+                <div className="grid md:grid-cols-2 gap-6 sm:gap-8">
+                  {/* Contact Methods */}
+                  <div className="flex flex-col space-y-4">
+                    <h3 className="text-lg sm:text-xl font-semibold text-black dark:text-white mb-0">
+                      Contact Methods
+                    </h3>
+                    <div className="flex flex-col space-y-4 h-full">
+                        {/* WhatsApp / Phone */}
+                        <div className="flex h-full items-start space-x-3 p-3 bg-green-50 dark:bg-green-500/10 rounded-lg border border-green-200 dark:border-green-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                        <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
+                        <div>
+                            <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
+                            Phone / WhatsApp
+                            </div>
+                            <div className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm space-y-1">
+                            <div>+92 300 6708486</div>
+                            </div>
+                        </div>
+                        </div>
+
+                        {/* Emails */}
+                        <div className="flex h-full items-start space-x-3 p-3 bg-primary/10 rounded-lg border border-primary/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                        <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-primary mt-0.5 flex-shrink-0" />
+                        <div>
+                            <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
+                            Email Address
+                            </div>
+                            <div className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm space-y-1">
+                            <div><strong>General / Privacy:</strong> info@dailynewze.com</div>
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                  </div>
+
+                  {/* Website Info */}
+                  <div className="flex flex-col space-y-4">
+                    <h3 className="text-lg sm:text-xl font-semibold text-black dark:text-white mb-0">
+                      Website Information
+                    </h3>
+                    <div className="flex flex-col space-y-4 h-full">
+                        {/* Website URL */}
+                        <div className="flex h-full items-start space-x-3 p-3 bg-purple-50 dark:bg-purple-500/10 rounded-lg border border-purple-200 dark:border-purple-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                        <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600 dark:text-purple-400 mt-0.5 flex-shrink-0" />
+                        <div>
+                            <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
+                            Official Website
+                            </div>
+                            <div className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm">
+                            <a href="https://dailynewze.com" className="underline">https://dailynewze.com</a>
+                            </div>
+                        </div>
+                        </div>
+
+                        {/* Operator */}
+                        <div className="flex h-full items-start space-x-3 p-3 bg-amber-50 dark:bg-amber-500/10 rounded-lg border border-amber-200 dark:border-amber-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                        <FileText className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
+                        <div>
+                            <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
+                            Website Owner
+                            </div>
+                            <div className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm">
+                            Daily Newze is owned and operated by <strong>YT Teacher</strong> as a worldwide online blog
+                            for trending articles, blog posts, and social media
+                            growth tips.
+                            </div>
+                        </div>
+                        </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Last Updated Note */}
+                <div className="mt-8 p-4 bg-gray-50 dark:bg-white/5 rounded-xl border border-gray-200 dark:border-gray-700 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                  <p className="text-center text-gray-500 dark:text-gray-400 text-xs sm:text-sm">
+                    This Privacy Policy was last updated on {currentDate} and
+                    applies to all visitors of Daily Newze worldwide.
                   </p>
                 </div>
               </section>
