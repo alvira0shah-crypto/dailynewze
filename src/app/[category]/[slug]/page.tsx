@@ -12,6 +12,7 @@ import { DownloadButton } from '@/components/download-button';
 import { Breadcrumb } from '@/components/layout/breadcrumb';
 import { ArticleFeedback } from '@/components/article-feedback';
 import { TagsCarousel } from '@/components/ui/tags-carousel';
+import { Card, CardContent } from '@/components/ui/card';
 
 type Props = {
   params: { slug: string, category: string }
@@ -150,23 +151,27 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
         
         <ArticleFeedback />
 
-        <footer className="mt-12 pt-8 border-t">
-          <div className="space-y-8">
-              <div>
-                  <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4 flex items-center gap-2">
-                      <Tag className="h-4 w-4" />
-                      Tags
-                  </h4>
-                  <TagsCarousel tags={tags} />
-              </div>
-              <div>
-                  <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4 flex items-center gap-2">
-                      <Share2 className="h-4 w-4" />
-                      Share This Article
-                  </h4>
-                  <SocialShare title={article.title} />
-              </div>
-          </div>
+        <footer className="mt-12">
+            <Card>
+                <CardContent className="p-6">
+                    <div className="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4 flex items-center gap-2">
+                                <Tag className="h-4 w-4" />
+                                Tags
+                            </h4>
+                            <TagsCarousel tags={tags} />
+                        </div>
+                        <div>
+                            <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4 flex items-center gap-2">
+                                <Share2 className="h-4 w-4" />
+                                Share This Article
+                            </h4>
+                            <SocialShare title={article.title} />
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
         </footer>
       </article>
 
