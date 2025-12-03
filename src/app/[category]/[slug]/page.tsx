@@ -1,3 +1,4 @@
+
 import { getArticleBySlug, getArticlesByCategory, getCategoryBySlug } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { notFound } from 'next/navigation';
@@ -147,27 +148,23 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
         
         <ArticleFeedback />
 
-        <footer className="mt-12 pt-8 border-t bg-card p-6 rounded-xl shadow-sm">
-          <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-                <Tag className="h-5 w-5 text-primary" />
-                <span>Tags:</span>
-              </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs">Heart</Badge>
-                <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs">Health</Badge>
-                <Badge variant="secondary" className="rounded-full px-3 py-1 text-xs">Anatomy</Badge>
-              </div>
+        <footer className="mt-12">
+            <div className="bg-card border rounded-xl shadow-sm p-6">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
+                    <div className="flex-1 w-full">
+                        <h4 className="text-sm font-semibold text-muted-foreground mb-3">TAGS</h4>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <Badge variant="secondary" className="px-3 py-1 text-xs">Heart</Badge>
+                            <Badge variant="secondary" className="px-3 py-1 text-xs">Health</Badge>
+                            <Badge variant="secondary" className="px-3 py-1 text-xs">Anatomy</Badge>
+                        </div>
+                    </div>
+                    <div className="w-full sm:w-auto">
+                         <h4 className="text-sm font-semibold text-muted-foreground mb-3">SHARE THIS ARTICLE</h4>
+                        <SocialShare title={article.title} />
+                    </div>
+                </div>
             </div>
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-                  <Share2 className="h-5 w-5 text-primary" />
-                  <span>Share:</span>
-              </div>
-              <SocialShare title={article.title} />
-            </div>
-          </div>
         </footer>
       </article>
 
