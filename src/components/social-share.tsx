@@ -4,19 +4,42 @@ import {
   Facebook,
   Instagram,
   Linkedin,
-  Share,
-  Share2,
   Twitter,
+  Copy,
+  Check,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { DribbbleIcon, PinterestIcon } from './icons';
+import { useToast } from '@/hooks/use-toast';
 
 export function SocialShare({ title }: { title: string }) {
   const [currentUrl, setCurrentUrl] = useState('');
+  const [isCopied, setIsCopied] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     setCurrentUrl(window.location.href);
   }, []);
+
+  const handleCopy = async () => {
+    if (isCopied) return;
+    try {
+      await navigator.clipboard.writeText(currentUrl);
+      setIsCopied(true);
+      toast({
+        title: "Link Copied!",
+        description: "The article link has been copied to your clipboard.",
+      });
+      setTimeout(() => setIsCopied(false), 2000);
+    } catch (err) {
+      console.error('Failed to copy text: ', err);
+      toast({
+        variant: "destructive",
+        title: "Copy Failed",
+        description: "Could not copy the link. Please try again.",
+      });
+    }
+  };
 
   const encodedUrl = encodeURIComponent(currentUrl);
   const encodedTitle = encodeURIComponent(title);
@@ -56,10 +79,11 @@ export function SocialShare({ title }: { title: string }) {
   return (
     <div className="inline-flex items-center gap-2 rounded-full bg-[#20204a] p-2">
       <button
-        aria-label="Share"
-        className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#20204a] transition-transform hover:scale-110"
+        onClick={handleCopy}
+        aria-label="Copy link"
+        className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#20204a] transition-all duration-200 hover:scale-110"
       >
-        <Share2 className="h-5 w-5" />
+        {isCopied ? <Check className="h-5 w-5 text-green-500" /> : <Copy className="h-5 w-5" />}
       </button>
       {socialLinks.map((social) => (
         <a
