@@ -6,7 +6,7 @@ import {
   Copy,
   Check,
   Instagram,
-  MessageCircle as WhatsApp,
+  Linkedin,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
@@ -60,9 +60,9 @@ export function SocialShare({ title }: { title: string }) {
       url: `https://www.instagram.com/`, // Instagram does not have a direct share URL
     },
     {
-      name: 'WhatsApp',
-      icon: <WhatsApp className="w-5 h-5" />,
-      url: `https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`,
+      name: 'LinkedIn',
+      icon: <Linkedin className="w-5 h-5" />,
+      url: `https://www.linkedin.com/shareArticle?mini=true&url=${encodedUrl}&title=${encodedTitle}`,
     },
   ];
 
