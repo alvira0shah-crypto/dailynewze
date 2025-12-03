@@ -1,6 +1,6 @@
 'use client'
 import { motion } from 'framer-motion'
-import { FileText, Mail, Phone, MapPin, Globe, Shield, AlertTriangle, BadgeCheck, Gavel } from 'lucide-react'
+import { FileText, Mail, Phone, MapPin, Globe, Shield, AlertTriangle, BadgeCheck, Gavel, ShieldCheck } from 'lucide-react'
 
 export default function TermsOfService() {
   const currentDate = "Saturday, 18 October 2025"
@@ -60,7 +60,7 @@ export default function TermsOfService() {
                   Introduction
                 </h2>
                 
-                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
                     Welcome to <strong className="text-primary">Daily Newze</strong> (<a href="https://dailynewze.com" className="underline">https://dailynewze.com</a>). 
                     These Terms of Service (&quot;Terms&quot;) govern your access to and use of our website, content, articles, news updates, and social media growth tips and tricks 
@@ -76,7 +76,7 @@ export default function TermsOfService() {
                 </h2>
                 
                 <div className="space-y-4">
-                  <div className="flex items-start space-x-3 p-4 bg-green-50 dark:bg-green-500/10 rounded-lg border border-green-200 dark:border-green-500/20 transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                  <div className="flex items-start space-x-3 p-4 bg-green-50 dark:bg-green-500/10 rounded-lg border border-green-200 dark:border-green-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                     <Shield className="w-4 h-4 sm:w-5 sm:h-5 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
                     <div>
                       <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
@@ -87,7 +87,7 @@ export default function TermsOfService() {
                   </div>
 
                   <div className="grid md:grid-cols-2 gap-4">
-                    <div className="flex items-start space-x-3 p-4 bg-primary/10 rounded-lg border border-primary/20 transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                    <div className="flex items-start space-x-3 p-4 bg-primary/10 rounded-lg border border-primary/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                       <BadgeCheck className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
                       <div>
                          <h4 className="font-semibold text-foreground mb-1">Age Requirement</h4>
@@ -97,7 +97,7 @@ export default function TermsOfService() {
                       </div>
                     </div>
 
-                    <div className="flex items-start space-x-3 p-4 bg-purple-50 dark:bg-purple-500/10 rounded-lg border border-purple-200 dark:border-purple-500/20 transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                    <div className="flex items-start space-x-3 p-4 bg-purple-50 dark:bg-purple-500/10 rounded-lg border border-purple-200 dark:border-purple-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                       <Gavel className="w-6 h-6 text-purple-500 flex-shrink-0 mt-0.5" />
                       <div>
                         <h4 className="font-semibold text-foreground mb-1">Lawful Use</h4>
@@ -116,7 +116,7 @@ export default function TermsOfService() {
                   User Responsibilities
                 </h2>
                 
-                <div className="bg-amber-50 dark:bg-amber-500/10 rounded-xl p-4 sm:p-6 border border-amber-200 dark:border-amber-500/20 transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                <div className="bg-amber-50 dark:bg-amber-500/10 rounded-xl p-4 sm:p-6 border border-amber-200 dark:border-amber-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
                     While Daily Newze does not currently require users to create accounts to read content, you are still responsible for how you use the information and features on the website. 
                     By using the Service, you agree that you will:
@@ -151,7 +151,7 @@ export default function TermsOfService() {
                   Prohibited Activities
                 </h2>
                 
-                <div className="bg-red-50 dark:bg-red-500/10 rounded-xl p-4 sm:p-6 border border-red-200 dark:border-red-500/20 transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                <div className="bg-red-50 dark:bg-red-500/10 rounded-xl p-4 sm:p-6 border border-red-200 dark:border-red-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-4">
                     When using Daily Newze, you agree that you will not:
                   </p>
@@ -165,7 +165,7 @@ export default function TermsOfService() {
                       "Use automated tools (such as bots or scrapers) to copy or collect content, data, or information from the website without our prior written consent.",
                       "Engage in any activity that may violate Google AdSense policies or interfere with the serving of ads on Daily Newze, including clicking your own ads or encouraging others to do so."
                     ].map((activity, index) => (
-                      <div key={index} className="flex items-start space-x-3 p-3 bg-white dark:bg-black/20 rounded-lg transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                      <div key={index} className="flex items-start space-x-3 p-3 bg-white dark:bg-black/20 rounded-lg transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                         <AlertTriangle className="w-4 h-4 sm:w-5 sm:h-5 text-red-500 mt-0.5 flex-shrink-0" />
                         <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
                           {activity}
@@ -182,7 +182,7 @@ export default function TermsOfService() {
                   Content and Information Disclaimer
                 </h2>
                 
-                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700 transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-3">
                     Daily Newze publishes daily trending articles, general news-style content, and social media growth tips and tricks, 
                     including Instagram followers tips and other educational guidance. All content is provided for general informational and educational purposes only.
@@ -204,7 +204,7 @@ export default function TermsOfService() {
                   Advertising and Third-Party Services
                 </h2>
 
-                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700 transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed mb-3">
                     Daily Newze displays advertisements through <strong>Google AdSense</strong> only. We do not currently use any other ad networks. 
                     Ads shown on the website are provided by Google and its partners, and may be tailored based on users&apos; interests, browsing behavior, or other factors, 
@@ -228,7 +228,7 @@ export default function TermsOfService() {
                   Limitations of Liability
                 </h2>
                 
-                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700 transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed text-center mb-3">
                     To the fullest extent permitted by applicable law, <strong className="text-primary">Daily Newze</strong>, 
                     YT Teacher, and any associated team members will not be liable for any indirect, incidental, special, 
@@ -247,7 +247,7 @@ export default function TermsOfService() {
                   Changes to These Terms
                 </h2>
                 
-                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700 transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                <div className="bg-gray-50 dark:bg-white/5 rounded-xl p-4 sm:p-6 border border-gray-200 dark:border-gray-700 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-gray-600 dark:text-gray-300 text-sm sm:text-base leading-relaxed">
                     We may update or modify these Terms of Service from time to time, for example to reflect changes in our practices, 
                     in the law, or in the features of the website. Whenever we make significant changes, we will update the &quot;Last updated&quot; 
@@ -274,7 +274,7 @@ export default function TermsOfService() {
                     </h3>
                     
                     {/* WhatsApp / Phone */}
-                    <div className="flex h-full items-start space-x-3 p-3 bg-green-50 dark:bg-green-500/10 rounded-lg border border-green-200 dark:border-green-500/20 transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                    <div className="flex h-full items-start space-x-3 p-3 bg-green-50 dark:bg-green-500/10 rounded-lg border border-green-200 dark:border-green-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                       <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
                       <div>
                         <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
@@ -287,7 +287,7 @@ export default function TermsOfService() {
                     </div>
 
                     {/* Emails */}
-                    <div className="flex h-full items-start space-x-3 p-3 bg-primary/10 rounded-lg border border-primary/20 transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                    <div className="flex h-full items-start space-x-3 p-3 bg-primary/10 rounded-lg border border-primary/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                       <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-primary mt-0.5 flex-shrink-0" />
                       <div>
                         <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
@@ -307,7 +307,7 @@ export default function TermsOfService() {
                     </h3>
                     
                     {/* Website URL */}
-                    <div className="flex h-full items-start space-x-3 p-3 bg-purple-50 dark:bg-purple-500/10 rounded-lg border border-purple-200 dark:border-purple-500/20 transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                    <div className="flex h-full items-start space-x-3 p-3 bg-purple-50 dark:bg-purple-500/10 rounded-lg border border-purple-200 dark:border-purple-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                       <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600 dark:text-purple-400 mt-0.5 flex-shrink-0" />
                       <div>
                         <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
@@ -320,7 +320,7 @@ export default function TermsOfService() {
                     </div>
 
                     {/* Operator */}
-                    <div className="flex h-full items-start space-x-3 p-3 bg-amber-50 dark:bg-amber-500/10 rounded-lg border border-amber-200 dark:border-amber-500/20 transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                    <div className="flex h-full items-start space-x-3 p-3 bg-amber-50 dark:bg-amber-500/10 rounded-lg border border-amber-200 dark:border-amber-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                       <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
                       <div>
                         <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
@@ -335,10 +335,10 @@ export default function TermsOfService() {
                 </div>
 
                 {/* Agreement Acceptance */}
-                <div className="mt-8 p-4 bg-primary/10 rounded-xl border border-primary/20 transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                <div className="mt-8 p-4 bg-primary/10 rounded-xl border border-primary/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                   <div className="flex items-center justify-center space-x-3">
                     <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center">
-                      <FileText className="w-4 h-4 text-white" />
+                      <ShieldCheck className="w-5 h-5 text-white" />
                     </div>
                     <div>
                       <p className="text-center text-muted-foreground text-sm sm:text-base">
@@ -349,7 +349,7 @@ export default function TermsOfService() {
                 </div>
 
                 {/* Last Updated Note */}
-                <div className="mt-6 p-4 bg-gray-50 dark:bg-white/5 rounded-xl border border-gray-200 dark:border-gray-700 transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                <div className="mt-6 p-4 bg-gray-50 dark:bg-white/5 rounded-xl border border-gray-200 dark:border-gray-700 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
                   <p className="text-center text-gray-500 dark:text-gray-400 text-xs sm:text-sm">
                     These Terms of Service were last updated on {currentDate} and take effect immediately for all users of Daily Newze.
                   </p>
@@ -361,5 +361,3 @@ export default function TermsOfService() {
     </>
   )
 }
-
-    
