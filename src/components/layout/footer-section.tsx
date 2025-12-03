@@ -38,7 +38,7 @@ export function FooterSection() {
             <NewsletterSection />
         </div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
           
           <div className="lg:col-span-2">
             <Link href="/" className="inline-block mb-6">
