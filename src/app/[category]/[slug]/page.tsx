@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { AdSense } from '@/components/adsense';
 import { DownloadButton } from '@/components/download-button';
 import { Breadcrumb } from '@/components/layout/breadcrumb';
+import { ArticleFeedback } from '@/components/article-feedback';
 
 type Props = {
   params: { slug: string, category: string }
@@ -144,6 +145,8 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
         
         <AdSense adSlot="1234567890" />
         
+        <ArticleFeedback />
+
         <footer className="mt-8 pt-6 border-t flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-semibold self-center mr-2">Tags:</span>
