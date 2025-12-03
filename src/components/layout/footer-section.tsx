@@ -60,7 +60,7 @@ export function FooterSection() {
             <h3 className="font-bold text-md mb-4">Company</h3>
             <ul className="space-y-3">
               {companyLinks.map(link => (
-                <li key={link.href}>
+                <li key={link.label}>
                   <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
                     {link.label}
                   </Link>
@@ -73,7 +73,7 @@ export function FooterSection() {
             <h3 className="font-bold text-md mb-4">Services</h3>
             <ul className="space-y-3">
               {serviceLinks.map(link => (
-                <li key={link.href}>
+                <li key={link.label}>
                   <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
                     {link.label}
                   </Link>
@@ -86,7 +86,7 @@ export function FooterSection() {
              <h3 className="font-bold text-md mb-4">Help</h3>
             <ul className="space-y-3">
               {helpLinks.map(link => (
-                <li key={link.href}>
+                <li key={link.label}>
                   <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
                     {link.label}
                   </Link>
