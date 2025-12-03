@@ -150,8 +150,8 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
         <ArticleFeedback />
 
         <footer className="mt-12 pt-8 border-t">
-            <div className="flex flex-col md:flex-row gap-8">
-                <div className="flex-1">
+            <div className="space-y-8">
+                <div>
                     <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4 flex items-center gap-2">
                         <Tag className="h-4 w-4" />
                         Tags
@@ -162,10 +162,10 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
                         <Badge variant="secondary" className="px-4 py-1.5 text-sm rounded-lg hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer">Anatomy</Badge>
                     </div>
                 </div>
-                 <div className="w-full md:w-auto">
+                 <div>
                     <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4 flex items-center gap-2">
                         <Share2 className="h-4 w-4" />
-                        Share Article
+                        Share This Article
                     </h4>
                     <SocialShare title={article.title} />
                 </div>
