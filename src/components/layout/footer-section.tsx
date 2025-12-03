@@ -5,25 +5,30 @@ import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter, Youtube } 
 import { DribbbleIcon, PinterestIcon } from "../icons";
 import { NewsletterSection } from "./newsletter-section";
 
+const ComingSoonBadge = () => (
+    <span className="ml-2 text-xs bg-muted text-muted-foreground font-semibold px-2 py-0.5 rounded-full">
+      Soon
+    </span>
+  );
+
 export function FooterSection() {
   const companyLinks = [
     { href: '/about', label: 'About Us' },
-    { href: '#', label: 'Leadership Team' },
-    { href: '#', label: 'News & Media' },
-    { href: '/privacy-policy', label: 'Our Products' },
-    { href: '#', label: 'Reviews' },
+    { href: '#', label: 'Leadership Team', soon: true },
+    { href: '#', label: 'News & Media', soon: true },
+    { href: '#', label: 'Our Products', soon: true },
   ];
 
   const serviceLinks = [
-    { href: '#', label: 'Payment' },
-    { href: '#', label: 'Billing' },
-    { href: '#', label: 'Invoice' },
-    { href: '#', label: 'Money Transfer' },
+    { href: '#', label: 'Payment', soon: true },
+    { href: '#', label: 'Billing', soon: true },
+    { href: '#', label: 'Invoice', soon: true },
+    { href: '#', label: 'Money Transfer', soon: true },
   ];
   
   const helpLinks = [
-      { href: '#', label: 'Knowledge base' },
-      { href: '#', label: 'Security resources' },
+      { href: '#', label: 'Knowledge base', soon: true },
+      { href: '#', label: 'Security resources', soon: true },
       { href: '/terms-of-service', label: 'Terms & Conditions' },
       { href: '/contact', label: 'Contact Us' },
   ];
@@ -61,9 +66,16 @@ export function FooterSection() {
             <ul className="space-y-3">
               {companyLinks.map(link => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
-                    {link.label}
-                  </Link>
+                    {link.soon ? (
+                        <span className="text-muted-foreground/60 cursor-not-allowed flex items-center">
+                            {link.label}
+                            <ComingSoonBadge />
+                        </span>
+                    ) : (
+                        <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
+                            {link.label}
+                        </Link>
+                    )}
                 </li>
               ))}
             </ul>
@@ -74,9 +86,16 @@ export function FooterSection() {
             <ul className="space-y-3">
               {serviceLinks.map(link => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
-                    {link.label}
-                  </Link>
+                    {link.soon ? (
+                        <span className="text-muted-foreground/60 cursor-not-allowed flex items-center">
+                            {link.label}
+                            <ComingSoonBadge />
+                        </span>
+                    ) : (
+                        <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
+                            {link.label}
+                        </Link>
+                    )}
                 </li>
               ))}
             </ul>
@@ -87,9 +106,16 @@ export function FooterSection() {
             <ul className="space-y-3">
               {helpLinks.map(link => (
                 <li key={link.label}>
-                  <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
-                    {link.label}
-                  </Link>
+                    {link.soon ? (
+                        <span className="text-muted-foreground/60 cursor-not-allowed flex items-center">
+                            {link.label}
+                            <ComingSoonBadge />
+                        </span>
+                    ) : (
+                        <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
+                            {link.label}
+                        </Link>
+                    )}
                 </li>
               ))}
             </ul>
