@@ -51,7 +51,9 @@ export function Header() {
         <div className="relative flex items-center justify-between h-16 bg-white/80 backdrop-blur-sm rounded-2xl px-4 sm:px-6 border">
           
           <div className="flex items-center">
+            <Link href="/">
               <Logo />
+            </Link>
           </div>
 
           <div className="hidden md:flex items-center justify-center">
