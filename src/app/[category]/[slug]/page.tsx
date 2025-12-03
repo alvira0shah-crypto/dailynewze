@@ -7,12 +7,11 @@ import { Calendar, User, Clock, Tag, Share2 } from 'lucide-react';
 import { SocialShare } from '@/components/social-share';
 import { ArticleCard } from '@/components/article-card';
 import type { Metadata, ResolvingMetadata } from 'next'
-import { Badge } from '@/components/ui/badge';
 import { AdSense } from '@/components/adsense';
 import { DownloadButton } from '@/components/download-button';
 import { Breadcrumb } from '@/components/layout/breadcrumb';
 import { ArticleFeedback } from '@/components/article-feedback';
-import { Separator } from '@/components/ui/separator';
+import { TagsCarousel } from '@/components/ui/tags-carousel';
 
 type Props = {
   params: { slug: string, category: string }
@@ -76,6 +75,8 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
     { label: category.name, href: `/${category.slug}` },
     { label: article.title, href: `/${category.slug}/${article.slug}` }
   ];
+
+  const tags = ["Heart", "Health", "Anatomy", "Medical", "Biology", "Science"];
 
   return (
     <>
@@ -150,26 +151,22 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
         <ArticleFeedback />
 
         <footer className="mt-12 pt-8 border-t">
-            <div className="space-y-8">
-                <div>
-                    <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4 flex items-center gap-2">
-                        <Tag className="h-4 w-4" />
-                        Tags
-                    </h4>
-                    <div className="flex flex-wrap items-center gap-3">
-                        <Badge variant="secondary" className="px-4 py-1.5 text-sm rounded-lg hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer">Heart</Badge>
-                        <Badge variant="secondary" className="px-4 py-1.5 text-sm rounded-lg hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer">Health</Badge>
-                        <Badge variant="secondary" className="px-4 py-1.5 text-sm rounded-lg hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer">Anatomy</Badge>
-                    </div>
-                </div>
-                 <div>
-                    <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4 flex items-center gap-2">
-                        <Share2 className="h-4 w-4" />
-                        Share This Article
-                    </h4>
-                    <SocialShare title={article.title} />
-                </div>
-            </div>
+          <div className="space-y-8">
+              <div>
+                  <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4 flex items-center gap-2">
+                      <Tag className="h-4 w-4" />
+                      Tags
+                  </h4>
+                  <TagsCarousel tags={tags} />
+              </div>
+              <div>
+                  <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4 flex items-center gap-2">
+                      <Share2 className="h-4 w-4" />
+                      Share This Article
+                  </h4>
+                  <SocialShare title={article.title} />
+              </div>
+          </div>
         </footer>
       </article>
 
