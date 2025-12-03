@@ -57,7 +57,7 @@ export function ArticleFeedback() {
                 </div>
             </div>
 
-            <div className="bg-muted/50 px-6 py-4 border-t flex flex-col sm:flex-row items-center justify-center gap-x-8 gap-y-4 text-sm">
+            <div className="bg-muted/50 px-6 py-4 border-t flex flex-row items-center justify-center gap-x-8 gap-y-4 text-sm">
                 <div className="flex items-center gap-3 text-green-600">
                     <ThumbsUp className="w-5 h-5" />
                     <div className="text-left">
