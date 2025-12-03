@@ -202,18 +202,14 @@ export default function ContactUs() {
                         />
                     </div>
 
-                    <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div className="flex">
                         <Button
                             type="submit"
                             size="lg"
                         >
                             <Send className="mr-2 h-4 w-4" />
-                            Send (UI Only)
+                            Send
                         </Button>
-
-                        <p className="text-xs text-muted-foreground text-center sm:text-right">
-                            Note: This button is for design purposes only.
-                        </p>
                     </div>
                     </form>
                 </div>
