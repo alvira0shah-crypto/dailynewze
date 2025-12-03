@@ -12,6 +12,7 @@ import { AdSense } from '@/components/adsense';
 import { DownloadButton } from '@/components/download-button';
 import { Breadcrumb } from '@/components/layout/breadcrumb';
 import { ArticleFeedback } from '@/components/article-feedback';
+import { Separator } from '@/components/ui/separator';
 
 type Props = {
   params: { slug: string, category: string }
@@ -148,21 +149,25 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
         
         <ArticleFeedback />
 
-        <footer className="mt-12">
-            <div className="bg-card border rounded-xl shadow-sm p-6">
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
-                    <div className="flex-1 w-full">
-                        <h4 className="text-sm font-semibold text-muted-foreground mb-3">TAGS</h4>
-                        <div className="flex flex-wrap items-center gap-2">
-                            <Badge variant="secondary" className="px-3 py-1 text-xs">Heart</Badge>
-                            <Badge variant="secondary" className="px-3 py-1 text-xs">Health</Badge>
-                            <Badge variant="secondary" className="px-3 py-1 text-xs">Anatomy</Badge>
-                        </div>
+        <footer className="mt-12 pt-8 border-t">
+            <div className="flex flex-col md:flex-row gap-8">
+                <div className="flex-1">
+                    <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4 flex items-center gap-2">
+                        <Tag className="h-4 w-4" />
+                        Tags
+                    </h4>
+                    <div className="flex flex-wrap items-center gap-3">
+                        <Badge variant="secondary" className="px-4 py-1.5 text-sm rounded-lg hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer">Heart</Badge>
+                        <Badge variant="secondary" className="px-4 py-1.5 text-sm rounded-lg hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer">Health</Badge>
+                        <Badge variant="secondary" className="px-4 py-1.5 text-sm rounded-lg hover:bg-primary/10 hover:text-primary transition-colors cursor-pointer">Anatomy</Badge>
                     </div>
-                    <div className="w-full sm:w-auto">
-                         <h4 className="text-sm font-semibold text-muted-foreground mb-3">SHARE THIS ARTICLE</h4>
-                        <SocialShare title={article.title} />
-                    </div>
+                </div>
+                 <div className="w-full md:w-auto">
+                    <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider mb-4 flex items-center gap-2">
+                        <Share2 className="h-4 w-4" />
+                        Share Article
+                    </h4>
+                    <SocialShare title={article.title} />
                 </div>
             </div>
         </footer>
