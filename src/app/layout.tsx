@@ -18,6 +18,7 @@ export default function RootLayout({
 
   const isHomePage = pathname === '/';
   const isTermsPage = pathname === '/terms-of-service';
+  const isPrivacyPage = pathname === '/privacy-policy';
 
 
   return (
@@ -32,7 +33,7 @@ export default function RootLayout({
           <Header />
           
           <div className="pt-24">
-            {isHomePage || isTermsPage ? (
+            {isHomePage || isTermsPage || isPrivacyPage ? (
               children
             ) : (
               <MainLayout>{children}</MainLayout>
