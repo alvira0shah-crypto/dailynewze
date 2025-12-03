@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
@@ -29,7 +31,11 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
                       : "text-muted-foreground hover:text-primary"
                   )}
                   aria-current={isLast ? 'page' : undefined}
-                  onClick={(e) => isLast && e.preventDefault()}
+                  onClick={(e) => {
+                    if (isLast) {
+                      e.preventDefault();
+                    }
+                  }}
                 >
                   {item.label}
                 </Link>
