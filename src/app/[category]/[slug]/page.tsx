@@ -162,7 +162,7 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
                             </h4>
                             <TagsCarousel tags={tags} />
                         </div>
-                        <div className="space-y-4">
+                        <div className="space-y-4 flex flex-col items-center md:items-start">
                             <h4 className="text-sm font-semibold text-muted-foreground uppercase tracking-wider flex items-center gap-2">
                                 <Share2 className="h-4 w-4" />
                                 Share This Article
