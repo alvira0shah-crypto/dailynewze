@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
+import { Button } from './ui/button';
 
 export function SocialShare({ title }: { title: string }) {
   const [currentUrl, setCurrentUrl] = useState('');
@@ -72,25 +73,29 @@ export function SocialShare({ title }: { title: string }) {
 
   return (
     <div className="inline-flex items-center gap-2 rounded-full bg-primary p-2">
-      <button
+      <Button
         onClick={handleCopy}
         aria-label="Copy link"
-        className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-foreground text-primary transition-all duration-200 hover:scale-110"
+        variant="ghost"
+        size="icon"
+        className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-foreground text-primary transition-all duration-200 hover:scale-110 hover:bg-primary-foreground"
       >
         {isCopied ? <Check className="h-5 w-5 text-green-500" /> : <Copy className="h-5 w-5" />}
-      </button>
-      {socialLinks.map((social) => (
-        <a
-          key={social.name}
-          href={social.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Share on ${social.name}`}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-foreground/10 text-primary-foreground transition-transform hover:scale-110 hover:bg-primary-foreground hover:text-primary"
-        >
-          {social.icon}
-        </a>
-      ))}
+      </Button>
+      <div className="flex items-center gap-x-2">
+        {socialLinks.map((social) => (
+          <a
+            key={social.name}
+            href={social.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Share on ${social.name}`}
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-foreground/10 text-primary-foreground transition-transform hover:scale-110 hover:bg-primary-foreground hover:text-primary"
+          >
+            {social.icon}
+          </a>
+        ))}
+      </div>
     </div>
   );
 }
