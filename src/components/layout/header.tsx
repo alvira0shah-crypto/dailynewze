@@ -10,33 +10,6 @@ import Image from "next/image";
 import { Skeleton } from "../ui/skeleton";
 import { useCart } from "@/hooks/use-cart";
 
-const productLinks = [
-    {
-        title: "PC Products",
-        href: "/products/pc",
-        description: "Unlock premium features for PC gaming.",
-        icon: <Monitor />,
-    },
-    {
-        title: "iOS Products",
-        href: "/products/ios",
-        description: "Enhance your gameplay on iOS devices.",
-        icon: <Smartphone />,
-    },
-    {
-        title: "Android Products",
-        href: "/products/android",
-        description: "Get the edge on Android with our tools.",
-        icon: <Smartphone />,
-    },
-    {
-        title: "More Coming Soon...",
-        href: "#",
-        description: "Exciting new products are on the way.",
-        icon: <Bot />,
-        disabled: true,
-    }
-]
 
 const allLegalLinks = [
   {
@@ -93,48 +66,6 @@ export function Header() {
                         </NavigationMenuLink>
                     </NavigationMenuItem>
                 ))}
-                  <NavigationMenuItem>
-                    <NavigationMenuTrigger>Products</NavigationMenuTrigger>
-                    <NavigationMenuContent>
-                      <div className="grid grid-cols-[1fr_2fr] w-[600px] lg:w-[700px] p-4">
-                          <div className="relative h-full">
-                              <NavigationMenuLink asChild>
-                                  <Link
-                                      href="/products"
-                                      className="flex h-full w-full select-none flex-col justify-end rounded-md bg-gradient-to-b from-muted/50 to-muted no-underline outline-none focus:shadow-md"
-                                  >
-                                      <Image
-                                          src="https://iili.io/K4TDWCX.webp"
-                                          alt="Products promotion"
-                                          fill
-                                          className="object-cover rounded-md"
-                                          data-ai-hint="gaming abstract"
-                                      />
-                                      <div className="absolute inset-0 bg-black/40 rounded-md" />
-                                      <div className="relative p-4 text-white">
-                                          <h3 className="text-lg font-bold font-headline">All Products</h3>
-                                          <p className="text-sm mt-1">Explore our full range of digital keys and services.</p>
-                                      </div>
-                                  </Link>
-                              </NavigationMenuLink>
-                          </div>
-                          <ul className="grid grid-cols-2 gap-3 p-2">
-                            {productLinks.map((product) => (
-                              <li key={product.title}>
-                                <ListItem
-                                  title={product.title}
-                                  href={product.href}
-                                  icon={product.icon}
-                                  className={cn(product.disabled && "opacity-50 cursor-not-allowed")}
-                                >
-                                  {product.description}
-                                </ListItem>
-                              </li>
-                            ))}
-                          </ul>
-                      </div>
-                    </NavigationMenuContent>
-                  </NavigationMenuItem>
                 <NavigationMenuItem>
                     <NavigationMenuTrigger>Legal</NavigationMenuTrigger>
                     <NavigationMenuContent>
@@ -244,18 +175,6 @@ export function Header() {
                     onClick={() => setExpanded(false)}
                     title={link.title}
                     className="flex items-center p-3 text-base font-medium transition-all duration-200 rounded-md hover:bg-accent"
-                  >
-                    {link.title}
-                </Link>
-              ))}
-              <p className="px-3 py-2 text-xs font-semibold text-muted-foreground uppercase mt-4">Products</p>
-               {productLinks.map(link => (
-                <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setExpanded(false)}
-                    title={link.title}
-                    className={cn("flex items-center p-3 text-base font-medium transition-all duration-200 rounded-md hover:bg-accent", link.disabled && "opacity-50 cursor-not-allowed")}
                   >
                     {link.title}
                 </Link>
