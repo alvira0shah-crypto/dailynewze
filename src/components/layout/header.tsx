@@ -9,7 +9,6 @@ import { Monitor, Smartphone, Bot, Menu, X, ShoppingCart, Users, Handshake, Shie
 import Image from "next/image";
 import { Skeleton } from "../ui/skeleton";
 import { useCart } from "@/hooks/use-cart";
-import { ThemeToggle } from "../theme-toggle";
 
 
 const allLegalLinks = [
@@ -119,14 +118,12 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <div className="hidden md:flex items-center justify-end gap-2">
-                <ThemeToggle />
                 <Button asChild>
                     <Link href="/contact">Contact Us</Link>
                 </Button>
             </div>
 
             <div className="flex md:hidden">
-                <ThemeToggle />
                 <button type="button" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
                 {!expanded ? (
                     <Menu className="w-7 h-7" />
