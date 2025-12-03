@@ -71,11 +71,11 @@ export function SocialShare({ title }: { title: string }) {
   }
 
   return (
-    <div className="inline-flex items-center gap-2 rounded-full bg-[#20204a] p-2">
+    <div className="inline-flex items-center gap-2 rounded-full bg-primary p-2">
       <button
         onClick={handleCopy}
         aria-label="Copy link"
-        className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#20204a] transition-all duration-200 hover:scale-110"
+        className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-foreground text-primary transition-all duration-200 hover:scale-110"
       >
         {isCopied ? <Check className="h-5 w-5 text-green-500" /> : <Copy className="h-5 w-5" />}
       </button>
@@ -86,7 +86,7 @@ export function SocialShare({ title }: { title: string }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Share on ${social.name}`}
-          className="flex h-10 w-10 items-center justify-center rounded-full bg-[#30305c] text-white transition-transform hover:scale-110 hover:bg-white hover:text-[#20204a]"
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-foreground/10 text-primary-foreground transition-transform hover:scale-110 hover:bg-primary-foreground hover:text-primary"
         >
           {social.icon}
         </a>
