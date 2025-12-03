@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { Logo } from "../icons";
 import { Button } from "../ui/button";
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter, Youtube } from "lucide-react";
-import { DribbbleIcon, PinterestIcon } from "../icons";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { NewsletterSection } from "./newsletter-section";
 
 const ComingSoonBadge = () => (
@@ -39,12 +38,15 @@ export function FooterSection() {
             <NewsletterSection />
         </div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           
           <div className="lg:col-span-2">
             <Link href="/" className="inline-block mb-6">
               <Logo />
             </Link>
+            <p className="text-muted-foreground max-w-md mb-6">
+                Your daily source for the latest insights on Technology, Health, Apps, and more.
+            </p>
             <ul className="space-y-4 text-muted-foreground">
                 <li className="flex items-center gap-3">
                     <Mail className="w-5 h-5 text-primary" />
@@ -126,20 +128,6 @@ export function FooterSection() {
       <div className="border-t">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Daily Newze. All rights reserved.</p>
-           <div className="flex items-center space-x-3 mt-4 md:mt-0">
-              <Button variant="ghost" size="icon" asChild className="text-muted-foreground hover:text-primary">
-                <a href="#" aria-label="Facebook"><Facebook className="w-5 h-5"/></a>
-              </Button>
-              <Button variant="ghost" size="icon" asChild className="text-muted-foreground hover:text-primary">
-                <a href="#" aria-label="Twitter"><Twitter className="w-5 h-5"/></a>
-              </Button>
-              <Button variant="ghost" size="icon" asChild className="text-muted-foreground hover:text-primary">
-                <a href="#" aria-label="Instagram"><Instagram className="w-5 h-5"/></a>
-              </Button>
-              <Button variant="ghost" size="icon" asChild className="text-muted-foreground hover:text-primary">
-                <a href="#" aria-label="LinkedIn"><Linkedin className="w-5 h-5"/></a>
-              </Button>
-            </div>
         </div>
       </div>
     </footer>
