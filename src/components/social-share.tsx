@@ -2,14 +2,13 @@
 
 import {
   Facebook,
-  Instagram,
-  Linkedin,
   Twitter,
   Copy,
   Check,
+  Instagram,
+  MessageCircle as WhatsApp,
 } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { DribbbleIcon, PinterestIcon } from './icons';
 import { useToast } from '@/hooks/use-toast';
 
 export function SocialShare({ title }: { title: string }) {
@@ -61,14 +60,9 @@ export function SocialShare({ title }: { title: string }) {
       url: `https://www.instagram.com/`, // Instagram does not have a direct share URL
     },
     {
-      name: 'Dribbble',
-      icon: <DribbbleIcon className="w-5 h-5" />,
-      url: `https://dribbble.com/`,
-    },
-    {
-      name: 'Pinterest',
-      icon: <PinterestIcon className="w-5 h-5" />,
-      url: `https://pinterest.com/pin/create/button/?url=${encodedUrl}&media=&description=${encodedTitle}`,
+      name: 'WhatsApp',
+      icon: <WhatsApp className="w-5 h-5" />,
+      url: `https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`,
     },
   ];
 
