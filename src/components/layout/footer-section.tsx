@@ -13,21 +13,21 @@ const ComingSoonBadge = () => (
 export function FooterSection() {
   const companyLinks = [
     { href: '/about', label: 'About Us' },
-    { href: '#', label: 'Leadership Team', soon: true },
-    { href: '#', label: 'News & Media', soon: true },
-    { href: '#', label: 'Our Products', soon: true },
+    { label: 'Leadership Team', soon: true },
+    { label: 'News & Media', soon: true },
+    { label: 'Our Products', soon: true },
   ];
 
   const serviceLinks = [
-    { href: '#', label: 'Payment', soon: true },
-    { href: '#', label: 'Billing', soon: true },
-    { href: '#', label: 'Invoice', soon: true },
-    { href: '#', label: 'Money Transfer', soon: true },
+    { label: 'Payment', soon: true },
+    { label: 'Billing', soon: true },
+    { label: 'Invoice', soon: true },
+    { label: 'Money Transfer', soon: true },
   ];
   
   const helpLinks = [
-      { href: '#', label: 'Knowledge base', soon: true },
-      { href: '#', label: 'Security resources', soon: true },
+      { label: 'Knowledge base', soon: true },
+      { label: 'Security resources', soon: true },
       { href: '/terms-of-service', label: 'Terms & Conditions' },
       { href: '/contact', label: 'Contact Us' },
   ];
@@ -74,7 +74,7 @@ export function FooterSection() {
                             <ComingSoonBadge />
                         </span>
                     ) : (
-                        <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
+                        <Link href={link.href!} className="text-muted-foreground hover:text-primary transition-colors">
                             {link.label}
                         </Link>
                     )}
@@ -94,7 +94,7 @@ export function FooterSection() {
                             <ComingSoonBadge />
                         </span>
                     ) : (
-                        <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
+                        <Link href={link.href!} className="text-muted-foreground hover:text-primary transition-colors">
                             {link.label}
                         </Link>
                     )}
@@ -114,7 +114,7 @@ export function FooterSection() {
                             <ComingSoonBadge />
                         </span>
                     ) : (
-                        <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
+                        <Link href={link.href!} className="text-muted-foreground hover:text-primary transition-colors">
                             {link.label}
                         </Link>
                     )}
