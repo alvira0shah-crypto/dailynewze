@@ -1,30 +1,32 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Mail } from "lucide-react";
 
 export function NewsletterSection() {
   return (
-    <section className="py-12 sm:py-16 bg-gray-50 dark:bg-gray-900/50 border-t border-b border-gray-200 dark:border-gray-800">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-        <div className="flex justify-center items-center gap-3 mb-4">
-            <Mail className="w-6 h-6 text-primary" />
-            <h2 className="text-2xl sm:text-3xl font-semibold text-black dark:text-white">
-                Subscribe to Our Newsletter
-            </h2>
+    <section className="bg-primary text-primary-foreground rounded-3xl -mt-20 relative z-10 shadow-2xl">
+      <div className="max-w-4xl mx-auto px-6 sm:px-8 md:px-12 py-12">
+        <div className="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+                <h2 className="text-3xl md:text-4xl font-bold mb-2">
+                    Subscribe Our Newsletter
+                </h2>
+                <p className="opacity-80">
+                    Get the most update from our news
+                </p>
+            </div>
+            <form className="w-full">
+                <div className="relative">
+                    <Input 
+                        type="email" 
+                        placeholder="Your email address" 
+                        className="bg-white/90 text-foreground w-full h-14 pl-5 pr-36 rounded-full focus-visible:ring-offset-0 focus-visible:ring-4 focus-visible:ring-white/50 transition-all duration-300"
+                    />
+                    <Button type="submit" className="absolute right-2 top-1/2 -translate-y-1/2 h-10 rounded-full px-6">
+                        Subscribe
+                    </Button>
+                </div>
+            </form>
         </div>
-        <p className="text-muted-foreground mb-8 max-w-2xl mx-auto">
-            Get the latest articles, news, and social media tips delivered straight to your inbox. Stay ahead of the curve with Daily Newze.
-        </p>
-        <form className="flex max-w-lg mx-auto">
-            <Input 
-                type="email" 
-                placeholder="Enter your email address..." 
-                className="rounded-r-none focus-visible:ring-0 h-12 text-base"
-            />
-            <Button type="submit" className="rounded-l-none h-12">
-                Subscribe
-            </Button>
-        </form>
       </div>
     </section>
   );

@@ -1,77 +1,119 @@
 import Link from "next/link";
 import { Logo } from "../icons";
 import { Button } from "../ui/button";
-import { Facebook, Instagram, Twitter, Youtube } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter, Youtube } from "lucide-react";
+import { DribbbleIcon, PinterestIcon } from "../icons";
+import { NewsletterSection } from "./newsletter-section";
 
 export function FooterSection() {
-  const quickLinks = [
-    { href: '/', label: 'Home' },
+  const companyLinks = [
     { href: '/about', label: 'About Us' },
-    { href: '/contact', label: 'Contact Us' },
-    { href: '/privacy-policy', label: 'Privacy Policy' },
+    { href: '#', label: 'Leadership Team' },
+    { href: '#', label: 'News & Media' },
+    { href: '/privacy-policy', label: 'Our Products' },
+    { href: '#', label: 'Reviews' },
   ];
 
-  const categoryLinks = [
-    { href: '/technology', label: 'Technology' },
-    { href: '/health', label: 'Health' },
-    { href: '/apps', label: 'Apps' },
+  const serviceLinks = [
+    { href: '#', label: 'Payment' },
+    { href: '#', label: 'Billing' },
+    { href: '#', label: 'Invoice' },
+    { href: '#', label: 'Money Transfer' },
+  ];
+  
+  const helpLinks = [
+      { href: '#', label: 'Knowledge base' },
+      { href: '#', label: 'Security resources' },
+      { href: '/terms-of-service', label: 'Terms & Conditions' },
+      { href: '/contact', label: 'Contact Us' },
   ];
 
   return (
-    <footer className="bg-card border-t">
+    <footer className="bg-background border-t mt-16">
+       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+            <NewsletterSection />
+        </div>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+          
           <div className="lg:col-span-2">
             <Link href="/" className="inline-block mb-6">
               <Logo />
             </Link>
-            <p className="text-muted-foreground max-w-md mb-6">
-              Discover the latest news and insights on Technology, Health, and Apps. Your daily dose of what matters.
-            </p>
-            <div className="flex items-center space-x-4">
-              <Button variant="outline" size="icon" asChild>
-                <a href="#" aria-label="Facebook"><Facebook /></a>
-              </Button>
-              <Button variant="outline" size="icon" asChild>
-                <a href="#" aria-label="Instagram"><Instagram /></a>
-              </Button>
-              <Button variant="outline" size="icon" asChild>
-                <a href="#" aria-label="Twitter"><Twitter /></a>
-              </Button>
-              <Button variant="outline" size="icon" asChild>
-                <a href="#" aria-label="Youtube"><Youtube /></a>
-              </Button>
-            </div>
+            <ul className="space-y-4 text-muted-foreground">
+                <li className="flex items-center gap-3">
+                    <Mail className="w-5 h-5 text-primary" />
+                    <span>info@dailynewze.com</span>
+                </li>
+                <li className="flex items-center gap-3">
+                    <Phone className="w-5 h-5 text-primary" />
+                    <span>+92 300 6708486</span>
+                </li>
+                <li className="flex items-center gap-3">
+                    <MapPin className="w-5 h-5 text-primary" />
+                    <span>Online, Worldwide</span>
+                </li>
+            </ul>
           </div>
+          
           <div>
-            <h3 className="font-bold text-md mb-4">Quick Links</h3>
+            <h3 className="font-bold text-md mb-4">Company</h3>
             <ul className="space-y-3">
-              {quickLinks.map(link => (
+              {companyLinks.map(link => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-muted-foreground hover:text-primary">
+                  <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
+          
           <div>
-            <h3 className="font-bold text-md mb-4">Categories</h3>
+            <h3 className="font-bold text-md mb-4">Services</h3>
             <ul className="space-y-3">
-              {categoryLinks.map(link => (
+              {serviceLinks.map(link => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-muted-foreground hover:text-primary">
+                  <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
+
+          <div>
+             <h3 className="font-bold text-md mb-4">Help</h3>
+            <ul className="space-y-3">
+              {helpLinks.map(link => (
+                <li key={link.href}>
+                  <Link href={link.href} className="text-muted-foreground hover:text-primary transition-colors">
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
         </div>
       </div>
       <div className="border-t">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Daily Newze. All rights reserved.</p>
+           <div className="flex items-center space-x-3 mt-4 md:mt-0">
+              <Button variant="ghost" size="icon" asChild className="text-muted-foreground hover:text-primary">
+                <a href="#" aria-label="Facebook"><Facebook className="w-5 h-5"/></a>
+              </Button>
+              <Button variant="ghost" size="icon" asChild className="text-muted-foreground hover:text-primary">
+                <a href="#" aria-label="Twitter"><Twitter className="w-5 h-5"/></a>
+              </Button>
+              <Button variant="ghost" size="icon" asChild className="text-muted-foreground hover:text-primary">
+                <a href="#" aria-label="Instagram"><Instagram className="w-5 h-5"/></a>
+              </Button>
+              <Button variant="ghost" size="icon" asChild className="text-muted-foreground hover:text-primary">
+                <a href="#" aria-label="LinkedIn"><Linkedin className="w-5 h-5"/></a>
+              </Button>
+            </div>
         </div>
       </div>
     </footer>
