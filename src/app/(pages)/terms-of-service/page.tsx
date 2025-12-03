@@ -35,7 +35,7 @@ export default function TermsOfService() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="bg-primary/10 rounded-2xl p-4 sm:p-6 max-w-4xl mx-auto border border-primary/20 transition-all duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg"
+              className="bg-primary/10 rounded-2xl p-4 sm:p-6 max-w-4xl mx-auto border border-primary/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg"
             >
               <p className="text-muted-foreground text-sm sm:text-base mb-3">
                 <strong>Last updated:</strong> {currentDate}
@@ -272,31 +272,32 @@ export default function TermsOfService() {
                     <h3 className="text-lg sm:text-xl font-semibold text-black dark:text-white mb-0">
                       Contact Methods
                     </h3>
-                    
-                    {/* WhatsApp / Phone */}
-                    <div className="flex h-full items-start space-x-3 p-3 bg-green-50 dark:bg-green-500/10 rounded-lg border border-green-200 dark:border-green-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
-                      <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
-                      <div>
-                        <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
-                          Phone / WhatsApp
+                    <div className="flex flex-col space-y-4 h-full">
+                        {/* WhatsApp / Phone */}
+                        <div className="flex h-full items-start space-x-3 p-3 bg-green-50 dark:bg-green-500/10 rounded-lg border border-green-200 dark:border-green-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                        <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-green-600 dark:text-green-400 mt-0.5 flex-shrink-0" />
+                        <div>
+                            <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
+                            Phone / WhatsApp
+                            </div>
+                            <div className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm space-y-1">
+                            <div>+92 300 6708486</div>
+                            </div>
                         </div>
-                        <div className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm space-y-1">
-                          <div>+92 300 6708486</div>
                         </div>
-                      </div>
-                    </div>
 
-                    {/* Emails */}
-                    <div className="flex h-full items-start space-x-3 p-3 bg-primary/10 rounded-lg border border-primary/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
-                      <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-primary mt-0.5 flex-shrink-0" />
-                      <div>
-                        <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
-                          Email Address
+                        {/* Emails */}
+                        <div className="flex h-full items-start space-x-3 p-3 bg-primary/10 rounded-lg border border-primary/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                        <Mail className="w-4 h-4 sm:w-5 sm:h-5 text-primary mt-0.5 flex-shrink-0" />
+                        <div>
+                            <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
+                            Email Address
+                            </div>
+                            <div className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm space-y-1">
+                            <div><strong>General / Support:</strong> info@dailynewze.com</div>
+                            </div>
                         </div>
-                        <div className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm space-y-1">
-                          <div><strong>General / Support:</strong> info@dailynewze.com</div>
                         </div>
-                      </div>
                     </div>
                   </div>
 
@@ -305,31 +306,32 @@ export default function TermsOfService() {
                     <h3 className="text-lg sm:text-xl font-semibold text-black dark:text-white mb-0">
                       Website Information
                     </h3>
-                    
-                    {/* Website URL */}
-                    <div className="flex h-full items-start space-x-3 p-3 bg-purple-50 dark:bg-purple-500/10 rounded-lg border border-purple-200 dark:border-purple-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
-                      <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600 dark:text-purple-400 mt-0.5 flex-shrink-0" />
-                      <div>
-                        <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
-                          Official Website
+                    <div className="flex flex-col space-y-4 h-full">
+                        {/* Website URL */}
+                        <div className="flex h-full items-start space-x-3 p-3 bg-purple-50 dark:bg-purple-500/10 rounded-lg border border-purple-200 dark:border-purple-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                        <Globe className="w-4 h-4 sm:w-5 sm:h-5 text-purple-600 dark:text-purple-400 mt-0.5 flex-shrink-0" />
+                        <div>
+                            <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
+                            Official Website
+                            </div>
+                            <div className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm">
+                            <a href="https://dailynewze.com" className="underline">https://dailynewze.com</a>
+                            </div>
                         </div>
-                        <div className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm">
-                          <a href="https://dailynewze.com" className="underline">https://dailynewze.com</a>
                         </div>
-                      </div>
-                    </div>
 
-                    {/* Operator */}
-                    <div className="flex h-full items-start space-x-3 p-3 bg-amber-50 dark:bg-amber-500/10 rounded-lg border border-amber-200 dark:border-amber-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
-                      <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
-                      <div>
-                        <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
-                          Website Owner
+                        {/* Operator */}
+                        <div className="flex h-full items-start space-x-3 p-3 bg-amber-50 dark:bg-amber-500/10 rounded-lg border border-amber-200 dark:border-amber-500/20 transition duration-200 ease-in-out hover:-translate-y-1 hover:shadow-lg">
+                        <MapPin className="w-4 h-4 sm:w-5 sm:h-5 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" />
+                        <div>
+                            <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
+                            Website Owner
+                            </div>
+                            <div className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm">
+                            Daily Newze is owned and operated by <strong>YT Teacher</strong> as a worldwide online blog and information platform.
+                            </div>
                         </div>
-                        <div className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm">
-                          Daily Newze is owned and operated by <strong>YT Teacher</strong> as a worldwide online blog and information platform.
                         </div>
-                      </div>
                     </div>
                   </div>
                 </div>
