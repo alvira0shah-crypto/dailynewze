@@ -17,18 +17,18 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
   return (
     <div className="mb-6 pt-4 sm:pt-8">
       <nav aria-label="Breadcrumb">
-        <ol className="inline-flex items-center flex-wrap gap-y-2 space-x-1 md:space-x-2 rounded-full bg-card border px-4 py-2 shadow-sm">
+        <ol className="flex items-center whitespace-nowrap overflow-hidden rounded-full bg-card border px-4 py-2 shadow-sm">
           {items.map((item, index) => {
             const isLast = index === items.length - 1;
             return (
-              <li key={item.href} className="inline-flex items-center">
+              <li key={item.href} className="flex items-center min-w-0">
                 <Link
                   href={item.href}
                   className={cn(
-                    "inline-flex items-center text-sm font-medium transition-colors",
+                    "text-sm font-medium transition-colors truncate",
                     isLast 
                       ? "text-foreground cursor-default" 
-                      : "text-muted-foreground hover:text-primary"
+                      : "text-muted-foreground hover:text-primary flex-shrink-0"
                   )}
                   aria-current={isLast ? 'page' : undefined}
                   onClick={(e) => {
@@ -40,7 +40,7 @@ export function Breadcrumb({ items }: BreadcrumbProps) {
                   {item.label}
                 </Link>
                 {!isLast && (
-                  <ChevronRight className="w-4 h-4 text-muted-foreground mx-1" />
+                  <ChevronRight className="w-4 h-4 text-muted-foreground mx-1 flex-shrink-0" />
                 )}
               </li>
             );
