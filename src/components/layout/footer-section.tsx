@@ -11,26 +11,27 @@ const ComingSoonBadge = () => (
   );
 
 export function FooterSection() {
-  const companyLinks = [
-    { href: '/about', label: 'About Us' },
-    { label: 'Leadership Team', soon: true },
-    { label: 'News & Media', soon: true },
-    { label: 'Our Products', soon: true },
-  ];
-
-  const serviceLinks = [
-    { label: 'Payment', soon: true },
-    { label: 'Billing', soon: true },
-    { label: 'Invoice', soon: true },
-    { label: 'Money Transfer', soon: true },
-  ];
-  
-  const helpLinks = [
-      { label: 'Knowledge base', soon: true },
-      { label: 'Security resources', soon: true },
-      { href: '/terms-of-service', label: 'Terms & Conditions' },
-      { href: '/contact', label: 'Contact Us' },
-  ];
+    const companyLinks = [
+        { label: 'TikTok Tips', soon: true },
+        { label: 'Facebook Tips', soon: true },
+        { label: 'Instagram Tips', soon: true },
+        { label: 'News & Media', soon: true },
+      ];
+    
+      const serviceLinks = [
+        { href: '/contact', label: 'TikTok Service' },
+        { label: 'Facebook Service', soon: true },
+        { label: 'Instagram Service', soon: true },
+        { label: 'Social Media Promo', soon: true },
+      ];
+      
+      const helpLinks = [
+          { href: '/about', label: 'About Us' },
+          { href: '/contact', label: 'Contact Us' },
+          { href: '/disclaimer', label: 'Disclaimer' },
+          { href: '/privacy-policy', label: 'Privacy Policy' },
+          { href: '/terms-of-service', label: 'Terms & Conditions' },
+      ];
 
   return (
     <footer className="bg-background border-t mt-16">
