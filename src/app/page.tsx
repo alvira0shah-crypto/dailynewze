@@ -70,7 +70,7 @@ export default function Home() {
                                 </Link>
                             </Button>
                         </div>
-                        <div className="md:w-2/3 flex flex-col gap-6">
+                        <div className="md:w-2/3 flex flex-col gap-8">
                             {articles.map((article) => (
                                 <ArticleListItem key={article.id} article={article} />
                             ))}
