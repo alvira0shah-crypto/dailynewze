@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { Logo } from "../icons";
 import { Button } from "../ui/button";
@@ -19,7 +20,7 @@ export function FooterSection() {
       ];
     
       const serviceLinks = [
-        { href: '/contact', label: 'TikTok Service' },
+        { href: '#', label: 'TikTok Service', soon: true },
         { href: '#', label: 'Facebook Service', soon: true },
         { href: '#', label: 'Instagram Service', soon: true },
         { href: '#', label: 'Social Media Promo', soon: true },
