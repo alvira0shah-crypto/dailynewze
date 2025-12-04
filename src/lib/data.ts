@@ -4,9 +4,100 @@ const categories: Category[] = [
   { id: '1', name: 'Technology', slug: 'technology' },
   { id: '2', name: 'Health', slug: 'health' },
   { id: '3', name: 'Apps', slug: 'apps' },
+  { id: '4', name: 'Finance', slug: 'finance' },
 ];
 
 const articles: Article[] = [
+  {
+    id: '8',
+    slug: 'what-is-insurance-and-why-get-it',
+    title: 'What is Insurance and Why Should I Get Some?',
+    author: 'YT Teacher',
+    date: '2024-07-26T10:00:00Z',
+    categorySlug: 'finance',
+    image: 'insurance-1',
+    excerpt: 'The definition of insurance is a contract between an insurer and a policyholder. The insurer agrees to provide the policyholder with financial protection against certain hazards or risks in exchange for payment of an insurance premium.',
+    content: `
+      <h2>1. What is insurance?</h2>
+      <p>The definition of insurance is a contract between an insurer and a policyholder. The insurer agrees to provide the policyholder with financial protection against certain hazards or risks in exchange for payment of an insurance premium.</p>
+      <p>The following are types of insurers:</p>
+      <ul>
+        <li>Life Insurance Company</li>
+        <li>General Insurance Company</li>
+        <li>Medical Insurer</li>
+        <li>Property and Casualty Insurer</li>
+        <li>Personal Lines Insurer</li>
+      </ul>
+      <br/>
+      <img src="https://iili.io/fIOvybt.jpg" alt="What is Insurance and Why Should I Get" data-ai-hint="insurance protection" />
+
+      <h2>2. Why should I get insurance? (3 Reasons to Get Insurance)</h2>
+      <p>Insurance is a wise investment for all of us. With the right type of insurance policy, we can protect our families, property, assets and future.</p>
+      <p>In this section I will discuss three reasons why you should get insurance.</p>
+      <ol>
+        <li><strong>To Protect Family and Assets:</strong> Insurance protects your family from the financial burdens if something happens to you or if someone in the family has an accident. It also protects your assets against unforeseen events like natural disasters or accidents that could happen anytime without warning.</li>
+        <li><strong>To Make Sure Your Retirement Planning Goes Smoothly:</strong> Insurance can provide monetary benefits during retirement like monthly income and/or lump sum payments that can help make sure you have enough money to live comfortably during those years when you no longer work.</li>
+        <li><strong>To Help You Cover Your Medical Expenses:</strong> Health insurance is crucial for managing the high costs of medical care, from routine check-ups to major emergencies.</li>
+      </ol>
+
+      <h2>3. Types of insurance plans to consider (Types of Plans)</h2>
+      <p>The 3 types of insurance plans that are commonly found in the market are:</p>
+      <ul>
+        <li><strong>Individual health insurance plan:</strong> this is a type of plan that is purchased by an individual person from an insurance company.</li>
+        <li><strong>Employer-sponsored health insurance:</strong> this is a type of plan that is sponsored by an employer for their employees. This type of plan often has lower premiums and copays because it’s being paid for by the employer.</li>
+        <li><strong>Government-sponsored health insurance:</strong> this type of plan is offered through the government for people who cannot afford to purchase it on their own (i.e., Medicare, Medicaid, and VA healthcare).</li>
+      </ul>
+
+      <h2>4. How do I buy my plan? (How to Buy a Plan)</h2>
+      <p>To buy a plan, there are 4 steps:</p>
+      <ol>
+        <li>Understand your needs,</li>
+        <li>set your budget,</li>
+        <li>evaluate the alternatives and</li>
+        <li>choose.</li>
+      </ol>
+      <h3>Step One: Understand your needs</h3>
+      <p>The first step to buying a plan is to ask yourself what you need out of the plan. There are three basic categories of plans - service-only plans, usage-based plans and volume-based plans. Service only plans provide you with a set of resources that you can use for whatever purpose. Usage based plans charge you for each gigabyte or minute that you use online. Volume based plans charge for the amount of data that you upload or download in a given month. After understanding your needs, it is important to understand what kind of internet usage you have with respect to connections.</p>
+      <br/>
+      <img src="https://iili.io/fIOr8Al.jpg" alt="How do I buy my plan? (How to Buy a Plan)" data-ai-hint="insurance plan" />
+
+      <h2>5. How do I renew or cancel my plan? (How to Renew or Cancel)</h2>
+      <p>This section will guide you through the process of renewing or canceling your plan.</p>
+      <ol>
+        <li>Click on the "Plan" tab to find your plan and click on it.</li>
+        <li>Click "Renew or Cancel" at the page on website.</li>
+        <li>Select your desired option, and click "Renew or Cancel."</li>
+      </ol>
+
+      <h2>6. What are the requirements for buying a plan from an agent? (Requirements for Buying Plans from Agents)</h2>
+      <p>The requirements for buying plans from agents are the following:</p>
+      <ul>
+        <li>You must be able to show proof of identity</li>
+        <li>You must have a valid Social Security number or ITIN number</li>
+        <li>You will need to provide proof of address (within three months)</li>
+        <li>In order to buy a plan, you have to be a U.S. citizen or national</li>
+        <li>In order to buy a plan, you must be living in the United States</li>
+      </ul>
+
+      <h2>7. Where can I find more information on the different types of plans that exist today? (Learn More About Types of Plans)</h2>
+      <p>The type of subscription plan you choose will depend on the business objectives you want to achieve. The following are the four main types of plans available:</p>
+      <ul>
+        <li><strong>Pay as You Go:</strong> This is a paid-for service that you only use when you need it. There are no contracts or commitments, and all services can be paused at any time. This is a great option for businesses who only need content for specific projects and don't require ongoing access to content generation tools.</li>
+        <li><strong>Monthly Subscription:</strong> You'll pay each month for unlimited access to our writing tools. These are best for companies with ongoing content needs or those who want full access to our tools without having to make a large upfront payment.</li>
+        <li><strong>Annual Subscription:</strong> You'll pay an annual fee for unlimited access to our writing tools.</li>
+      </ul>
+
+      <h2>The 5 Types of Insurance You Need</h2>
+      <ol>
+        <li><strong>Life Insurance</strong> (to protect your family's future)</li>
+        <li><strong>Health Insurance</strong> (to pay for health care expenses not covered by Medicare or Medicaid)</li>
+        <li><strong>Homeowner's or Renter's Insurance</strong> (to repair or replace your home if it's damaged and to cover your belongings if they're stolen)</li>
+        <li><strong>Vehicle Insurance</strong> (to cover property damage, injuries or death to others involved in an accident, and to cover the cost of repairing or replacing your vehicle)</li>
+        <li><strong>Business Owner's Protection Policy</strong> (to protect against lawsuits that could bankrupt your business)</li>
+      </ol>
+      <p><strong>Conclusion:</strong> There are several types of insurance you need to protect yourself financially, as well as some you need for the safety.</p>
+    `
+  },
   {
     id: '7',
     slug: 'the-heart-a-powerful-pump',

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Logo } from "../icons";
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle } from "@/components/ui/navigation-menu";
 import { cn } from "@/lib/utils";
-import { Monitor, Smartphone, Bot, Menu, X, ShoppingCart, Users, Handshake, Shield, FileText, AlertTriangle } from 'lucide-react';
+import { Monitor, Smartphone, Bot, Menu, X, ShoppingCart, Users, Handshake, Shield, FileText, AlertTriangle, DollarSign } from 'lucide-react';
 import Image from "next/image";
 import { Skeleton } from "../ui/skeleton";
 import { useCart } from "@/hooks/use-cart";
@@ -40,7 +40,7 @@ export function Header() {
         title: c.name,
         href: `/${c.slug}`,
         description: `Latest articles in ${c.name}`,
-        icon: c.slug === 'technology' ? <Monitor className="w-4 h-4" /> : c.slug === 'health' ? <Users className="w-4 h-4" /> : <Smartphone className="w-4 h-4" />
+        icon: c.slug === 'technology' ? <Monitor className="w-4 h-4" /> : c.slug === 'health' ? <Users className="w-4 h-4" /> : c.slug === 'apps' ? <Smartphone className="w-4 h-4" /> : <DollarSign className="w-4 h-4" />
       })),
   ];
 
@@ -241,4 +241,5 @@ const getCategories = () => [
   { name: 'Technology', slug: 'technology' },
   { name: 'Health', slug: 'health' },
   { name: 'Apps', slug: 'apps' },
+  { name: 'Finance', slug: 'finance' },
 ];

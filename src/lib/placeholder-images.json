@@ -47,6 +47,18 @@
       "description": "An anatomical illustration of the human heart",
       "imageUrl": "https://iili.io/K4ZH4bp.jpg",
       "imageHint": "human heart"
+    },
+    {
+      "id": "insurance-1",
+      "description": "A protective umbrella over a house and car, symbolizing insurance.",
+      "imageUrl": "https://iili.io/fIOvybt.jpg",
+      "imageHint": "insurance protection"
+    },
+    {
+      "id": "insurance-2",
+      "description": "A person reviewing an insurance plan document with a magnifying glass.",
+      "imageUrl": "https://iili.io/fIOr8Al.jpg",
+      "imageHint": "insurance plan"
     }
   ]
 }
