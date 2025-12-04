@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "../icons";
 import { Button } from "../ui/button";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Facebook, Github, Instagram, Mail, MapPin, Phone, Youtube } from "lucide-react";
 import { NewsletterSection } from "./newsletter-section";
 
 const ComingSoonBadge = () => (
@@ -126,8 +126,14 @@ export function FooterSection() {
         </div>
       </div>
       <div className="border-t">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} Daily Newze. All rights reserved.</p>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row justify-between items-center text-sm text-muted-foreground gap-4">
+          <p className="text-center sm:text-left">&copy; 2025 Daily Newze. All rights reserved.</p>
+          <div className="flex items-center gap-4">
+            <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Instagram className="w-5 h-5" /></a>
+            <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Facebook className="w-5 h-5" /></a>
+            <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Youtube className="w-5 h-5" /></a>
+            <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Github className="w-5 h-5" /></a>
+          </div>
         </div>
       </div>
     </footer>
