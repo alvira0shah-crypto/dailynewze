@@ -12,22 +12,21 @@ const ComingSoonBadge = () => (
 
 export function FooterSection() {
     const companyLinks = [
-        { label: 'TikTok Tips', soon: true },
-        { label: 'Facebook Tips', soon: true },
-        { label: 'Instagram Tips', soon: true },
-        { label: 'News & Media', soon: true },
+        { href: '#', label: 'TikTok Tips', soon: true },
+        { href: '#', label: 'Facebook Tips', soon: true },
+        { href: '#', label: 'Instagram Tips', soon: true },
+        { href: '#', label: 'News & Media', soon: true },
       ];
     
       const serviceLinks = [
         { href: '/contact', label: 'TikTok Service' },
-        { label: 'Facebook Service', soon: true },
-        { label: 'Instagram Service', soon: true },
-        { label: 'Social Media Promo', soon: true },
+        { href: '#', label: 'Facebook Service', soon: true },
+        { href: '#', label: 'Instagram Service', soon: true },
+        { href: '#', label: 'Social Media Promo', soon: true },
       ];
       
       const helpLinks = [
           { href: '/about', label: 'About Us' },
-          { href: '/contact', label: 'Contact Us' },
           { href: '/disclaimer', label: 'Disclaimer' },
           { href: '/privacy-policy', label: 'Privacy Policy' },
           { href: '/terms-of-service', label: 'Terms & Conditions' },
