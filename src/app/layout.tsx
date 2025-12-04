@@ -35,7 +35,7 @@ export default function RootLayout({
         <div className="flex flex-col min-h-screen">
           <Header />
           
-          <div className="pt-24 flex-grow">
+          <div className="pt-24 flex-grow mb-16">
             {isHomePage || isTermsPage || isPrivacyPage || isDisclaimerPage || isAboutPage || isContactPage ? (
               children
             ) : (
