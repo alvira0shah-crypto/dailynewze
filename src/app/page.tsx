@@ -9,6 +9,7 @@ import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
+import Head from 'next/head';
 
 export default function Home() {
   const allCategories = getCategories();
@@ -18,16 +19,31 @@ export default function Home() {
     technology: 'bg-gray-800',
     health: 'bg-blue-900',
     apps: 'bg-green-900',
+    finance: 'bg-purple-900',
   };
 
   const categoryHeadlines = {
     technology: 'The Latest in Tech and Innovation',
     health: 'Your Guide to a Healthier Lifestyle',
     apps: 'Discover Must-Have Mobile Apps',
+    finance: 'Master Your Finances',
   }
 
   return (
     <>
+      <Head>
+        <title>Daily Newze - Your Daily Dose of News, Tech & Health</title>
+        <meta name="description" content="Your daily source for the latest insights on Technology, Health, Apps, Finance, and more. Stay informed with our trending articles and expert tips." />
+        <meta property="og:title" content="Daily Newze - Your Daily Dose of News, Tech & Health" />
+        <meta property="og:description" content="Your daily source for the latest insights on Technology, Health, Apps, Finance, and more." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://dailynewze.com" />
+        <meta property="og:image" content="https://dailynewze.com/og-image.jpg" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Daily Newze - Your Daily Dose of News, Tech & Health" />
+        <meta name="twitter:description" content="Your daily source for the latest insights on Technology, Health, Apps, Finance, and more." />
+        <meta name="twitter:image" content="https://dailynewze.com/og-image.jpg" />
+      </Head>
       <section className="text-center bg-card border-b">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-24 md:pt-32 pb-16 md:pb-24">
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">

@@ -2,7 +2,18 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'DMCA Policy | Daily Newze',
-  description: 'Read the DMCA policy for Daily Newze.',
+  description: 'Daily Newze respects intellectual property rights and complies with the DMCA. Learn how to submit a copyright infringement notice.',
+  openGraph: {
+    title: 'DMCA Policy | Daily Newze',
+    description: 'Learn how to submit a DMCA notice of alleged infringement to Daily Newze.',
+    url: 'https://dailynewze.com/dmca',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'DMCA Policy | Daily Newze',
+    description: 'Learn how to submit a DMCA notice of alleged infringement to Daily Newze.',
+  },
 };
 
 export default function DMCA() {

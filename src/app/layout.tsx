@@ -23,13 +23,38 @@ export default function RootLayout({
   const isAboutPage = pathname === '/about';
   const isContactPage = pathname === '/contact';
 
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Daily Newze',
+    url: 'https://dailynewze.com',
+    description: 'Your daily source for the latest insights on Technology, Health, Apps, and more.',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: {
+        '@type': 'EntryPoint',
+        urlTemplate: 'https://dailynewze.com/?s={search_term_string}'
+      },
+      'query-input': 'required name=search_term_string',
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Daily Newze',
+      logo: {
+        '@type': 'ImageObject',
+        url: 'https://dailynewze.com/logo.png', // Replace with your actual logo URL
+      },
+    },
+  };
 
   return (
     <html lang="en" className="h-full">
       <head>
         <AdSenseScript />
-        <title>Daily Newze - Your Daily Dose of News</title>
-        <meta name="description" content="The latest updates on Technology, Health, Apps, and more." />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
       </head>
       <body className={cn('font-body antialiased bg-gray-50')}>
         <div className="flex flex-col min-h-screen">

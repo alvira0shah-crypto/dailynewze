@@ -4,6 +4,24 @@ import { Mail, Phone, Globe, MessageCircle, Send, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Contact Us | Daily Newze',
+  description: 'Get in touch with Daily Newze. Whether you have a question, suggestion, or feedback, we would love to hear from you. Contact us via email or phone.',
+  keywords: 'contact daily newze, daily newze support, daily newze email',
+  openGraph: {
+    title: 'Contact Us | Daily Newze',
+    description: 'Get in touch with Daily Newze. We would love to hear from you.',
+    url: 'https://dailynewze.com/contact',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Contact Us | Daily Newze',
+    description: 'Get in touch with Daily Newze. We would love to hear from you.',
+  },
+};
 
 export default function ContactUs() {
   const currentDate = 'Saturday, 18 October 2025';

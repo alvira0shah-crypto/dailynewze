@@ -2,7 +2,18 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Cookies Policy | Daily Newze',
-  description: 'Read the Cookies Policy for Daily Newze.',
+  description: 'Understand how Daily Newze uses cookies to improve your browsing experience. Learn about what cookies are, how we use them, and how you can manage them.',
+  openGraph: {
+    title: 'Cookies Policy | Daily Newze',
+    description: 'Learn about our cookie usage and how it affects your experience on our site.',
+    url: 'https://dailynewze.com/cookies-policy',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Cookies Policy | Daily Newze',
+    description: 'Learn about our cookie usage and how it affects your experience on our site.',
+  },
 };
 
 export default function CookiesPolicyPage() {

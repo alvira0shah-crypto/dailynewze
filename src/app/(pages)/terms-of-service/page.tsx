@@ -1,6 +1,23 @@
 'use client'
 import { motion } from 'framer-motion'
 import { FileText, Mail, Phone, MapPin, Globe, Shield, AlertTriangle, BadgeCheck, Gavel, ShieldCheck } from 'lucide-react'
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Terms of Service | Daily Newze',
+  description: 'Read the Terms of Service for Daily Newze. By accessing or using our website, you agree to be bound by these terms and conditions.',
+  openGraph: {
+    title: 'Terms of Service | Daily Newze',
+    description: 'Read the Terms of Service for Daily Newze.',
+    url: 'https://dailynewze.com/terms-of-service',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Terms of Service | Daily Newze',
+    description: 'Read the Terms of Service for Daily Newze.',
+  },
+};
 
 export default function TermsOfService() {
   const currentDate = "Saturday, 18 October 2025"
@@ -327,7 +344,7 @@ export default function TermsOfService() {
                             <div className="text-black dark:text-white font-medium text-sm sm:text-base mb-1">
                             Website Owner
                             </div>
-                            <div className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm">
+                            <div className="text-gray-600 dark:text-gray-300 text-xs smtext-sm">
                             Daily Newze is owned and operated by <strong>YT Teacher</strong> as a worldwide online blog and information platform.
                             </div>
                         </div>
@@ -363,5 +380,3 @@ export default function TermsOfService() {
     </>
   )
 }
-
-    

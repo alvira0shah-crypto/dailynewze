@@ -19,10 +19,24 @@ export async function generateMetadata(
         description: 'The category you are looking for does not exist.',
     }
   }
+
+  const description = `Browse the latest articles in the ${category.name} category on Daily Newze. Stay updated with our expert insights and trending topics.`;
  
   return {
-    title: `${category.name} | Daily Newze`,
-    description: `Browse the latest articles in the ${category.name} category on Daily Newze.`,
+    title: `${category.name} Articles | Daily Newze`,
+    description: description,
+    openGraph: {
+        title: `${category.name} Articles | Daily Newze`,
+        description: description,
+        type: 'website',
+        url: `https://dailynewze.com/${category.slug}`,
+        siteName: 'Daily Newze',
+    },
+    twitter: {
+        card: 'summary',
+        title: `${category.name} Articles | Daily Newze`,
+        description: description,
+    }
   }
 }
 

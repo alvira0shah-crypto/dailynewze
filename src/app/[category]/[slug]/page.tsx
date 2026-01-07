@@ -32,14 +32,39 @@ export async function generateMetadata(
   }
  
   const image = PlaceHolderImages.find(p => p.id === article.image)?.imageUrl || '';
+  const siteName = 'Daily Newze';
+  const url = `https://dailynewze.com/${article.categorySlug}/${article.slug}`;
 
   return {
     title: `${article.title} | Daily Newze`,
     description: article.excerpt,
+    alternates: {
+        canonical: url,
+    },
     openGraph: {
         title: article.title,
         description: article.excerpt,
+        url: url,
+        siteName: siteName,
+        images: [
+            {
+                url: image,
+                width: 1200,
+                height: 630,
+                alt: article.title,
+            }
+        ],
+        locale: 'en_US',
+        type: 'article',
+        publishedTime: article.date,
+        authors: [article.author],
+    },
+    twitter: {
+        card: 'summary_large_image',
+        title: article.title,
+        description: article.excerpt,
         images: [image],
+        creator: '@YourTwitterHandle', // Replace with your actual Twitter handle
     },
   }
 }
@@ -55,27 +80,50 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
   const image = PlaceHolderImages.find((img) => img.id === article.image);
   const relatedArticles = getArticlesByCategory(category.slug).filter(a => a.id !== article.id).slice(0, 2);
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'NewsArticle',
-    headline: article.title,
-    image: [image?.imageUrl],
-    datePublished: article.date,
-    dateModified: article.date,
-    author: [{
-        '@type': 'Person',
-        name: article.author,
-    }],
-    description: article.excerpt,
-  };
-
-  const readingTime = Math.ceil(article.content.split(/\s+/).length / 200);
-
   const breadcrumbItems = [
     { label: 'Home', href: '/' },
     { label: category.name, href: `/${category.slug}` },
     { label: article.title, href: `/${category.slug}/${article.slug}` }
   ];
+
+  const jsonLdArticle = {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': `https://dailynewze.com/${category.slug}/${article.slug}`,
+    },
+    headline: article.title,
+    image: [image?.imageUrl],
+    datePublished: article.date,
+    dateModified: article.date,
+    author: {
+        '@type': 'Person',
+        name: article.author,
+    },
+    publisher: {
+        '@type': 'Organization',
+        name: 'Daily Newze',
+        logo: {
+            '@type': 'ImageObject',
+            url: 'https://dailynewze.com/logo.png', // Replace with your actual logo URL
+        },
+    },
+    description: article.excerpt,
+  };
+
+  const jsonLdBreadcrumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbItems.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.label,
+      item: `https://dailynewze.com${item.href}`,
+    })),
+  };
+
+  const readingTime = Math.ceil(article.content.split(/\s+/).length / 200);
 
   const tags = ["Heart", "Health", "Anatomy", "Medical", "Biology", "Science"];
 
@@ -83,7 +131,11 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdArticle) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumbs) }}
       />
       <Breadcrumb items={breadcrumbItems} />
       <article>
