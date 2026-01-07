@@ -24,7 +24,7 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
                     </section>
                     <section className="bg-card p-6 rounded-xl shadow-sm" aria-labelledby="advertisement-heading">
                         <h2 id="advertisement-heading" className="text-xl font-bold mb-4 pb-2 border-b-2 border-primary inline-block">Advertisement</h2>
-                        <AdSense adSlot="1234567890" />
+                        <AdSense adSlot="7160217322" />
                     </section>
                 </aside>
             </div>
