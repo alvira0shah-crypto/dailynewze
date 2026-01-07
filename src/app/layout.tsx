@@ -8,6 +8,7 @@ import { AdSenseScript } from '@/components/adsense';
 import { MainLayout } from '@/components/layout/main-layout';
 import { usePathname } from 'next/navigation';
 import { FooterSection } from '@/components/layout/footer-section';
+import { AdBlockerDetector } from '@/components/adblock-detector';
 
 export default function RootLayout({
   children,
@@ -57,6 +58,7 @@ export default function RootLayout({
         />
       </head>
       <body className={cn('font-body antialiased bg-gray-50')}>
+        <AdBlockerDetector />
         <div className="flex flex-col min-h-screen">
           <Header />
           
