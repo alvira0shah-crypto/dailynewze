@@ -168,7 +168,7 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
           </div>
         </header>
         
-        <AdSense adSlot="1234567890" />
+        <AdSense adSlot="2458554982" />
 
         {image && (
           <div className="w-full aspect-video relative my-8 rounded-xl overflow-hidden">
@@ -198,8 +198,6 @@ export default function ArticlePage({ params }: { params: { slug: string, catego
         />
 
         <DownloadButton redirectUrl="https://google.com" />
-        
-        <AdSense adSlot="1234567890" />
         
         <ArticleFeedback />
 
