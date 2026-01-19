@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 declare global {
   interface Window {
@@ -15,41 +15,56 @@ interface AdSenseProps {
   isAdTest?: boolean;
 }
 
-export function AdSense({ 
-  adSlot, 
-  adFormat = 'auto', 
-  adLayout = '',
+export function AdSense({
+  adSlot,
+  adFormat = 'auto',
+  adLayout,
   isAdTest = false,
-}: AdSenseProps) {
+  fullWidthResponsive = false,
+}: AdSenseProps & { fullWidthResponsive?: boolean }) {
+  const adRef = useRef<HTMLModElement>(null);
+  const isPushed = useRef(false);
+
   useEffect(() => {
+    // strict mode guard: if already pushed in this instance, ignore
+    if (isPushed.current) return;
+
+    // safety guard: if DOM element already populated (hydration/fast-refresh)
+    if (adRef.current && (adRef.current.innerHTML || adRef.current.getAttribute('data-ad-status'))) return;
+
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch (err) {
-      console.error(err);
-    }
-  }, []);
+      isPushed.current = true;
+    } catch (err) { }
+  }, []); // Run once on mount
 
   return (
-    <div className="my-8 text-center">
+    <div className="my-8 text-center min-h-[250px] bg-gray-100/50 flex items-center justify-center overflow-hidden">
       <ins
+        ref={adRef}
         className="adsbygoogle"
         style={{ display: 'block' }}
         data-ad-client={process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || "ca-pub-4216297294055065"}
         data-ad-slot={adSlot}
         data-ad-format={adFormat}
-        data-ad-layout={adLayout}
-        data-adtest={isAdTest ? 'on' : 'off'}
+        data-full-width-responsive={fullWidthResponsive ? 'true' : 'false'}
+        {...(adLayout ? { 'data-ad-layout': adLayout } : {})}
+        {...(isAdTest ? { 'data-adtest': 'on' } : {})}
       ></ins>
     </div>
   );
 }
 
+import Script from 'next/script';
+
 export function AdSenseScript() {
   return (
-    <script
+    <Script
+      id="adsense-script"
       async
       src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4216297294055065"
       crossOrigin="anonymous"
-    ></script>
+      strategy="lazyOnload"
+    />
   );
 }

@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 import { getArticles, getCategories } from '@/lib/data';
 
-const URL = 'https://dailynewze.com';
+const URL = 'https://www.dailynewze.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const articles = getArticles();
@@ -20,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: 'weekly' as 'weekly',
         priority: 0.7,
     }));
-    
+
     const staticRoutes = [
         {
             url: URL,
@@ -70,11 +70,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
             changeFrequency: 'yearly' as 'yearly',
             priority: 0.3,
         },
+        {
+            url: `${URL}/legal/privacy-hub`,
+            lastModified: new Date().toISOString(),
+            changeFrequency: 'monthly' as 'monthly',
+            priority: 0.6,
+        },
     ]
 
-  return [
-    ...staticRoutes,
-    ...categoryRoutes,
-    ...articleRoutes,
-  ]
+    return [
+        ...staticRoutes,
+        ...categoryRoutes,
+        ...articleRoutes,
+    ]
 }

@@ -1,10 +1,13 @@
 "use client";
 
+import { GoogleAnalytics } from '@next/third-parties/google';
+
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/header';
 import { AdSenseScript } from '@/components/adsense';
+import Script from 'next/script';
 import { MainLayout } from '@/components/layout/main-layout';
 import { usePathname } from 'next/navigation';
 import { FooterSection } from '@/components/layout/footer-section';
@@ -51,17 +54,25 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full">
       <head>
-        <AdSenseScript />
+        <meta name="google-site-verification" content="VfebkP7X7QTXjOTLhayf-QsxaaAtaYKe_tgKEmhA548" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
         />
       </head>
       <body className={cn('font-body antialiased bg-gray-50')}>
+        <Script
+          id="amp-ad-script"
+          async
+          custom-element="amp-ad"
+          src="https://cdn.ampproject.org/v0/amp-ad-0.1.js"
+          strategy="beforeInteractive"
+        />
+        <AdSenseScript />
         <AdBlockerDetector />
         <div className="flex flex-col min-h-screen">
           <Header />
-          
+
           <div className="pt-24 flex-grow mb-24">
             {isHomePage || isTermsPage || isPrivacyPage || isDisclaimerPage || isAboutPage || isContactPage ? (
               children
@@ -73,6 +84,7 @@ export default function RootLayout({
           <FooterSection />
         </div>
         <Toaster />
+        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID || "G-XXXXXXXXXX"} />
       </body>
     </html>
   );
